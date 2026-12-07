@@ -1,0 +1,632 @@
+{
+  "classId": "dec06",
+  "date": "December 6, 2026",
+  "notes": "Whale model used as primary transcript; Dolphin used as alternate for cross-reference (the two files were checked and are different transcriptions of the same recording, and they agree closely in the teaching). Whale missed the opening of the recording: the Session 1 prayers begin at 2:00 (Dolphin), while Whale's first prayer segment starts at 7:22. Whale also missed KK's first words in Session 2 ('Okay, everyone, welcome back. So now we're going to move on to the delusion of attachment, and hopefully the main thing that we can get to as we look at this...'); they are restored from Dolphin, which starts the segment at 2:18:14. Speaker map (Whale): Speaker 1 = KK; Speaker 3 = prayer chanter (group), plus one KK line in the guided meditation (24:42); Speaker 4 = Alexis (Shantideva reader, practice report and questions), plus one KK line (42:44, 'Others, please?'); Speaker 5 = Sumit; Speaker 6 = Anne (online); Speaker 7 = Fran; Speaker 8 = Mimi; Speaker 10 = David (37:14, online) and Adriana (3:22:51, online); Speakers 2 and 9 = pre-class, break and paired-discussion voices and short interjections (excluded). Ryan's Session 1 question (about 1:36) sits inside a KK segment in both models and has been split out. The dog-friendly question at 3:29:13 follows KK calling on Marianne; both models give it Anne's speaker number. Dolphin: Speaker 1 = KK, Speaker 3 = prayer chanter, Speaker 4 = Alexis, Speaker 5 = Sumit, Speaker 7 = Fran, Speaker 8 = Mimi, Speaker 9 = Anne, Speaker 10 = David and Adriana. Corrections: 'Kshantideva'/'Shanti David' = Shantideva; 'Jason Koppa' = Je Tsongkhapa; 'lamb group'/'lamb room group' = Lamrim group; 'a Vinu' = a view (Dolphin); 'tatram' = attachment (Dolphin); 'blissness' = covetousness (Dolphin); 'desire is/desire's attachment' = desirous attachment; 'End is not a cause of happiness' = 'and is not a cause of happiness' (Dolphin); 'emptiness and disguise' = emptiness in disguise; 'a hanging/hellion consciousness' = AI and consciousness; 'higher spirit/higher-secret tantra' = Highest Yoga Tantra; 'the object having to wait a minute between every pull' = the slot machine addict (Dolphin); two clauses Whale dropped in the one-minute-pause explanation are restored from Dolphin ('a lot of attachment functions as an escape'; 'in that moment, then we can kind of recall it'); 'Lexis' = Alexis (the exchange at 2:56:28 is split between KK and Alexis); 'I guess Geshe explains how to solve' = Geshe-la explains in How to Solve Our Human Problems; 'day-long power/Pella workshop' = Powa workshop (assumed; both models garbled it). 'Kif-pay' is KK's mnemonic for the six faults of delusions (Choice, Infinite sufferings, Harm, Friends, Patient, Encouragement). Shantideva reading: Chapter 4, verses 28-36, read by Alexis (KK assigned 28 to 35; she read on through 36; verses 28-29 were also read on Nov 29). Session 1 MTB reading began at page 170 (paragraph 641) and covered the faults of delusions through the six root delusions (paragraph 654); Session 2 read the Attachment section from page 171 (paragraphs 655-660), and KK also read Geshe-la's definition of desirous attachment and the stages of its development from another of his books (not named on the recording). The Session 1 guided meditation is the imagining-our-death meditation KK also guided on Nov 29; Session 2 had no guided meditation. A brief personal aside at 46:10 is omitted, following KK's lead. Paired-discussion groups are from David's pairing record. Entry times inside long KK segments are estimated by position within the segment; the post-meditation time (32:46) is estimated back from the end of its segment because the segment includes silent meditation.",
+  "session1": {
+    "classIntro": null,
+    "chantedPrayers": {
+      "time": "2:00",
+      "text": "LIBERATING PRAYER\n\nO Blessed One, Shakyamuni Buddha,\nPrecious treasury of compassion,\nBestower of supreme inner peace,\nYou, who love all beings without exception,\nAre the source of happiness and goodness;\nAnd you guide us to the liberating path.\n\nYour body is a wishfulfilling jewel,\nYour speech is supreme, purifying nectar,\nAnd your mind is refuge for all living beings.\n\nWith folded hands I turn to you,\nSupreme unchanging friend,\nI request from the depths of my heart:\n\nPlease give me the light of your wisdom\nTo dispel the darkness of my mind\nAnd to heal my mental continuum.\n\nPlease nourish me with your goodness,\nThat I in turn may nourish all beings\nWith an unceasing banquet of delight.\n\nThrough your compassionate intention,\nYour blessings and virtuous deeds,\nAnd my strong wish to rely upon you,\nMay all suffering quickly cease\nAnd all happiness and joy be fulfilled;\nAnd may holy Dharma flourish for evermore.\n\nGOING FOR REFUGE\n\nI and all sentient beings, until we achieve enlightenment,\nGo for refuge to Buddha, Dharma and Sangha. (3x)\n\nGENERATING BODHICHITTA\n\nThrough the virtues I collect by giving and other perfections,\nMay I become a Buddha for the benefit of all. (3x)\n\nGENERATING THE FOUR IMMEASURABLES\n\nMay everyone be happy,\nMay everyone be free from misery,\nMay no one ever be separated from their happiness,\nMay everyone have equanimity, free from hatred and attachment.\n\nVISUALIZING THE FIELD FOR ACCUMULATING MERIT\n\nIn the space before me is the living Buddha Shakyamuni surrounded by all the Buddhas and Bodhisattvas, like the full moon surrounded by stars.\n\nPRAYER OF SEVEN LIMBS\n\nWith my body, speech and mind, humbly I prostrate,\nAnd make offerings both set out and imagined.\nI confess my wrong deeds from all time,\nAnd rejoice in the virtues of all.\nPlease stay until samsara ceases,\nAnd turn the Wheel of Dharma for us.\nI dedicate all virtues to great enlightenment.\n\nOFFERING THE MANDALA\n\nThe ground sprinkled with perfume and spread with flowers,\nThe Great Mountain, four lands, sun and moon,\nSeen as a Buddha Land and offered thus,\nMay all beings enjoy such Pure Lands.\n\nI offer without any sense of loss\nThe objects that give rise to my attachment, hatred and confusion,\nMy friends, enemies and strangers, our bodies and enjoyments;\nPlease accept these and bless me to be released directly from the three poisons.\n\nIDAM GURU RATNA MANDALAKAM NIRYATAYAMI\n\nPRAYER OF THE STAGES OF THE PATH\n\nThe path begins with strong reliance\nOn my kind Teacher, source of all good;\nO Bless me with this understanding\nTo follow him with great devotion.\n\nThis human life with all its freedoms,\nExtremely rare, with so much meaning;\nO Bless me with this understanding\nAll day and night to seize its essence.\n\nMy body, like a water bubble,\nDecays and dies so very quickly;\nAfter death come results of karma,\nJust like the shadow of a body.\n\nWith this firm knowledge and remembrance\nBless me to be extremely cautious,\nAlways avoiding harmful actions\nAnd gathering abundant virtue.\n\nSamsara's pleasures are deceptive,\nGive no contentment, only torment;\nSo please bless me to strive sincerely\nTo gain the bliss of perfect freedom.\n\nO Bless me so that from this pure thought\nCome mindfulness and greatest caution,\nTo keep as my essential practice\nThe doctrine's root, the Pratimoksha.\n\nJust like myself all my kind mothers\nAre drowning in samsara's ocean;\nO So that I may soon release them,\nBless me to train in bodhichitta.\n\nBut I cannot become a Buddha\nBy this alone without three ethics;\nSo bless me with the strength to practice\nThe Bodhisattva's ordination.\n\nBy pacifying my distractions\nAnd analyzing perfect meanings,\nBless me to quickly gain the union\nOf special insight and quiescence.\n\nWhen I become a pure container\nThrough common paths, bless me to enter\nThe essence practice of good fortune,\nThe supreme vehicle, Vajrayana.\n\nThe two attainments both depend on\nMy sacred vows and my commitments;\nBless me to understand this clearly\nAnd keep them at the cost of my life.\n\nBy constant practice in four sessions,\nThe way explained by holy Teachers,\nO Bless me to gain both the stages,\nWhich are the essence of the Tantras.\n\nMay those who guide me on the good path,\nAnd my companions all have long lives;\nBless me to pacify completely\nAll obstacles, outer and inner.\n\nMay I always find perfect Teachers,\nAnd take delight in holy Dharma,\nAccomplish all grounds and paths swiftly,\nAnd gain the state of Vajradhara.\n\nRECEIVING BLESSINGS AND PURIFYING\n\nFrom the hearts of all the holy beings, streams of light and nectar flow down, granting blessings and purifying."
+    },
+    "guidedMeditation": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "14:37",
+        "text": "Meditation on imagining the time of death has come. The purpose of this meditation is to motivate us to practice Dharma and not waste our life in meaningless activities. Due to the laziness of attachment it's very easy to waste this precious human life. It is the meditation on death in particular that frees us from the laziness of attachment so that we can make the most of this life. Therefore we should really want to meditate on death. The object of this meditation is a strong determination to practice the Dharma of the three scopes of Lamrim. This is motivated by first understanding our own death and that the time of our death is uncertain. And on the basis of this we will reach the object. A strong determination to practice Dharma. In the actual meditation we imagine that we are actually dying and we meditate. I will definitely die whether through sickness or by accident and I will probably die in a hospital. When I become ill I will be taken there. At first my doctor may think that he can cure me. Eventually he will give up hope and stop coming to see me. When my relatives find out that he has given up hope they will feel helpless and depressed. And all they will be able to do is weep. Just imagine what this will be like. You are on your deathbed. The relatives around you are aware. There is no hope to live much longer. Just envision who would be there, what that would be like. We can think as I begin to die my body will lose its warmth and I will start to find it difficult to breathe. My body will become weak and shrunken and I will not be able to hear sounds properly or see forms clearly. If my friends and relatives are standing around me I will not recognize them. My tongue will become short so that I cannot speak coherently. Gradually my memory will fade. But before it has completely disappeared I will realize that I am dying and become deeply distressed. I will think desperately how wonderful it would be if I could live longer and I will inwardly beg my friends and relatives to help me. But they will be completely powerless. Just really imagine what this would be like to be wishing or pleading to stay longer. Slowly as the four internal elements absorb I will perceive the different appearances and hallucinations. At times I will experience fear. My memory will become more and more subtle until all the appearances of this life have vanished. This will be the end of everything in this life. The end of living in my house. The end of meeting my friends. The end of talking to my family.",
+        "note": "Guided meditation: imagining the time of our death has come (from Joyful Path of Good Fortune; the same meditation KK guided in Session 2 on Nov 29)"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "24:42",
+        "text": "Try to really feel what this is like. These moments where we are passing from this world realizing we will never see any of this ever again. Through imagining in this way we gain a deeper understanding of our own death and especially the challenges of dying unprepared can then transform our mind into determination. Thinking, I do not want to waste my life in meaningless activities. I must practice Dharma. You can just hold this virtuous determination single pointedly for as long as possible. Then while maintaining this determination to practice Dharma we can gradually arise from our practice."
+      }
+    ],
+    "postMeditation": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "32:46",
+        "text": "Okay, welcome back everyone. It's cooled down slightly in here. Does anyone want to be the reader for today? Eight verses of Training the Mind. Wrong class. Guide to the Bodhisattva's Way of Life. Alexis, very nice. So let's say 28 through 35. Chapter 4. Sorry, page 42. That's the best way to do it. Yeah, sorry. Starting with The Inner Enemies of."
+      },
+      {
+        "speaker": "Alexis",
+        "time": "33:13",
+        "text": "Oh my God, I'm so sorry. Oh, 39."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "33:19",
+        "text": "No, the old one is 39. The new one is 42."
+      }
+    ],
+    "shantidevaReading": {
+      "time": "33:24",
+      "reader": "Alexis",
+      "chapter": 4,
+      "startVerse": 28,
+      "endVerse": 36,
+      "text": "(28) The inner enemies of hatred, attachment and so forth\nDo not have arms and legs,\nNor do they have courage or skill;\nSo how have they made me their slave?\n\n(29) While they remain within my mind,\nThey harm me at their pleasure,\nAnd yet, without anger, I patiently endure them.\nHow shameful! This is no occasion for patience.\n\n(30) If all living beings, including the gods and demi-gods,\nWere to rise up against me as one enemy,\nThey could not lead me to the fires of the deepest hell\nAnd throw me in;\n\n(31) But this powerful enemy of the delusions\nIn an instant can cast me into that fiery place\nWhere even the ashes of Mount Meru\nWould be consumed without a trace.\n\n(32) No other type of enemy\nCan remain for as long a time\nAs can the enduring foes of my delusions,\nFor they have no beginning and no apparent end.\n\n(33) If I agree with external enemies and honour them,\nThey will eventually bring me benefit and happiness;\nBut if I entrust myself to delusions,\nIn the future they will bring me only more pain and suffering.\n\n(34) So how can I remain in samsara joyfully and without fear\nWhile I readily reserve a place in my heart\nFor this interminable enemy of long duration\nThat alone is the cause of increasing all my suffering?\n\n(35) How can I ever be happy\nWhile these guardians of the prison of samsara\nThat torture and torment me in the hells and elsewhere\nDwell like a net of iron in my mind?\n\n(36) Out of anger, worldly people who are filled with pride will not sleep\nUntil they have destroyed those who cause them even the slightest temporary harm.\nIn the same way, I will not abandon my efforts\nUntil this inner foe of mine is directly and definitely destroyed."
+    },
+    "postReading": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "36:01",
+        "text": "Okay, good. Oh, I was getting so excited. I know, I know. Yeah, I know, yeah. We could have seen how long you were to go for. It would have been very exciting. You could have just read the whole book. It would have been very fun. It's a bit inauspicious to stop you, but I just could tell that you had already gone. Yeah, exactly. So I apologize for interrupting your flow. Okay, good, very nice. So then we were doing all sorts of various things, thinking about death, thinking about jewels, little Dharma jewels that we're collecting each day, trying to keep it simple and collect one a day on the island of this day, and then hopefully have seven jewels by today from last week, and then also other little practices that we were getting up to. Does anyone have anything to report, please? Anything from the field? David, yep, and then Anne after that."
+      }
+    ],
+    "practiceReports": [
+      {
+        "speaker": "David",
+        "time": "37:14",
+        "text": "I really enjoyed the jewels practice. I had my collection. I don't know if I can remember them all, but one was having a peaceful mind on the subway. Another one was spending a little bit of extra time with a friend when I maybe would have rather done something else. I memorized a little bit of Dharma and celebrated that. So, yeah, it was very simple and nice. It felt fun to write it down throughout the day and just honor that because I feel like sometimes I'm like, yeah, it's easy to focus on all the other times throughout the day when things didn't go maybe the way I wanted them to, but I think it's really beneficial practice just to focus on this, write it down, do it, stick with it. So I definitely plan on sticking with it for the time being and just see where it goes and see if I can start to build something like that."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "38:10",
+        "text": "Thanks, David. Fantastic. Yeah, and as we might know in the Refuge chapter of Joyful Path, there's a little section about celebrating our little Dharma jewels. So it's a bit linked to this that we were doing. Thank you so much. Anne, yes."
+      },
+      {
+        "speaker": "Anne",
+        "time": "38:28",
+        "text": "I was surprised how helpful the Dharma jewel practice was. There were a few times during the week where I really wanted to give in to a delusion and then I was just like, wait, this is my big chance to get a Dharma jewel. My favorite one was I met a friend for coffee who is one of the people who can still kind of annoy me and he can go on for a long time. And we were drinking coffee and I started to feel annoyed with him. And then I'm like, wait, this is your big chance. And I just started thinking, I love you. I love you just the way you are. I love you so much. And all my annoyance and irritation went away and I felt so great that I didn't give in. The rest of my evening with this person was just really fun. But if it wasn't for wanting to get my Dharma jewel, I definitely would have just been like, ugh, looking at my watch and like another half hour to go. But it really transformed the situation for me."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "39:30",
+        "text": "Yeah, thanks, Anne. It's a little bit like gamification of our Dharma practice. It's like, I want to get a jewel, come on. It's like the people who have done Duolingo for 10,000 days and they still don't know the language, but they do it every day. And they get little points or something. I don't know what you get exactly. But there's something about that little incentive or something that can kind of just spark us, just to give us that extra little boost. But it's true. And the thing that's nice is the scope is so small that it feels so doable that we can do it every day. And then, as you mentioned, in the difficult times, we're like, ooh, this is fun. This is going to be my time to gather up my one little jewel. And then I'm free to roam and get into whatever mischief I want to the rest of the day. I got my jewel. And it's just such a simple little practice. Yeah, thanks, Anne. Fran, yes."
+      },
+      {
+        "speaker": "Fran",
+        "time": "40:35",
+        "text": "I approached the Dharma jewel project a little bit differently. It was more at the end of the day and looking back and making connections between how my day went and my practice. And two main ones stood out. One was how much more consistent my practice has become since joining the Lamrim group, where I am reading that every day first thing in the morning. I am thinking about it during the day. I'm working it into my seated meditation, which is much more frequent, my seated meditation. I'm much more focused because of that Lamrim commitment. And the second one I mentioned briefly in the TTP chat was I made a connection between my mindless eating, which I've spoken about here before about getting to offering my food, and my delusion of distraction. And realizing that if I'm preparing snacks here, I'm putting out cookies and I'm just sticking one in my mouth, that's a delusion of distraction. So I started stopping myself. We had a bunch of people over for holiday yesterday. And there's all sorts of treats and everything all over. When I'm cleaning up, I normally would just say, okay, I'm just doing this. Oh, this is laying here on the table. I'm just going to stick it in my mouth. And that's an issue for me. And it just became, no, that's your delusion of distraction. Don't do that. That's just encouraging. You're creating karma for more distraction. So for me, in looking back how my behaviors change, those are the Dharma jewels."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "42:19",
+        "text": "Yeah, thanks, Fran. Yeah, so you're kind of just, at the end of the day, sifting through the day and just catching whatever Dharma jewels were there. And you notice one of greater consistency related to the Lamrim practice, which makes total sense. That's exactly why we do the Lamrim practice the way we do it, is because it really breeds consistency, and consistency is everything in our practice. And then with respect to distraction, eating. Yeah, thank you. Others, please? Alexis, yes?"
+      },
+      {
+        "speaker": "Alexis",
+        "time": "42:51",
+        "text": "My Dharma jewel has actually just been catching a delusion. So what I'm trying to do is to say, I didn't realize how much the delusions are really bullying. And I just started this this week where I was having my delusions, and I said, oh, my gosh, you're a delusion and you're mean. And I was like talking to it. And it was really like you're mean and for 52 years you've done, you know, you pretended to be my friend and you're not. And I felt like I was in an abusive relationship because even raising my voice like that in my mind, you know, it was like, oh, my God, I'm so sorry. It was just I wasn't expecting that, to have that reaction of just being like, I've been in this abusive relationship and me, even in my mind saying you're not nice is like, oh, my gosh, I'm so sorry, don't. It was just crazy. It was just absolutely crazy. And that was the first time I actually, I've been in the past like you're a delusion, you're a delusion. But it was the first time I'm like talking to this delusion being like, you're mean, like you're just not nice. And it's interesting. It just started this week. And like I wasn't even sure this was a Dharma jewel, but I'm listening to Fran. And I think it is because on a daily basis, I mean, it keeps going. But at least I can look at the delusion this week and be like, you are not nice. You're really, really mean and you've been abusing, I've been letting you, sorry, that's my therapy going in. I've been letting you abuse me. But it's like just having those words with it, it was just like, oh, my God, an abusive relationship."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "44:55",
+        "text": "Yeah. No, that's really, really good, Alexis. And thank you for sharing. There's a lot more of this kind of thing coming up throughout this book. Shantideva does exactly what you're talking about, which is anthropomorphizes the delusions, like relate them as if they're a person, and then talks to them and at them. Like, you're evil. You should die. Like that. It's like that. It's not nice. It's like, get out of here. You're a demon. You're a demon. Get out of my mind. Like that. And we're not nice to them. We're not gentle with them. There's a lot of bonkers, bizarre ideas out there about being gentle with these things. No, that's not the idea at all. No one who's ever done that has healed their mind. No one has ever healed their mind through being gentle with the delusions. We're gentle with ourself. That's where the confusion comes in. We're very patient with ourself. We're not patient with the delusions at all. We're vicious and determined. Yeah, so I think you were even a little gentler than you even needed to be. You just let it rip. Yeah. Don't say sorry to them. Yeah, like that kind of energy is the kind of energy we do want, but towards the delusions, not towards any people. And we want to have that ferocity. Yeah. Like later in the text, you know, Shantideva uses this phrase, like roaring defiantly when facing the delusions. And very soon in the text he says, let the battle commence. And you think like battle back then is like gruesome stuff. It's not internet battling, you know, like, you stink. It's not that. It's like someone coming into your village to kill you. Like a Viking, yeah, like that. Like it's very scary."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "47:11",
+        "text": "It's like this is, my life is over now, right. There's scary people I've never seen that are like battling, that are attacking me. You know, it's like a terrifying kind of reality of those times, right. So he's saying like that's the energy against the delusions. Yeah, so you're right. Like that kind of voice that maybe we would scream at someone we were really mad at, we can use that kind of energy at the delusions. And that's the kind of power often that is needed to actually deal with them appropriately. And it's completely appropriate because what they do to us is way worse than a normal abuser could do to us. Like a human abuser, right, is a terrible, very, very bad person, right. But a delusion is millions of times worse even than something like that. So, why? Because they can force us into hell over and over and over and over and over again. No human can do that to us. The delusions can. Yeah, so I'm just kind of continuing on the point because it's exactly right. I think you're noticing that that kind of energy was actually really helpful, right, like to talk to the delusion like that. That's the idea, yeah. And there's a lot more coming. So it's lovely that you could do that, Alexis. Thank you. Let the battle commence."
+      },
+      {
+        "speaker": "Alexis",
+        "time": "48:56",
+        "text": "And I just want to say I think with that Lamrim group is like a savior. I think that's really what even led me to even have that realization. The Lamrim group is just incredible."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "49:13",
+        "text": "Yeah, having that kind of sangha support is so vital. Thank you. Others, please. Thank you."
+      },
+      {
+        "speaker": "Sumit",
+        "time": "49:21",
+        "text": "Sumit. So, this is — sorry, it's a conversation from last night, so it's a bit unclear in my mind. I know you like clear questions. So, I'm going to spare you the details. It was involved about AI and blah, blah, blah, and people, but there's a Buddhist element to it. So it's like it was arising this idea of like an AI bot, like replicating a person. And so like — and there was this question about like loving that or not. And anyways, so the Buddhist element of this is this. So like when I like love somebody, right, it's like I'm loving — I know this person a certain way, right? It's like my conception of this person who I love, right? And there is no like person. There's no inherently — let's say it's John, right? Like I love Sumit's version of John, and there's no inherent John, right? It's like basic Buddhism. Fair enough. And so — but I was thinking about it. It's like I love Sumit's version of John, okay, but John has his own conscious experience, right? Yeah. And so I just had this feeling that was like I am — I don't know that John, right? And there was this whole thing about when we talk about love and attachment, and it's like we love these beings. They're like a part of us, right? And attachment, it's like othering, like you're separate from me, right? Anyways, I just had this — this is the part that's hard for me to verbalize or be clear about, but I was having this experience which is basically like, oh, like there's this John that is separate from me, the John's own conscious experience of whatever, and I don't know that John, and that John is separate from me. And if I say like I love John, I actually don't love John. Like John is separate from me, right? That's how I'm experiencing it a little bit, because I'm not in connection or not knowing John's own experience. Anyways, this is, of course, what I just said, of course, flies in the face of what we learn about love and attachment, et cetera. So I feel like in a state of confusion. So maybe my — I guess my question is sort of like am I misunderstanding this idea of like loving somebody, I guess, yeah. Sorry if my question is not even fair."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "52:13",
+        "text": "This is definitely one of the examples where getting it to like one sentence. There is a question here that is a good question, that if you could get it to one sentence, it would almost answer itself, I bet. But in its current form, it's like a James Joyce novel. It's like there are all these like weaving points. I'm happy to say a few things about it, but what I would encourage you to do with this kind of thing, because it is interesting and helpful. Ultimately, it is a practical question. It does get into some important areas. I would encourage you to think about it and turn it into a one-sentence question that like includes all the necessary points. Yeah."
+      },
+      {
+        "speaker": "Sumit",
+        "time": "53:09",
+        "text": "So would it be like am I — if I am loving my version of John, does that constitute loving John?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "53:21",
+        "text": "Yeah. That's a great question, yeah. So if I'm loving my version of John, is that constituting loving John? Yeah. It is, but it's like it can be improved upon, basically. This is where — this is the point about like thinking about these questions a little bit more precisely, because what's happening is that there's like three things mixed into this one question. There is an inherently existent John. There is existent John from his own point of view. And there is existent John from our point of view. So inherently existent John is utterly unknowable. No one will ever know him. He cannot function. He does not exist. He is separate from us, because all inherently existent things are separate from us. So that John is a total and utter non-existent. And often actually when we relate to people and try to love them, that's what we're relating to, right? And then that's very bound for attachment, so-called love, but we're actually related to an inherently existent person, a.k.a. a contaminated person. And then, as we're going to see soon studying attachment, that's very similar to what we would just call attachment, plain and simple. So there's inherently existent John, non-existent. Then there's existent John from John's point of view, and existent John from our point of view. And those exist, and those are just dependent on our point of view. It's similar to, say, this microphone. There's a microphone from my point of view, and a microphone from your point of view. It's an existent thing. It does exist, mere name microphone. But it's still dependent on our point of view. So this microphone from my point of view is a different experience than this microphone from your point of view, but we'd still just say, colloquially speaking, yeah, it's just a mere name microphone. It's the same microphone from one point of view, same object, just different points of view, different perspectives. So anyway, the point is, practically speaking, with John, what we want to check is, am I relating to a mere name person that's dependent on my mind? And if so, I can learn to love that person, definitely, and have a very pure love for them. Or am I relating to an inherently existent person, in which case it's very likely then that it's just attachment."
+      },
+      {
+        "speaker": "Sumit",
+        "time": "56:54",
+        "text": "Okay, but this is why, without getting into it, this is why the AI part is sort of relevant. It's different than a microphone because, so, okay, leaving AI out, if I'm loving Sumit's conception of John, right? And then that is in contrast to John's own experience of John, right? It appears to me that there's a difference between those two, which is that my conception of John is not a conscious being, whereas John's conception of John is a conscious, there's actually a mind. This is the whole AI point, like if you love a bot, a bot doesn't have a conscious being. And so I'm like, that's why, like your point about the microphone makes sense when we're talking about non-conscious objects. But when it comes to a conscious object, like a person, it seems like there's, that's a, it seems like my, Sumit's conception of John is like, it has like a, almost like a falsity to it."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "58:05",
+        "text": "But aren't you still conceiving him as conscious?"
+      },
+      {
+        "speaker": "Sumit",
+        "time": "58:10",
+        "text": "That's true. That's a good point. Yeah. I'm relating to that."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "58:14",
+        "text": "Yeah. You're still looking at him as a conscious person. You might not be experiencing his first person experience of consciousness, but you still are thinking of him as a conscious living being where like a, you know, Tesla self-driving cab or something like that. Like, I don't think hopefully any of us are projecting consciousness onto that thing. That's just like a weird little robot thing."
+      },
+      {
+        "speaker": "Sumit",
+        "time": "58:43",
+        "text": "Yeah, that's actually, that actually is very clarifying. You're making a good point there."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "58:48",
+        "text": "Yeah, it's true."
+      },
+      {
+        "speaker": "Sumit",
+        "time": "58:49",
+        "text": "I do see that. Yeah, it's true. I'm relating to that as a John and that's valid because my conception of it. Yeah. That's good."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "58:57",
+        "text": "Okay. Yeah. Yep. That's one of eight trillion questions that are going to be related to AI and consciousness until we all die. So buckle up everyone. Yeah, it's going to be very fun. Anyway thank you. Yeah. Thanks. Good. Anyone else having to share or declare state maybe a statement of some sort. Yeah. I mean, yeah, thanks."
+      },
+      {
+        "speaker": "Mimi",
+        "time": "59:34",
+        "text": "It's kind of hard to follow from some but, well, my, my reflection has been first of all, just tremendous gratitude and appreciation for our Sangha and for the Dharma. What I, what I noticed when I went back home you know, it's interesting when you are immersed in the Dharma and you're plugging along, in, in a way you don't really see the, the growth or the change that takes place until you're in a situation where you're like, oh, wow, I really have advanced, you know because, and I mean this whole time, this chunk of time I've gone to England up to the temple and really focused on my practice. I'm doing my projects. And when I went home and, and I noticed how my, my brother's life is so different from mine, you know, not better, you know, good or bad, just different. And how I was more flexible. My mind was more flexible and peaceful and able to navigate stuff that in the past would have driven me absolutely bananas. You know and I, I, I generally, I keep checking my, with myself because I generally feel very happy. I feel happy. Like nothing has changed. You know, I'm still doing my attachment thing and, but I don't have this like craving thing going on in my mind anymore. I'm like, Oh, okay. You know, it just occurred to me today and I'll end here. It's like, well, the Buddhists cannot find happiness in some sorrow. Like how, why on earth would I think that I can find happiness? In samsara, it's so dumb. You know so yeah, that's that. I'll end on that."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:02:05",
+        "text": "Yeah. Thanks, Mimi. Yeah. Being, being with our family and being in these situations we previously saw how we behaved and acted and felt. And then we can compare it to how we now behave and act and feel. It's just very useful. It's like a very useful touchstone because our day to day life, there's just this like flow from day to day. It's hard to kind of see measured differences because it's just, it's bleeding into one day and the next, but seeing someone like six months apart or people that we've known for a long time, that's actually very helpful and we can often see, ah, I'm different now. Yeah. And, and so these, these are great opportunities to just check like, how are we doing now? What are the things that are still kind of triggering me and getting me riled up? What are the things that I'm doing? Great. And I'm really improving it. And then we want to make sure we're really celebrating those changes because yeah, it is very common that we are changing for the better, but we're just not aware of it. So having things like this to help us see how we're changing for the better is very useful just to like help us appreciate the growth that's there. Yeah. And a family is quite useful for this. Yeah. Okay. Thank you. Okay. I think that's it. Okay."
+      }
+    ],
+    "mainTeaching": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:04:00",
+        "text": "Let's see. So now we're getting into the text. So we're in conscientiousness — conscientiousness in abandoning delusions. This has three parts. Page 170. This has three parts. Contemplating the faults of delusions, the inappropriateness of grieving over the hardships to be endured while abandoning delusions. Yep. Contemplating the joy of being able to abandon delusions. Contemplating the faults of delusions. Shantideva's discussion of the faults of delusions is divided into six parts. Delusions give us no choice. Delusions bring infinite sufferings. Delusions harm us for a long time. Following delusions as if they are friends is unwise. Being patient with delusions is unwise. Developing encouragement to dispel delusions. Kif-pay. Kif-pay. Choice, infinite sufferings, harm, friends, patient, and encouragement. When I first tried to memorize those a while ago, I made a mistake of using two U's in a row, both 'unwises' as the U's. So it was kif, kif-put or something like that. Kif-put, for dispel at the end, but I was always confused about which one came first, unwise or unwise. C, C-I, C-I-H, choice. I know, yeah, you can do 'ch', yeah. Kif-pay, sorry, kif-pay. But anyway, I like, I get the idea with the C, but you can do whatever you like, yeah. Anyway, yeah, phew. Okay, delusions give us no choice. Shantideva characterizes the hold our delusions have over us as follows. Although my enemies of hatred, attachment, and so forth have neither weapons, legs, nor arms, still they harm and torture me, and treat me like a slave. The verse is slightly different in Guide to the Bodhisattva's Way of Life.",
+        "note": "Reading from Meaningful to Behold, p. 170 (paragraphs 641-653)"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:06:24",
+        "text": "This is the case a lot of times, but the Guide to the Bodhisattva's Way of Life version, for me, I use this version exactly as the words are used here, and it's, I think in How to Understand the Mind, in the delusion section, it's cited like this, and it's, I just find it very, it's quite easy to remember, and really nice to recite as like a little mantra, and it's a great thing to think about. So it's, the inner enemies of hatred, attachment, and so forth do not have arms and legs, nor do they have courage or skill, so how have they made me their slave? It's a little bit of a different feeling, but it's a bit, for me it's actually a little bit more clear, you know, and helpful. So the inner enemies of hatred, attachment, and so forth do not have arms and legs, nor do they have courage or skill, so how have they made me their slave? So this is a wonderful thing to just think about, right? Like how is it that something that is formless enslaves me, right? It doesn't have arms and legs, it doesn't have weight, or color, so how does it enslave me? How does it function, you know, to influence me, or to get me to do this or that? It's a completely, well it has no personhood, right? Sorry, it's an impersonal force, and it has no physicality, right? So how does it enslave me? So it's really nice to use that verse and to reflect on it. Part of it, you can do it a little bit as like a clarity of mind meditation, but with respect to letting go of the delusions, and it comes up a little bit later in this chapter, but you basically think, like you take your attachment, for example, and you think, it has no arms, legs, courage, or skill, so how has it made me its slave?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:08:53",
+        "text": "And then we just think it's formless, it's empty like space, like every mind. It's nature's clarity, like every mind. So how has it made me its slave? And if we just meditate on that, that this delusion is empty like space, its nature is clarity, like every other mind, then it loses a lot of its power. It's a different way of dealing with the delusions than opposing them through logic and reasoning, but it does work quite well, and sometimes can be a bit magical in its efficacy. We just think, oh, this craving I'm feeling right now is empty like space. It has no size, no shape, no color, no weight, it's just clarity. So why am I listening to this space? It's just space, basically. It's a formless awareness, like every other mind. So anyway, that's a little bit about the verse. This verse has some benefits, because it's a little stronger, that harm and torture me and treat me like a slave. This is a little bit more clear in the sense of the negative effects. According to Dharma, our worst enemy is delusion. This refers to any mental factor that disturbs and harms our peaceful mind. If we wish to be free of all suffering, we must be able to identify the various delusions and understand how they harm us. Generally, we all try to be aware of our external enemies, but we pay scant heed to the inner enemies infecting our mind. I like that the word scant is always with heed. No one ever uses the word scant otherwise. It's always just scant heed. Anyway, I'm sorry, that's just, what's with that? Anyway, we pay scant heed to the inner enemies infecting our own mind. So infecting is a great word. People like zombie movies. It's a bit, it's like this, right?",
+        "note": "Reading from Meaningful to Behold (paragraph 654)"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:11:21",
+        "text": "And they actually are a very useful analog. I'm not just saying this in a sort of trying to be funny way. It's a good analog. It's a good example, right? There's this awful mind-warping, body-warping disease that spreads from all over and takes people over as hosts and then makes them go around killing each other and murdering each other and all this stuff. It's basically what delusions are. They're alien infections. They're alien. They're not innate to a human mind. They're just things that are, they're other. They're not one with the human mind because our Buddha nature is the only thing that's basically innate to us really. So they're not us, but they are, like they've infected the mind and the way that they affect us is very similar to like a sort of awful infection, an awful kind of disease. But it's just a disease of the mind. It's not a physical disease. It's a disease of the mind. So it's a good word, like infecting. It's kind of a similar feeling that we want to get towards delusions. It's like a mass infection that's all over the world and all through samsara. It's like replicated through samsara. If we do not recognize the delusions and see how they harm us, how can we ever overcome our suffering? Buddha identified the six root delusions that poison our mind as follows. Attachment, anger, pride, ignorance, deluded doubt and deluded view. These will now be explained as follows. So this first little bit, we want to get a sense here of when they are operating that they take control of us. And that sense is very important to connect to. So when they're like operating strongly, they take control and they manipulate us. Alexis used the word, they abuse us."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:13:50",
+        "text": "It's that kind of sense of victimhood. We're being victimized by the delusions. We really want to internalize that sense. Everywhere we go, we just see all these people walking around Brooklyn, but they're all being controlled by their delusions and victimized by them, by this kind of alien entity. Something that's not them. Again, it's like a mass disease, mass mental disease. And as we walk around and try to think about this, we want to really try to connect to this sense of, again, that the delusions are other than people. They're not one. And this is where the personifying of delusions is very, very useful as a practical tool. So sometimes I'll even just try to envision them as a little demon with someone, controlling them or maneuvering them or moving them around. Just try to have a mental image of something that's other. It's obviously in relationship to them, we're not denying that, but it's other than them, it's not them. It's like a demon, like in the traditional usage of that word. It's an impersonal demon. It doesn't have a consciousness. It doesn't have its own karma or anything like that. But it is a demon, but it is not them. So trying to break it apart from the person is an absolute key to getting the sense of this meditation. Mixing people and delusions basically makes thinking about delusions completely inert and sterile. If we think about them as one with people, there's no benefit really of thinking about them much. It just doesn't really work. It's only when we see them as separate that we start to really get the pernicious effect of them. What does it say in Shantideva? This interminable enemy of the delusions that harm us for a long time."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:16:20",
+        "text": "It's the sense. Interminable enemy. Okay, so just to make those points succinct, we want to be really trying to connect to this idea that when delusions are functioning strongly, they sap our ability to make choices and to have freedom. Like when we're really, really angry or really, really full of craving, for example, and we want to get the sense that they're predatory, or they're preying on us, like some kind of alien disease. You're preying on human beings. Living beings, sorry. All living beings. And then we want to get the strong sense of separateness. Separateness. Anne, sorry, you have a hand there. Yes."
+      },
+      {
+        "speaker": "Anne",
+        "time": "1:17:20",
+        "text": "In terms of the definition of delusion, my thinking has been that it's a belief that agitates our peaceful mind. And I understand that one can personify a belief, but earlier you actually said, and I'm not putting this completely verbatim, but a delusion is empty like space, its nature is clarity like any mind. It is a formless awareness like any other mind. Not just an idea, but it is actually like a mind, or maybe a mind. So now I am confused."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:18:02",
+        "text": "Yeah. So you're saying that you're confused because what's the exact reason?"
+      },
+      {
+        "speaker": "Anne",
+        "time": "1:18:18",
+        "text": "Because there's a difference between something that is just an idea, an incorrect idea, and something that has a subjective presence in the world."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:18:33",
+        "text": "Oh, yeah. Sorry. So we're using the word mind here. We mean like thought. So it doesn't mean that it has karma. Our mind has its own karmic flow to it. Delusions are thoughts. They are thoughts. But they're not like our consciousness. They're not like the thing that's going with us from life to life, which is like our very subtle mind. They're just thoughts that arise within our consciousness, but they're not our consciousness itself."
+      },
+      {
+        "speaker": "Anne",
+        "time": "1:19:25",
+        "text": "I'm sorry if I'm misquoting you, but why did you say it's a formless awareness like any other mind?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:19:33",
+        "text": "Because it is. It's just not consciousness. It's not like our very subtle mind. It's not like our root mind. It's just like another mindset, like a thought. Any thought is a formless awareness."
+      },
+      {
+        "speaker": "Anne",
+        "time": "1:19:50",
+        "text": "So you're saying it's a view."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:19:59",
+        "text": "It's like every thought that we have is the nature of a formless awareness. It's the nature of clarity. Every single thought that we have. So we have views and beliefs. We also have discriminations. We have anger, and we have attachment, and we have love, and we have conscientiousness. And all these are the nature of clarity, which means something that's a formless awareness."
+      },
+      {
+        "speaker": "Anne",
+        "time": "1:20:37",
+        "text": "Okay. I have a recording of this, so I will listen to it again. Thank you."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:20:44",
+        "text": "It doesn't mean that there's something like a separate awareness in and of itself. It's just that every single mind that arises is the nature of clarity. There can't be anything that arises within our mind that is not the nature of clarity. Every single mind. And what is clarity? Clarity is basically formless awareness. That's all it is. Anyway, yeah. The main point here is that's one way to deal with the delusions. It's just to think they're empty like space. Which is the same thing as saying that they're the nature of clarity. And we can think that towards any delusion. That's one way to deal with it. And then in this way that we're talking about here, we can try to personify it a little bit. There we're not necessarily relating it to empty like space, but we're relating to it in a way that tries to get us almost like a sense of aversion towards the delusions. To make it more clear what they are and how they affect us and how they harm us. And that's this point. Yeah. Okay, cool. Last bit on this. Having the pandemic recently is very useful as an example. Because many people are very vocal about the danger of the pandemic. Maybe you were, maybe you weren't. It doesn't really matter. But we do know many people who are very vocal and motivated. Trying to raise awareness and tell people this thing is coming and we're going to get diseased and die and all this bad stuff is going to happen. You've got to take action and post it on social media. Telling everyone they know. Yelling at people online. To get up with the rules and whatever. So it's very interesting, right? It's interesting to see this kind of fervor of like, there's a danger. There's this mass disease."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:23:08",
+        "text": "And we've got to take action. You've got to tell people about it. You've got to speak up about it. You've got to stand your ground about it. This is really interesting, right? Because we should ask ourselves, do I do that with respect to the delusions? Do I have that same kind of missionary fervor that maybe I had around the pandemic or something? Maybe people are posting on social media. You better do this! Like trying to raise awareness, right? It's like the delusions are worse. They're so much worse. And they're so much more dangerous. And sometimes we're a bit shy about trying to help people and trying to get the word out. And trying to tell people about the Dharma, for example. The Dharma is a solution to the delusions. Why would we be shy about that? We should let people know. And we should have this sense of this motivation to inform people and help people and let them be aware of this far worse disease. This far worse disease that I actually have a very clear simple solution to. Simple medicine. It's not complicated medicine. It's medicine that everyone can take that works. No side effects. It's medicine that really does work, which is the Dharma. I'm just sharing this because it's just interesting as an analog. Before that, we didn't have many pandemics or whatever. It's hard to try to draw a comparison to the delusions and the sort of feeling you would have when there was a mass disease. It's hard to draw a comparison. But since we've had that relatively recently, regardless if we were someone who felt very motivated, there were enough people that we knew and loved that were. We could see, ah, that's how people respond when there's this agreed upon danger."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:25:32",
+        "text": "The point is, we can use that as an example. We can think, I want to help people become free of the delusions because it's awful what they do to people. It's terrible what they do to people. It drags people into the worst states of deprecation. They sacrifice their life for measly scraps where they commit negative actions based on the delusions that condemn them to endless suffering. It's awful what the delusions do to people. We want to find a place inside of us that has this missionary fervor. It doesn't mean that we're not skillful. It doesn't mean that we should yell at people or maybe post on social media that they should all get rid of their delusions. I'm not saying act like that, but the sense of that drive that wants to free people and let people know and wants to help people and get the word out, that's the feeling that we want to have in our heart. A very driven feeling. The dependent relationship is very simple. I know we've done this before in the class, but I'd really invite you to meditate on this if you haven't meditated on this before. There are just a few simple points. Just meditate on that in a systematic way. It's this. All suffering comes from delusions. Dharma is the medicine to cure the disease of the delusions. Therefore, everyone needs Dharma. That's the meditation. It's a meditation object that we get to that is really like our Kadampa Buddhist bodhichitta mind. This is like Je Tsongkhapa's bodhichitta. How do we know that? Because that's what he spent his whole life doing. Giving people wisdom. Giving people Dharma. How he liberated people was through giving Dharma. Not through doing miraculous things."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:27:54",
+        "text": "Not through doing special things outwardly. Just systematically giving people Dharma. That's like our bodhichitta mind. It's like how it really manifests. Everyone needs Dharma. Everyone needs Dharma. We want this sense of like when we get this meditation object, we feel so motivated and so happy to be connected to a Dharma center. But then to have an opportunity to help people find Dharma. There's a sense of like, I'm just so happy to be doing this. This sense of incredible pleasure. Like, wow, I'm just doing exactly what the world needs. I'm so delighted to do this. Many of us put out a bunch of publicity over the last couple weeks. When you do this meditation before you put out publicity, it's the same feeling. I'm so happy to be telling people about Dharma, and connecting people to Dharma, and being a link to them. This sense of, I'm getting exactly what I want, and what I'm looking for, and what brings me joy. I'm giving people an answer. This is just a very, very lovely thing. So please check. Do we have this meditation object in our heart? This feeling, everyone needs Dharma. Why? Because Dharma is the solution to the delusions, the only solution to the delusions, and all suffering comes from delusions. And we just check, like, do I have that meditation object in my heart? And if not, we can think, I want to put energy into finding that meditation object, that view. Everyone needs Dharma. Sumit, you had a hand there."
+      },
+      {
+        "speaker": "Sumit",
+        "time": "1:30:04",
+        "text": "So I think I have a strong 50 percentile of that meditation object, which I really do, I've really over the years been like, yes, this is the problem. Really feel that, and think that this is what people need, and I feel that very strongly, and then I don't have the second half of the thing where it feels so positive, and it's because I don't, I think it's basically like, it's not that I have a lack of faith in the Dharma being the tool that will fix things, it's that, I guess my experience of this is like, everyone needs Dharma, and yes, I'm putting out the Dharma, and like, it doesn't feel that good because I'm like, the people don't want it. You know what I mean? People are closing the shutters to it in whatever it is, right? So that's why it doesn't feel good. It's actually this like, it's a bit of like a dejected thing, because I'm like, I see the depth of the problem, and I'm like, and I have a lot of clarity around the depth of the problem, and I see how widespread it is, and I have a lot of clarity on that over the years, and I'm like, so it's kind of like a dejected experience for me. Not totally dejected, but like it's definitely not, it's definitely not the pause experience that you presented."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:31:16",
+        "text": "Yeah. So you're saying because it doesn't seem like there's a symmetric interest, that it feels like a little bit dejected, or like a little bit disappointing or something."
+      },
+      {
+        "speaker": "Sumit",
+        "time": "1:31:32",
+        "text": "Yeah, it's just like that, when you go through this meditation object, that pops up, but the people need this, it's like the next logical step is like, the people need this, and they don't want it."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:31:43",
+        "text": "Yeah, I think, I know what you mean, but what I would say is that with this meditation object, if we just stick more with the thought everyone needs Dharma, and make that deeper, there will be a place where we get into that spot where it's so joyful and determined, it doesn't matter what anyone does with it in return. It's like, I don't know, if let's say you had this pill, and when someone took that pill, they became enlightened. You just go around getting everyone you could get to gobble that freaking pill. And if people are like, no, I don't want it, you'd be like, but you should really try this, and then if they're like, no, you're like, cool, see you later, there's other people. It'd just be the sense of, I have this thing, that is the answer, that I know is the answer, and I can help people, and I believe in it so deeply, and so fully, that even if someone isn't interested, that's okay, there are people who are, and I'm creating the good karma for them to be interested one day, just by having this wish. So, the point there is I get what you're saying, and it can be discouraging, or frustrating, or if we teach a class, and people aren't interested, or not coming, or we try to help people, and they don't seem to be receptive, it can be, but if we stick with the thought and make it go deeper, everyone needs Dharma, and we try to take it further than where it already is, there'll be a place where it's just purely joyful. Yeah. Fran, yes, thanks."
+      },
+      {
+        "speaker": "Fran",
+        "time": "1:33:52",
+        "text": "How do we balance this with the advice of not teaching Dharma to somebody unless they've asked for it?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:34:01",
+        "text": "Yeah. We hold the mind, everyone needs Dharma, very, very strongly, and then, when the opportunity comes, through someone showing some receptivity, then we teach Dharma. It's not like, stand on a corner, and scream at everyone, about emptiness or something."
+      },
+      {
+        "speaker": "Fran",
+        "time": "1:34:27",
+        "text": "If somebody comes to you discussing a problem that they're having, is that the same as them asking for Dharma, even though they're not directly asking for it, so it's all in the delivery?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:34:41",
+        "text": "Yeah, so if someone comes to us with a problem, and they're asking for advice, is that what you're saying? Yeah, and they're asking for advice. I mean, what better advice to give? Why give ordinary advice, when we could give Dharma advice? It's just upgraded advice. So if they're asking for help, and they want advice, I think it's a wonderful chance to give people Dharma. To be skillful. We don't need to say, Buddha said, dot, dot, dot. But we could teach them how to overcome their attachment, to learn about their own mind, to learn about simple meditation practices, mantras, things like this. We can definitely, yeah."
+      },
+      {
+        "speaker": "Fran",
+        "time": "1:35:27",
+        "text": "I'll sometimes say, do you want to hear my Buddhist belief?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:35:31",
+        "text": "Yeah. We can say that kind of thing, definitely. What I would want to say, though, is with this practice, the main thing we want to really stick with is just this wish. Instead of trying to translate it into the outer behavior, it's more about making the wish and that feeling stronger. Because what I've found is that if that wish is strong, the outer behavior is very simple, and very obvious. And if the wish is weak, then it's a bit confusing, and convoluted. But when it's very, very strong, and very clear, and buoyant, and joyful, then the context-dependent situations just become a lot clearer. So let's just try to make that wish deeper. Thank you. Ryan, quick one, please, because we're a little bit out of time."
+      },
+      {
+        "speaker": "Ryan",
+        "time": "1:36:38",
+        "text": "Can you talk a minute explaining what you said, and make that meditation be going deeper. But specifically, most important, I want to understand the connection. Can you elaborate on the connection of understanding that Dharma is the only solution, and therefore automatically this will give rise to joy for us to help out the center. Like we would just jump, or like how you said, almost like words like that. The connection, yeah, and how do we cultivate that?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:37:21",
+        "text": "So why does this lead to this joyful energy? Yeah, I mean, we do have to wish the world to be a better place. So I guess that would be the actual first one, but hopefully we all do. So maybe in the dependent relationship it would be, I want the world to be a better place. Second point, all suffering comes from delusions. Dharma is the answer, or is the only solution to the disease of delusions, therefore everyone needs Dharma. If we have that link, all those links tied up together, there is nothing left to do. We just think I have an answer. I know what I need to do. I know where I need to go. I want the world to be a better place. All the suffering in the world is coming from people's delusions, which is totally solvable and pointless that they have to go through this. It's so pointless. There's an answer. There's all this pointless suffering. Yeah, so Dharma will cure the disease of delusions. Everyone needs Dharma. We just get the sense of I just know exactly what I need to do. That's the answer to the world being a better place. So that's very energizing. If we don't want the world to be a better place, then we'll just feel the same afterwards. We won't care. But if we do, then we'll feel like we finally got the solution that we were looking for. Yeah, so we don't want we should take a break in a second, but I'm just going to reiterate this point. We're not talking at all about some outer behavior change. We're just talking about a mental behavior. It's a state of mind. It's like a special, very beautiful, very clarifying feeling in our heart where we feel uplifted and confident like everyone needs Dharma. And if we can meditate and get to that insight, then the outer behavior will be very, very clear. It'll just be very obvious. And we'll be anyway, yeah. Sumit, did you just say something?"
+      },
+      {
+        "speaker": "Sumit",
+        "time": "1:40:18",
+        "text": "I like your point a lot about the determination and how that affects the mind. And so I think that when I'm really determined, I think what's lacking in my mind, I'll say, is the confidence that there's going to be a win. But I do understand this point that when you're really determined, you're very resolute, and a resolute mind is full of peace. There's no like, oh, I'm going to do A or B. I'm wondering about it. It's like unaffected by whatever is going on, and that's very peaceful. And I think that I guess I'm listening to what you're saying, and I'm like, okay, I can see how that would be really a peaceful, resolute mind. It wouldn't appear joyful. I think the joy comes when I'm like, and it's going to win. It's going to work out, right? But a peaceful mind is a good mind. So I'm not contradicting, right? I'm just kind of feeling that. I guess that's what I'm interpreting or taking it. I can have this really peaceful mind with it. Which I don't do now, but I think I could do that."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:41:30",
+        "text": "Yeah. So where is the joy coming from? And part of it is coming from thinking, and this will win, and that's just factual that it will, because everyone has a Buddha nature that's indestructible. So therefore, everyone one day will be enlightened. That's Buddha Maitreya's logic. So it will definitely win. Part of that joy comes from practicing Highest Yoga Tantra, specifically. And when we can see from our own experience how simply thinking 'I' on a Buddha's body and mind is all you need to do to become a Buddha, then we will get a sense of joy, too, that everyone everywhere can become enlightened very easily. And that helps the joy come. That kind of peaceful, resolute feeling, you're right, maybe it doesn't feel that joyful, because it feels like this is going to be a slog. This is going to be a long, arduous journey. And it's not going to be a slog, because once... Well, anyway. The way to realize it's not a slog is to understand the elegance of Highest Yoga Tantra. And that actually attaining enlightenment is very easy. It's literally just thinking 'I' on a Buddha's body and mind, and never stopping doing that. That's all we have to do for ourself. So we want to get a better sense of what that's like. And the more we get that sense for ourselves, we'll feel like that's all everyone has to do. And that's actually very easy. And yeah, we will feel joyful, definitely. The more we see that kind of ease and elegance of it. Okay. In summary, everyone needs Dharma. That's the mantra."
+      }
+    ],
+    "announcements": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:43:56",
+        "text": "Okay, so let's take a break now. We'll come back at 6:16. Let's try to really make sure we are back and started at 6:16, because I know sometimes we say the time, and then the poor online people are waiting, and it's a while. So we'll all take responsibility to make sure we're back when we say. Okay, that's it."
+      }
+    ],
+    "dedication": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "1:44:27",
+        "text": "Let's dedicate now. We can think through the virtues we've collected through practicing, meditating, discussing. May all living beings find lasting peace of mind, enlightenment. We can make any personal prayers or dedications. Okay, thank you. Okay, thanks."
+      }
+    ]
+  },
+  "session2": {
+    "chantedPrayers": {
+      "time": "2:14:24",
+      "text": "LIBERATING PRAYER\n\nO Blessed One, Shakyamuni Buddha,\nPrecious treasury of compassion,\nBestower of supreme inner peace,\nYou, who love all beings without exception,\nAre the source of happiness and goodness;\nAnd you guide us to the liberating path.\n\nYour body is a wishfulfilling jewel,\nYour speech is supreme, purifying nectar,\nAnd your mind is refuge for all living beings.\n\nWith folded hands I turn to you,\nSupreme unchanging friend,\nI request from the depths of my heart:\n\nPlease give me the light of your wisdom\nTo dispel the darkness of my mind\nAnd to heal my mental continuum.\n\nPlease nourish me with your goodness,\nThat I in turn may nourish all beings\nWith an unceasing banquet of delight.\n\nThrough your compassionate intention,\nYour blessings and virtuous deeds,\nAnd my strong wish to rely upon you,\nMay all suffering quickly cease\nAnd all happiness and joy be fulfilled;\nAnd may holy Dharma flourish for evermore."
+    },
+    "teaching": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:18:14",
+        "text": "Okay, everyone, welcome back. So now we're going to move on to the delusion of attachment, and hopefully the main thing that we can get to as we look at this is the stage which we call recognize, in the three-step process of recognize, reduce and abandon, which is the way that we deal with any delusion. Recognize, reduce, abandon. And so, recognize means identify and be aware of its faults. That's recognize. And you can infer and have a wish to destroy it. Reduce means apply the opponents to whatever delusion it is, like if it's anger, it's patience. If it's attachment, it's non-attachment. And then abandon means fully eradicate the delusion, especially through realizing emptiness and attain a lasting cessation of it. So, the reason why we want to work on the recognize stage with respect to attachment is because attachment is much harder to identify than other delusions. And it often feels pleasant when it's present. It often feels good when it's there. So, the recognize stage both helps us see it and involves thinking about its faults. So, that opposes the feeling that it's pleasant part, the thinking about its faults. And then just noticing at all deals with the it's hard to notice part. So, hopefully by then we can just feel like, okay, I have a way forward to really try to recognize attachment in my mind. And even though we all know this at different levels, there's definitely like improvement that we can all do. I know I can definitely improve this. I'm sure we can all improve this in certain ways. So, please don't think like that somehow a bit basic or whatever of an activity. Okay, so page 171, attachment."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:20:31",
+        "text": "Attachment is a mental factor that perceives an object, considers it to be beautiful or pleasing, and wishes to obtain, touch, possess, and not be separated from it. I'll briefly read the explanation of how it develops in the mind because it's a little bit more and it's useful to have the elaborated on explanation of how it develops. So, here Geshe says, the definition of desirous attachment is a deluded mental factor that observes its contaminated object, regards it as a cause of happiness, and wishes for it. Slightly different definition. And then it develops as follows. So, this is a set of processes. First, we perceive or remember a contaminated object. Second, and feel it to be attractive. Third, then we focus our attention on its good qualities and exaggerate them. Fourth, with an exaggerated sense of the attractiveness of the object, we then hold it to be desirable and develop desire for it. And then, lastly, finally our desire attaches us to the object so that it feels as if we become glued to it or absorbed into it. Only when all these stages are completed has desirous attachment occurred. So, first we perceive or remember a contaminated object, which means true suffering. Something that we're regarding as inherently existent is a key bit that we want to always remember. But it's nice to combine: and is not a cause of happiness. But it's implied because anything that we're related to as inherently existent is not a cause of happiness. But it can just help us clarify what that means a little bit. It can just help a little bit to think of it like that. So, first we perceive or remember a contaminated object.",
+        "note": "Reading from Meaningful to Behold, p. 171 (paragraphs 655-656); then Geshe-la's definition of desirous attachment and the stages of its development, from another of his books (not named on the recording)"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:22:48",
+        "text": "So, we're thinking about something that we're viewing as inherently existent. Then, we feel it to be attractive. Then, we focus our attention on its good qualities and exaggerate them. So, that stage is one of the main stages we can intervene at. Obviously, we can intervene at the stage of observing a contaminated object by remembering that everything is emptiness in disguise. But that's hard to remember all day. And it's a little bit hard to even stop at the attractive stage because often the second we remember something that we normally get attached to, that we're viewing as a contaminated object, it kind of comes with its attractiveness. It is a distinct stage, but often it's so fast, like lightning, that it's hard to intervene somewhere between viewing it and then thinking it's attractive. So, when you think about someone that you're attached to, are you like, first I observe them. Then, they're attractive. They kind of come together. But it is actually sequential. It's just they've become mixed. But we can intervene very clearly at the third stage. And this is one where we have a huge leverage point. It's like a fulcrum or something. So, we focus our attention on its good qualities and exaggerate them. That's something that we can take charge of immediately, like today. And it's where a lot of our power comes in dealing with attachment, is actually solving it at that level, changing our inappropriate attention. Then, with an exaggerated sense of the attractiveness of the object, we hold it to be desirable and develop desire for it. So, what that means is that we're imputing it as inherently attractive or desirable."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:25:06",
+        "text": "So, we're kind of thinking, when Geshe-la says here, hold it to be desirable, it's kind of saying, it is desirable on its own. That's where the choice starts to break down for us, like our ability to do anything else. And it's really fascinating to look at the things that we're attached to and to say, they seem desirable on their own. But it's absurd, because other people do not feel that way at all. But they just so do. It feels completely factual, right? They just are desirable. And so, that's really helpful to see, because it doesn't feel optional once we think of something as desirable on its own, but it is so obviously just coming from the mind, because not everyone agrees, and there's a ton of things that we once felt was really desirable, and now we find repulsive, or just boring, or uninteresting altogether. And when that happens with a person, or a substance, or an experience, and we've made that transition from thinking, it is desirable, period, to, ew, yuck. That's really helpful, to have those data points. And to go, ah, that's proving that the things I'm now viewing as desirable on their own, they're just like this thing that I changed my mind about. It's showing how the mind is distorting, which is one of the effects of delusion, to distort. And then finally, our desire attaches us to the object so it feels as if we've become glued to it, or absorbed into it. So, experientially, that means it's hard to stop thinking about it, is sort of that stage. But also, there's a sense that we now need it for us to be happy. And then the subtext of that is, therefore we are unhappy when we don't have it."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:27:22",
+        "text": "That's one of the really perverse effects of delusions, especially like attachment. It is being developed in the name of pleasure and enjoyment, but it makes us pained to simply not having the thing that we're attached to. It hurts us, as long as we don't have it. So this thing that's developing in the context of fun and enjoyment and whatever, is now paining us every moment that we don't have the thing. This is why it's very unkind to reverse engineer attachment in someone else, which we often do. People read books on how to do this, how to get other people attached to them. It's very unkind, because we're saying, I'm going to make you so pained by not being around me, that you're going to need to be around me. It's not a good thing. It turns Shakespearean at some point. It turns into tragedy. Guaranteed, right? At some point. Okay, so that's that last stage. There's an aspect of it which is, it's hard to just stop thinking about it. There's a kind of compulsive thinking about the thing, but there's a sense of two of, when I don't have it, I'm now unhappy. This is like what good marketers do to people. They make people unhappy by not having their product. It's not necessarily that people just want the product. It's that they've now gotten to the point where they're unhappy by not having it, because they feel that they're lower status, or they're not as good as other people, or they're going to be disrespected, or they're not going to fit in. And that pain is strong enough to get them to go get the product. That's the job of a good marketer. Basically make you feel so pained you don't have the object that you have to go out and go buy it. Not kind, also."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:29:43",
+        "text": "So, what often happens when we're working with delusions is that these processes feel like they happen instantaneously. And we're left responding to the delusion at that last stage. And maybe even a few beats after it. And what we want to start to do, right, is to see there's a bunch of sequential steps that are occurring. And that we have choice to do something about any of those steps. But especially there's some major kind of fulcrum points, like points of leverage. And especially the bit on where we put our attention to, when we're exaggerating the good qualities of something. That's like the biggest one. It's like, I don't know, maybe in our life we're healthy and then we get sick. And it feels like I was healthy and then I was sick. What the heck? But then over time we start to realize I was healthy and then I was working too late. And then I wasn't eating well. And then I was hanging out with a bunch of sketchy people who were breathing a bunch of germs all over my face. And then, you know, something happened and then I'm sick. And it's like, oh, there's all these sequential steps. I wasn't just healthy, then sick. I was healthy and then my immune system was weakened and then I was exposed to some kind of illness. And then it took root. And then it built up. And it had enough time to grow and expand. And until at some point it manifested the symptoms. But we don't just go like healthy, healthy, healthy, healthy, healthy, sick. Instantly. There's something that's happening in between, right? There's a process that's happening from healthy to sick."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:31:55",
+        "text": "It might be invisible at first, but over time we'll actually be able to see that there are discrete things that occur in between that we can intervene at. So it's the same with the development of any state of mind and especially the delusions is where we want to check this process. Is that okay? Yeah, we get the stages of delusion? I hope that's okay that we went over that. I know we do know these kind of things. But maybe we want to play around with this a little bit. And the recognizing of attachment. This is part of it. Like seeing the stages develop and evolve with things. Oh, let's get Miss Alexis the mic."
+      },
+      {
+        "speaker": "Alexis",
+        "time": "2:32:52",
+        "text": "Would you say it's connected to jealousy also? Like when you're jealous of someone and you want that. Then for me, like if I'm jealous, that means I want that thing. So I think that thing is going to make me happy, but I don't have that thing. So it would be attachment or no?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:33:16",
+        "text": "So you're asking a little bit about the relationship between jealousy and attachment? Yeah, so there's a few different things going on here. There's covetousness. There's jealousy. There's also envy, which is very closely related to jealousy. And there's attachment. These are all definitely in like a little awful, painful network of action. But they're not the same. So attachment is what we're just looking at. Jealousy is actually a mind that's displeased at other people's happiness and good fortune. Envy is more like what people usually mean when they use the word jealousy, which is like wanting what people have. And then covetousness is like formalized envy, where we're now like planning to obtain what someone has, like wanting it to such a degree that we're actually like thinking about going about obtaining it. Yeah. So yeah, they're all definitely linked for sure. Like we only covet things and become envious of things that we're attached to. And we only usually get jealous of people, basically we're unhappy about their happiness or good fortune, when we're attached to something that they have that we don't have. And that then kind of breeds the jealousy. Basically we take out our attachment and disappointment about our attachment on them. Again, this is like what social media is designed to do. Make people jealous of each other, and drive each other crazy. I'm joking a little bit, but it's kind of what it does a lot of the time. Anyway, does that make sense, Alexis? Yeah. So they're all definitely connected, but they are different minds. But it is useful to explore it. And we did a bit on jealousy a little bit earlier. There is more that comes in the anger chapter."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:35:25",
+        "text": "But one of the important things to know about jealousy is that a lot of our anger is rooted in jealousy. And often we think about... If we have a kind of anger that we don't really know how to solve, or that it's not obvious how to move on from it, and maybe we're having a hard time solving it, this is a really good place to look at the jealous mind. Because it's often because it's actually jealousy that wasn't fed, and satisfied, and then it turned into anger. And it's kind of a different route than some of the normal anger, which is just like viewing people as enemies, and hating them, and not liking them. Anger that comes from jealousy is actually coming from a slightly different place. It's basically, we're attached to something, someone else has that in some way, we feel insecure, we then start to feel unhappy about their happiness. And then we start to judge them and dislike them. But we actually don't dislike them and judge them because of them, we're judging them and disliking them because we're jealous. And it's just hard to look at, because it feels kind of ugly when we see that. It's one of the yuckiest little delusions, because it's so obviously drowning in insecurity, and pointlessness, and it's so futile, that it's a little bit hard to accept when it's present. But yeah, we can look at it. If we have a kind of anger at certain people in our life, or just a kind of judgment we're always finding with them, and we haven't been successful at working with it, it's a really good place to look. Like look at the jealousy mind. And it's usually lurking there. Okay. Let's see. Okay, so that was a bit about development of attachment."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:37:32",
+        "text": "Geshe goes on to say, attachment works in two related ways. Wishing to obtain a beautiful object not yet possessed, wishing to never be separated from that object once it is possessed. The ordinary relationship between two members of a couple illustrates both types of attachment. In the beginning, they wish to be with each other. This is the first type of attachment. It is funny to reframe this. It's like modern romance story of our world. We think it's so noble and beautiful. There's tons of billions of movies about this. But if you reframe it in the context of attachment, it's just completely wretched and sad. It's like, I viewed you as, I viewed an inherently existent person, who's not even you, as the cause of my happiness. I exaggerated it, and I was so pained at not being able to obtain you, that I chased after you, and convinced you to do the same thing with me. It's like, it's not that pretty, actually. Anyway, that's kind of what's happening. So, you don't have to tell your partner that. But, it's kind of like what happens, right? I'm in such pain, that I haven't obtained this contaminated object, that I'm forced to buy them flowers now, and chocolates, and message them a bunch, and look really pretty for them, so that they feel pained about not obtaining me. And it is only when they're in such pain at not obtaining me, that we will then get together. And we know really well. It's like, no surprise that these things are messy. No, of course, we can get into a relationship out of pure love, just wanting them to be happy. And I'm sure, since we're all Buddhists, that's the only drive behind our relationships in our life.",
+        "note": "Reading from Meaningful to Behold (paragraph 656)"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:39:38",
+        "text": "And everyone that we're meeting, and who we're messaging on our dating apps, it's only out of our deep wish for them to be happy. That's probably a little bit of a mix. Yeah, so once we are with someone, oh, sorry, that's first step. The first type of attachment. Geshe says, wishing to obtain a beautiful object. There's a possessiveness to attachment, a kind of controlling, owning feeling. You're mine. You're mine. Don't talk to anyone else. Don't hang out with other people. It's like trying to control, and then afterwards, the desire arises never to be apart from each other. This is the second type of attachment. That's mind-bogglingly painful, right? Because it's impossible to fulfill. Because one of us is going to die at some point. And then, these days, good chance we'll just break up before we die. Anyway, so, it's a very painful state of mind, because in the back of our mind, the attachment mind doesn't care about whether something's true or not. This is where all the envy, and also jealousy in relationships comes from. Wanting to kind of possess the person, and then never wanting to be separate from them. It leads to a lot of controlling behavior, trying to make someone what we think that they should be. And it's always important to remember, love never controls. Love is never about controlling anyone. So we can check, like in our relationships, both romantic and friendships, if we're trying to control people, that's not our love. That's something else. It's like, you know, Geshe-la really is such a good example of this, because over the years, he's asked billions and billions of times by people, what should we do about this person?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:41:45",
+        "text": "What should we do about that person? How should this center deal with this challenging individual, and that challenging individual? And he'd just say, like, people have choice. You can't control anyone. They have choice. Yeah, if they have like a role at the center, and they're not fulfilling that role, they have made their choice to be asked to leave, right? But you can't control someone to be a certain way. He had this kind of, almost like a libertarian kind of like way of thinking, not politically, but like that sense of like, people have choice. You can't control people. You can't go around controlling everyone, making them do what we think they should do. They've got choice. They've got freedom. And even like he lived with these dogs for a long time, and the person who lived with him and the dogs said, the dogs loved Geshe-la the most, by far, out of everyone, because he had no interest in, he had no attachment for them, basically. So they just felt totally safe. And they just felt like there was no neediness from his side at all. He was there, he'd pet them if they came by, but he had no ulterior motives. And they just felt so safe and comfortable with him and loved him so much in that space. That's why your cat hates you. Especially the cat. They're like a teenager. They don't want to be, they definitely don't want to be needed. That's really funny. Anyway. The point of all this, sorry, I didn't want to divert us. The point is, it's like, love does not control. Love never controls. And people have choice and they have freedom. And this type of attachment makes us into a control freak. You know, the other person. This can also arise in relation to material objects."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:43:55",
+        "text": "Under the influence of this delusion, our mind is absorbed into the desired object. In the same way as oil is absorbed into cloth. Just as it's very difficult to separate oil from the cloth, it is stained, so it is difficult to separate the mind from the object of attachment with which it has become absorbed. So this is a classic analogy. Anger is likened to dirt and cloth. Attachment is oil and cloth. And the reason that we always use this analogy is because it's trying to make it clear that it's very hard to identify and hard to separate attachment from the things we're attached to. It's just trying to help us, like, set the bar a little lower for success and then to just be patient with ourselves as we work with it. Because it's a lot harder to work with than other delusions. Things like anger are really not that hard to work with, comparatively speaking. But attachment does take quite a bit of time. And, yeah, it's just shared here, like, to let us be gentle with ourselves as we work with attachment. We want to be vicious and bloodthirsty towards the delusions, definitely, but we still need to be gentle with ourselves on our process with working with attachment. Or else we can really drive ourself a bit mad once we see the challenges that come. And just to say the last thing about this, there's a twofold reason, right? One, like, why it's the oil. One is because attachment often feels very pleasurable in the moment. Before we've had the pain of losing something or the fear of losing it, there is often a pleasure in the mind of, like, pursuing it and kind of getting it, like the kind of game of it all."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:45:59",
+        "text": "So often, because of the pleasure that's there, it's hard to see it and have an incentive to deal with it, where, like, anger feels so awful that we're so motivated to deal with it because it feels terrible. So that's one reason. The second reason is because the stage about views it to be desirable, remember, in the progression of attachment. So the mind of attachment often feels invisible because the object just feels desirable. So what it does is it projects the thing as inherently desirable. So it doesn't feel that there's any choice from our side involved in that. It doesn't feel like there's even any mental process in it. Like, the mental process seems invisible. The thing just feels like a walking, talking, desirable object. So it's just natural. We're responding naturally how everyone on earth would respond. And you'll notice, you know, people will come, maybe you teach a class, they'll say, but this is just natural. It's natural to be attached. And this is kind of what it's getting at. Like, if something is just naturally, inherently desirable, attachment's just the proper response to it. So it makes it much harder to see. It basically looks invisible. It just makes the thing look inherently desirable, that there's no projection going on at all. Okay, so that's that. Then, it's because of our attachment that we continue to wander in samsara and experience infinite suffering. The prerequisite for achieving liberation or full enlightenment, or even for ordination as a monk or nun, is the mind of renunciation. Attachment to the transitory pleasures of this world prevents the mind of renunciation from arising. Right, because we're just kind of thinking, but it's fun.",
+        "note": "Reading from Meaningful to Behold (paragraphs 657-660)"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:48:09",
+        "text": "Samsara is great. So how can we view it as the nature of suffering? From the beginning of this time, we've been unable to free ourselves from the prison of samsara. Attachment is what keeps us bound in this prison. If we have the sincere wish to practice Dharma, we must renounce the whole of samsara. We can do this only by reducing our deluded attachment. Once we have recognized our attachment, there are two ways of abandoning it. We can overcome this delusion temporarily by meditating on the repulsiveness and the impurity of the desired object, and then considering the many faults of the delusion itself. So that's the recognize and reduce step. If we practice continuously in this way, we can definitely reduce our attachment. In the eighth chapter of the text, Shantideva explains this practice in more detail. The method described above is only a temporary antidote for our attachment. If we want to remove it completely, we must uproot the underlying cause, not only of attachment, but of all the delusions, self-grasping. Only by meditating on emptiness, Sanskrit shunyata, are we able to uproot self-grasping completely. To attain complete liberation from suffering, we need to develop not only a realization of emptiness, but also renunciation, tranquil abiding, and superior seeing. These are the two adaptations on tranquil abiding and superior seeing in chapters eight and nine, respectively. Okay, so again, the main thing that we want to work on with respect to attachment is just recognizing it, and this means seeing it and then thinking about its faults, and just seeing it as an enemy for us throughout the day."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:50:13",
+        "text": "So this takes a bit of mindfulness and alertness, and we have to be on it. One of the simple ways to bootstrap this practice is to just have a little buffer, one-minute buffer, between us and the things that we're attached to, that we're pursuing. So if it's a person that we want to message, it's a one-minute buffer before we message them. If it's a website we want to check, it's a one-minute buffer before the website. If it's a cupcake that we want to eat, it's a one-minute buffer before we get anything done. But if we just choose a few things, like if a thing is food, if that's a simple area to kind of look at, and it feels not too controversial for us to start working on, that would be a nice one. Like, okay, let me get the one minute before I do any kind of impulse eating. If it's more like tech stuff, it's like, okay, I'll get one minute before I start scrolling and checking the internet. If it's certain relationships, it's like, okay, one minute before I just do the messaging and calling and whatever. So it's probably impossible to do it all day with everything, but we can choose an area, like a genre of something that we're attached to and enforce this simple method. So it's just like a one-minute buffer. You can even have a little timer. It's very interesting to do this because we'll notice at first we do not want to do it. It's like, no. I don't want to. I don't want to wait. I don't want to look at this. I don't want to see what's going on. And that's part of the practice of just doing it and being willing to even do it is part of actually working on attachment. It's basically a signal that we're actually committed to overcoming attachment."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:52:21",
+        "text": "Until we're willing to wait one minute before we follow the things we're attached to, we don't really want to let go of it anyway. It's like, I just don't even want to. I'm not willing to wait a minute. So this is part of the practice is just waiting a minute and being willing to. And we'll notice at first, yeah, we really don't want to. Also, sorry, part of this is that because a lot of attachment functions as an escape, basically by putting us in a trance from our pain, that minute kills a lot of the luster. It kills the kind of sexiness of it because it's, the reason we keep going to it is because it's a quick fix, a quick escape. So the second we put in a little buffer, it sort of kills the escape, the trance. It's like imagine the slot machine addict having to wait a minute between every pull they got. It would be, it would lose the fun. It's like, no, I want to keep pulling. Every time I lose, I want to pull again. I want to put another coin in and pull again. Sort of buffer, it kind of kills that. Okay, so we take the one minute pause. And then in that pause, all we try to do is we try to identify how the attachment is developing in that moment. We try to see, can we identify any of those steps? Like, oh, I'm exaggerating the good qualities or I'm viewing as desirable. I feel my mind has become glued into it. I feel pain that I don't have it. I'm observing a contaminated object. We just try to see what are the steps that we can observe in that moment. And if we have time, and we can remember the faults and the pain of attachment in that moment, then we can kind of recall it."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:54:24",
+        "text": "To make this practice work, though, is that we have to have an agreement with ourself beforehand that we're allowed to move on after a minute. So you have to be like, I get a minute, but then I'm allowed to do whatever I want to do after the minute. And that's helpful because it allows our mind to actually be willing to do the practice. So you're like, you may not want to follow the attachment afterwards, but it's good to just say, like, it's a one-minute pause or I'm going to look at attachment and its faults, see how it's developing. And then I have freedom to do what I need to do afterwards. That's the deal. And it basically allows the mind to be willing to give us a minute. Yeah, and then, like, of course, we can try to redirect the minds in those moments, but that's not the main point of this. It's really just to kind of see it developing in an action and try to remember the faults. If we did want to redirect it, we could, like, redirect the attention and bring in some opponents, like renunciation and so on, but it's often not that skillful to rush to the opponent. It's much more skillful to learn about the enemy, see how they behave, see their movements and their machinations and all the little tricks they try to pull similar to probably where we've gotten with anger and stuff, right, where we feel like, I see now the faults of anger. I'm so clear. I don't want to follow it. And maybe day one, we didn't feel that way. We felt like it was charging us up and giving us energy, and now we're just so sure we don't want to be in it. We want to get there in the same way with attachment, right?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:56:28",
+        "text": "Alexis, yep."
+      },
+      {
+        "speaker": "Alexis",
+        "time": "2:56:30",
+        "text": "Did I max my questions? Tell me."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:56:33",
+        "text": "No, no, there's no max. Please, yeah."
+      },
+      {
+        "speaker": "Alexis",
+        "time": "2:56:36",
+        "text": "Just wondering, with attachment to the delusion of, what's the thing? Inappropriate attention. Could I do it with that as well? Like, when I'm having a thought that I shouldn't have, give it at least a minute where, like, I'm attached to thinking a certain way about myself. And instead of doing that, having that buffer a minute to do it, could you use it that way also, or that wouldn't be attachment?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:57:10",
+        "text": "Yeah, so you're asking about if we're trying to stop thinking a certain way about ourselves, there's some kind of negative self-narrative, how would we apply this similar kind of buffer to that? Is that your question? Yeah, or would that be attachment?"
+      },
+      {
+        "speaker": "Alexis",
+        "time": "2:57:30",
+        "text": "Would that be attachment to, like, because I'm just thinking like for an emotion, if I could apply that to it instead of an action."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:57:40",
+        "text": "Yeah, so when we have a kind of habit of, like, negative self-talk, what this is, it's basically self-cherishing. And what's happening is that we're thinking, first of all, that that is us. Right? Some I am this, I am that. So that's the first, that's self-grasping, the first step. So first we're thinking that that's us. Then we're thinking that that person is important and they deserve our energy. That's self-cherishing kind of step one. And then self-cherishing step two is where we start, like, attacking it. But it's actually a form of cherishing it. It's a form of believing it and thinking it's important because it's worth our energy to attack. And we're reifying the identity while we do that. So to work with that, what we want to remember is I don't need to fix that self. What I need to stop doing is thinking that that self is me. And it's a really good like mantra to get into. So like, if we think I am this, I am that. Like, I don't need to fix that self. What I need to stop doing is thinking that's me. Right? And so the self-cherishing mind and then eventually that kind of self-deprecating mind has already missed the bill a bit because it's thought that that's us. It's thought that that us who's not us is really important and deserves our energy to attack and thinking that it should be better than what it is. And then it's making us attack. Right? So to work with that, we need to like really cut it at that early stage. Yeah. And just think like I don't like let's say we say I'm a loser. I'm awful. I'm a failure. You know, these horrible things that our delusions tell us."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "2:59:46",
+        "text": "So we're grasping at a self that has these qualities which means like we're believing that that's us. Then we're thinking that that us is important. Important enough to think about a lot. And then we're thinking I need to fix it. I need it to be better. But all those things are superfluous because those things aren't us anyway. So it doesn't need to be better. It doesn't need to change. It's not us. Right? So we don't need to fix that self at all. It is actually unfixable anyway because it's not us. It's not an existence. It's a hallucination. It's self-grasping and self-cherishing. So I know this is a little different than what you're asking. You're asking about just pausing. And we can pause but this is like kind of what we would probably want to do in that pause. Actually maybe what you might want to do in that pause with this specific delusion is ask how is this coming from trying to like how is this coming from thinking a non-existent self is important? Like asking that question with self-deprecation is really helpful. It's like oh I'm thinking a non-existent is really important. It's so important I need to think how terrible it is and how awful it is and how much it needs to change. That's how important it is to me. It's a non-existent though. It's not me. So that would be something you can explore like in that little minute pause. But that's not the practice for this week. The practice this week is specifically about attachment. Yeah. If it was around like self-deprecation attachment it would be like how am I attached to being something I'm not? And looking at that attachment. And then we could look at that you know in its own way. But yeah, anyway thanks, thanks, Alexis. Anything else online people? Oh Anne, yeah, hi."
+      },
+      {
+        "speaker": "Anne",
+        "time": "3:02:08",
+        "text": "With regard to this project and something that we would be taking a one minute pause around could you please give some other ideas about what would be good objects of attachment?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:02:21",
+        "text": "Pausable. Pausable objects you mean?"
+      },
+      {
+        "speaker": "Anne",
+        "time": "3:02:25",
+        "text": "Yeah. Thank you."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:02:28",
+        "text": "That wasn't a dog pun. No? Pausable. Anyway, okay. Sorry, sorry. Yeah. We can do any of the eight worldly concerns. Okay. Anything pleasure related, reputation, praise, reputation, yeah. Avoiding criticism. Being liked. We could take yeah, again, individual relationships, people, the idea of a relationship. Anything that kind of is on the loneliness axis for us. Anything that emerges from loneliness, any kind of behavior that comes from that mind. Substances, food, drink. I think that covers a lot of it. There's also like more ethereal things like our own ideas, our own opinions, our own spiritual tradition, our own practice, our own idea of our practice. There's stuff like that, but on a day-to-day basis they're not a little bit, they're not really as interesting and as pertinent as just the base things that we're attached to. Which are like usually somewhere within the eight worldly concerns. Is that okay?"
+      },
+      {
+        "speaker": "Anne",
+        "time": "3:03:57",
+        "text": "Yeah, very helpful."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:03:59",
+        "text": "Cool, okay. Everyone get the idea of the practice? Yeah? Okay, let's take some time to discuss now. We have no David here to decide our group. Oh, he already gave us groups? Well done. Well, that's that. He gets all the points for today."
+      }
+    ],
+    "pairedDiscussion": {
+      "status": "removed",
+      "time": "3:04:26",
+      "note": "Paired discussion from approximately 3:04:20 to 3:21:28. The groups were set in advance by David and not announced on the recording (KK: 'Oh, he already gave us groups?'): Alexis & Sumit, and a trio of Byron, Mimi & Suzanne. Online, Adriana and Marianne talked together."
+    },
+    "practiceDiscussion": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:21:28",
+        "text": "All righty-o, everyone. We're waiting for maybe two more people to appear. We can all watch our mind for 20 seconds. Not the full minute yet. Okay. All right. Eight seconds. So we did look at two practices, thinking everyone needs Dharma, and then this practice of the one-minute little buffer pause. Did anyone have anything alternative to offer that you'd like to do instead, or a derivation of this, or a flourish? A little practice flourish, like you do it with a twinkle in the eye, or a little curtsy when you do the practice? Adriana, yes."
+      },
+      {
+        "speaker": "Adriana",
+        "time": "3:22:51",
+        "text": "Marianne and I were talking about, I hope this is okay, Marianne, about aversion. We both seem to have more aversion problems rather than attachment. So I was curious if you think the one-minute pause will also work?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:23:07",
+        "text": "Yeah. So noticed aversion problems more than attachment. The key, though, there is that all aversion problems are second-order attachment problems. They're emerging from an attachment problem. Yeah, so aversion never happens outside of some kind of attachment. Geshe-la explains in How to Solve [Our Human Problems]. He says first what happens is our mind is a bit unhappy, and then we either really want something or we really don't want something, and then that happens. And then that unhappiness starts to build and turn into anger. And so it's basically we're attached to either something happening or something not happening. And then that, when we don't get that, then that turns the mind into anger or aversion. So it's great, yeah, to notice this. And that can be like a signal, like, oh, there's the aversion. And then we just want to ask, okay, where's the attachment at the root of that aversion? Does that make sense?"
+      },
+      {
+        "speaker": "Adriana",
+        "time": "3:24:19",
+        "text": "Yeah, I think for me, I think I need to just find the attachment."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:24:23",
+        "text": "Yeah, exactly. Sometimes when we're so used to certain types of aversion, the attachment dimension of it is a bit invisible. It's similar to the point I was trying to raise earlier about jealousy and anger, where jealousy that turns into anger, the jealousy is often invisible too. It's just the aversion and the anger that we're aware of. And so it's definitely the case, like often with forms of aversion, that the attachment presence is a bit hard to see at first. But once we see it, it does kind of unlock the ability to work with the aversion. Like one of the most classic examples is just being attached to how we think people should be. And then on the basis of that attachment, they are not that way. And then we feel aversion. And the aversion is simply coming from the attachment to how we think that they should be. Anyway, but that's one of the illustrations. But there's like a lot of versions of that. Yeah, thanks, Adriana. That's a good point and a nice thing for us to think about. Any other last points or declarations? Alexis, yeah?"
+      },
+      {
+        "speaker": "Alexis",
+        "time": "3:25:39",
+        "text": "I first want to see how long a minute really feels like. Like, I mean, when you said a minute, I was like, a minute? What's going to be going on in a minute? But I don't even think I realize what a minute is. You know? I mean, so I think what I'm going to do, at least to start this off, is if I have like a knee-jerk reaction to do something, I'm going to just see what, I'm just going to do the minute thing."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:26:11",
+        "text": "Yeah, a minute of watching the mind. Yeah, it is kind of a funny little thing. And it's a huge practice, though. It's really delightful. You don't have to just do it with attachment. You can do it with other things. But just a minute pause of watching the mind before action, I guarantee it will leave a big imprint on us if we can create the discipline. At the very least, it's slowing us down. Yeah. Okay. Anne, was that a last hand? A non-digital hand that was a real-life skin hand. You're muted. I see the lips moving."
+      },
+      {
+        "speaker": "Anne",
+        "time": "3:26:57",
+        "text": "I've wasted all this time to say, I think we only have one minute, so I should let it go."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:27:05",
+        "text": "I mean, is it going to take more than a minute? No. Or in 30 seconds? Come on, let it out. Let it out."
+      },
+      {
+        "speaker": "Anne",
+        "time": "3:27:12",
+        "text": "All right. So it's very clear if the attachment is like candy, wait a minute before the candy. But if it's a little more vague like praise and recognition, it's hard to know because that's going to be mine for sure. It's hard to know like when am I feeling the impulse to get that because sometimes I don't even know what's motivating me. So any tips about that?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:27:34",
+        "text": "Yeah. Good point. So we have to see. It's like this is a strange example maybe, but it's like when people are trying to look at these corrupt politicians or whatever, they're like, where's the money coming from? And you try to trace back where the money's coming from. And you should see, ah, that's why they're voting like that and doing that. They're getting a bunch of money from these sketchy people, the same ones who were there earlier that were giving us bad influences. And so what we do to do this, what we're describing is you just look at our life and we see the things that we do that are not making our life better. And what we try to do is see like where's the money coming from? Where's the energy into those activities coming from? And if you do this ahead of time, we'll see, oh, it's coming from my wish to be liked or praised or validated. This action is and that action is and this action is and that action is. And once we outline that, then we can kind of keep an eye out for those kind of actions. Thank you. Yeah. Thanks."
+      }
+    ],
+    "conclusion": [
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:28:44",
+        "text": "OK. Thanks, everyone, so much. It was a delight. Holiday party on Saturday. Come one, come all. 11 to 1, an important day for our community to get together and be with one another and meditate on love. And just, yeah, have our whole sangha together. And the next week we have our day-long Powa workshop, too. So we've got two fantastic events coming up. So please come along if you can. Oh, Marianne in the 10th inning."
+      },
+      {
+        "speaker": "Marianne",
+        "time": "3:29:13",
+        "text": "Is this a dog-friendly party?"
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:29:16",
+        "text": "Is this a dog-friendly party? I mean, that's beyond the scope of my ability to answer."
+      },
+      {
+        "speaker": "Student",
+        "time": "3:29:25",
+        "text": "Because I know that your status has changed."
+      },
+      {
+        "speaker": "Kadam Kyle",
+        "time": "3:29:33",
+        "text": "Now he's become biased. We're going to have a dog kennel in the basement. Oh, now Anne has one on her lap. Oh, gosh. OK. I am unfortunately not the one who gets to decide those things. I think that is a Jeremy thing, ultimately. The only challenge with dogs in the center is the allergy bit. That's the only bit that makes it complicated, where people who have serious allergies, and they're not welcome because the dog is welcome. So we do say everyone is welcome, but we don't want to necessarily welcome a person who then forces everyone else to be unwelcome when they get sick. So that's the complication, right? But it's not my call. It's more of a Jeremy, Admin Director, call. So we can check with him. Yeah, for sure. OK. Oh, gosh, next Sunday's discussion. That's right, yes. So Sumit will be finding two partners to lead us valiantly as we explore all this good stuff that we've done. Everyone come with questions, too, yeah? One-sentence questions that got thought about. No monologues. Save it for your acting class, your monologues. OK, no more. All right, let's dedicate. So you can think of the virtues you've collected through practicing, meditating, discussing. May all living beings find lasting peace of mind, enlightenment. OK, thank you. Thanks, everyone. See you later."
+      }
+    ]
+  }
+}
