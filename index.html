@@ -1414,6 +1414,13 @@
             }
         }
         
+        // Name the recording host in the link label (older classes use Google Drive, newer ones TurboScribe)
+        function recordingHostLabel(url) {
+            if (url.includes('drive.google.com')) return ' on Google Drive';
+            if (url.includes('turboscribe.ai')) return ' on TurboScribe';
+            return '';
+        }
+
         // Render main content
         function renderContent() {
             const cls = classesData.find(c => c.id === currentClassId);
@@ -1492,7 +1499,7 @@
                         <span class="toggle">+</span>
                     </div>
                     <div class="section-content collapsed">
-                        ${cls.recording ? `<a href="${cls.recording}" target="_blank" class="recording-link">▶ Listen to the full class recording on Google Drive</a>` : '<p class="no-content">Recording not yet available</p>'}
+                        ${cls.recording ? `<a href="${cls.recording}" target="_blank" class="recording-link">▶ Listen to the full class recording${recordingHostLabel(cls.recording)}</a>` : '<p class="no-content">Recording not yet available</p>'}
                     </div>
                 </section>
                 
