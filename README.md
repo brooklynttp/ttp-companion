@@ -288,7 +288,7 @@ Pushing a new class file to `main` also emails subscribers (see below), so push 
 
 ## Email Updates (Buttondown)
 
-People sign up with the **New classes by email** box at the bottom of each class page. It posts to Buttondown (newsletter `davidherson`), which sends them a confirmation email and handles unsubscribes. The subscriber list lives in Buttondown, never in this repo.
+People sign up with the **Get notified when new classes are added** box at the bottom of each class page. It posts to Buttondown (newsletter `davidherson`), which sends them a confirmation email and handles unsubscribes. The subscriber list lives in Buttondown, never in this repo.
 
 `.github/workflows/class-emails.yml` sends the emails, using `.github/scripts/announce_class.py`:
 

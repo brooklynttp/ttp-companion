@@ -662,6 +662,7 @@
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 0.75rem;
+            text-wrap: balance; /* on phones, split into two even lines */
         }
 
         .subscribe-form {
@@ -1657,7 +1658,7 @@
                 <!-- EMAIL SIGNUP -->
                 <section class="section subscribe" id="subscribe">
                     <div class="section-content">
-                        <div class="subscribe-title">✉ New classes by email</div>
+                        <div class="subscribe-title">✉ Get notified when new classes are added</div>
                         <form class="subscribe-form" method="post" target="_blank"
                               action="https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}"
                               onsubmit="subscribeSent()">
