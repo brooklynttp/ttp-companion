@@ -649,6 +649,75 @@
             font-style: italic;
         }
         
+        /* EMAIL SIGNUP */
+        .section.subscribe .section-content {
+            text-align: center;
+            padding: 1.25rem 1rem;
+        }
+
+        .subscribe-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 26rem;
+            margin: 0 auto;
+        }
+
+        .subscribe-form input[type="email"] {
+            flex: 1;
+            min-width: 0;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: var(--cream);
+            font-family: inherit;
+            font-size: 1rem; /* 16px, so phones don't zoom in on tap */
+            color: #333;
+        }
+
+        .subscribe-form input[type="email"]:focus {
+            outline: none;
+            border-color: var(--red);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(201, 74, 74, 0.15);
+        }
+
+        .subscribe-form button {
+            padding: 0.6rem 1.1rem;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .subscribe-form button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(201, 74, 74, 0.3);
+        }
+
+        .subscribe-form button:focus-visible {
+            outline: 2px solid var(--red-dark);
+            outline-offset: 2px;
+        }
+
+        .subscribe-note {
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
         /* LOADING STATE */
         .loading {
             text-align: center;
@@ -1579,6 +1648,34 @@
             return '';
         }
 
+        // Email signup. The form posts to Buttondown, which opens in a new tab and sends a
+        // confirmation email; .github/workflows/class-emails.yml emails subscribers when a new class goes up.
+        const BUTTONDOWN_USERNAME = 'davidherson';
+
+        function subscribeBoxHtml() {
+            return `
+                <!-- EMAIL SIGNUP -->
+                <section class="section subscribe" id="subscribe">
+                    <div class="section-content">
+                        <div class="subscribe-title">✉ New classes by email</div>
+                        <form class="subscribe-form" method="post" target="_blank"
+                              action="https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}"
+                              onsubmit="subscribeSent()">
+                            <input type="email" name="email" required autocomplete="email"
+                                   placeholder="you@example.com" aria-label="Your email address">
+                            <input type="hidden" name="embed" value="1">
+                            <button type="submit">Subscribe</button>
+                        </form>
+                        <p class="subscribe-note" id="subscribeNote" aria-live="polite">A short note when each week's class goes up. Unsubscribe anytime.</p>
+                    </div>
+                </section>`;
+        }
+
+        function subscribeSent() {
+            const note = document.getElementById('subscribeNote');
+            if (note) note.textContent = 'Almost done: finish in the Buttondown tab that just opened, then confirm from the email it sends you.';
+        }
+
         // Render main content
         function renderContent() {
             const cls = classesData.find(c => c.id === currentClassId);
@@ -1686,6 +1783,7 @@
                         </div>
                     </div>
                 </section>
+                ${subscribeBoxHtml()}
             `;
         }
         

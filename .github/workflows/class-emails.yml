@@ -1,0 +1,66 @@
+# Emails Buttondown subscribers when a new class goes up on the site.
+# The work is done by .github/scripts/announce_class.py (see the notes at its top).
+#
+# Automatic: a push to main that adds the newest class file (classes/YYYY-MM-DD.json)
+# sends that class's email once the site has published it.
+# By hand: Actions > Class emails > Run workflow, with a class date and
+#   draft = save the email in Buttondown to preview it (nothing is sent)
+#   send  = email every subscriber
+name: Class emails
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'classes/*.json'
+  workflow_dispatch:
+    inputs:
+      class_id:
+        description: 'Class date, e.g. 2026-12-13'
+        required: true
+        type: string
+      mode:
+        description: 'draft = save in Buttondown to preview; send = email every subscriber'
+        required: true
+        type: choice
+        default: draft
+        options:
+          - draft
+          - send
+
+permissions:
+  contents: read
+  issues: write  # to open an issue if an automatic email fails
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0  # full history, to see which class files this push added
+
+      - name: Email subscribers about the new class
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          CLASS_ID: ${{ inputs.class_id }}
+          MODE: ${{ inputs.mode }}
+        run: python3 .github/scripts/announce_class.py
+
+      # A failed run only notifies whoever pushed, which may be an app rather than a person,
+      # so an automatic run that fails opens an issue (the repo owner gets notified).
+      - name: Open an issue if the email didn't go out
+        if: failure() && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Class email didn't go out" \
+            --body "The class email for this push failed, so subscribers haven't heard about the new class. The run's page says why: $RUN_URL
+
+          Once it's sorted out, send it by hand: Actions → Class emails → Run workflow, with the class date and mode **send**."

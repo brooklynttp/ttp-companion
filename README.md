@@ -14,6 +14,10 @@ brooklynttp/
 ├── index.html                          ← The app (single-page, all UI + logic)
 ├── README.md                           ← This file
 │
+├── .github/
+│   ├── workflows/class-emails.yml      ← Emails subscribers when a new class goes up
+│   └── scripts/announce_class.py       ← Builds and sends that email through Buttondown
+│
 ├── classes/
 │   ├── manifest.json                   ← List of class IDs to load
 │   ├── 2025-11-02.json                 ← Weekly class file (one per class)
@@ -277,6 +281,22 @@ For the full guide to processing raw transcripts, see `transcripts/TRANSCRIPTION
 3. **Update the manifest** → Add the new class ID to `classes/manifest.json`
 4. **Add the recording link** → Update the `recording` field in the class JSON once the Google Drive link is available
 5. **Test** → Open `index.html`, verify the new class appears in the chip selector and all sections render correctly
+
+Pushing a new class file to `main` also emails subscribers (see below), so push it once it's ready to be seen.
+
+---
+
+## Email Updates (Buttondown)
+
+People sign up with the **New classes by email** box at the bottom of each class page. It posts to Buttondown (newsletter `davidherson`), which sends them a confirmation email and handles unsubscribes. The subscriber list lives in Buttondown, never in this repo.
+
+`.github/workflows/class-emails.yml` sends the emails, using `.github/scripts/announce_class.py`:
+
+- **Automatic:** when a push to `main` adds the class file for the newest class (`classes/YYYY-MM-DD.json`), it waits until the class is live on the site, then emails every subscriber the topic, the week's practice, the commentary topics, next week's reading and a link. Edits to a class that's already up, and filling in an older week, send nothing.
+- **Once per class:** each email gets the Buttondown address `class-YYYY-MM-DD`, and Buttondown refuses a second email with the same one.
+- **By hand:** Actions → Class emails → Run workflow, with a class date and `draft` (save the email in Buttondown to preview it; nothing is sent) or `send` (email every subscriber).
+- **Needs** the `BUTTONDOWN_API_KEY` repository secret (Settings → Secrets and variables → Actions → Secrets).
+- **If an automatic run fails,** it opens an issue in this repo (so the owner is notified); the run's page in the Actions tab says why.
 
 ---
 
