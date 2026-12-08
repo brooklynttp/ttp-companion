@@ -136,7 +136,72 @@
             opacity: 0.8;
             margin-left: 0.25rem;
         }
+
+        /* Classes inside an opened month or year button */
+        .class-chip.in-group {
+            padding: 0.4rem 0.85rem;
+            font-size: 0.8rem;
+        }
+
+        /* Month and year buttons that fold older classes away */
+        .class-group {
+            background: transparent;
+            border: 1px dashed #c4b4a2;
+            border-radius: 20px;
+            padding: 0.4rem 0.6rem 0.4rem 0.85rem;
+            font-size: 0.8rem;
+            color: #6b5b4d;
+            white-space: nowrap;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .class-group:hover {
+            border-color: var(--red);
+            color: var(--red-dark);
+        }
+
+        /* Month buttons inside an opened year button */
+        .class-group.in-year {
+            background: rgba(255, 255, 255, 0.6);
+        }
         
+        .class-group.open {
+            border-style: solid;
+            border-color: #c4b4a2;
+            background: white;
+            color: #333;
+        }
+
+        /* A closed group that holds the class being shown */
+        .class-group.has-active {
+            border: 1px solid var(--red);
+            color: var(--red);
+        }
+
+        .class-group .group-count {
+            background: white;
+            border: 1px solid #e2d5c7;
+            border-radius: 10px;
+            min-width: 1.3rem;
+            padding: 0 0.35rem;
+            font-size: 0.7rem;
+            line-height: 1.3rem;
+            text-align: center;
+        }
+
+        .class-group.open .group-count {
+            background: var(--cream-dark);
+        }
+
+        .class-group .group-chevron {
+            font-size: 0.65rem;
+        }
+
         /* MAIN CONTENT */
         .main {
             padding: 1rem;
@@ -663,6 +728,7 @@
             .class-chips {
                 justify-content: center;
                 flex-wrap: wrap;
+                min-width: 0; /* let the chips wrap instead of scrolling sideways */
             }
             
             .main {
@@ -835,23 +901,146 @@
             `;
         }
         
-        // Render class chips
-        function renderChips() {
-            const container = document.getElementById('classChips');
-            container.innerHTML = classesData.map(c => `
-                <button class="class-chip ${c.id === currentClassId ? 'active' : ''}" 
-                        onclick="selectClass('${c.id}')"
+        // Class selector layout.
+        // Every class from the latest class's calendar month and the month before it gets its own chip.
+        // Older months fold into month buttons. A past year folds into one year button (which opens
+        // into its months) once the latest class is in March or later; before that, last year's
+        // months stay as month buttons. Earlier years are always one button.
+        const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                            'September', 'October', 'November', 'December'];
+        let openYear = null;   // year button opened in the class selector, e.g. '2025'
+        let openMonth = null;  // month button opened, e.g. '2026-10'
+
+        function chipLayout() {
+            const sorted = [...classesData].sort((a, b) => a.id.localeCompare(b.id));
+            const latest = sorted[sorted.length - 1].id;
+            const latestYear = +latest.slice(0, 4);
+            const latestMonth = +latest.slice(5, 7);
+            const prevMonthKey = latestMonth === 1
+                ? `${latestYear - 1}-12`
+                : `${latestYear}-${String(latestMonth - 1).padStart(2, '0')}`;
+            const recent = new Set([latest.slice(0, 7), prevMonthKey]);
+            const foldYear = y => y < latestYear - 1 || (y === latestYear - 1 && latestMonth >= 3);
+
+            const items = [];  // in date order: {type:'class'} | {type:'month'} | {type:'year', months:[...]}
+            for (const c of sorted) {
+                const monthKey = c.id.slice(0, 7);
+                const year = +c.id.slice(0, 4);
+                if (recent.has(monthKey)) {
+                    items.push({ type: 'class', cls: c });
+                } else if (foldYear(year)) {
+                    let yg = items.find(i => i.type === 'year' && i.year === year);
+                    if (!yg) { yg = { type: 'year', year, months: [] }; items.push(yg); }
+                    let mg = yg.months.find(m => m.key === monthKey);
+                    if (!mg) { mg = { key: monthKey, classes: [] }; yg.months.push(mg); }
+                    mg.classes.push(c);
+                } else {
+                    let mg = items.find(i => i.type === 'month' && i.key === monthKey);
+                    if (!mg) { mg = { type: 'month', key: monthKey, classes: [] }; items.push(mg); }
+                    mg.classes.push(c);
+                }
+            }
+            return { items, latestYear };
+        }
+
+        function classChipHtml(c, inGroup) {
+            const active = c.id === currentClassId;
+            return `
+                <button class="class-chip${inGroup ? ' in-group' : ''}${active ? ' active' : ''}"
+                        onclick="selectClass('${c.id}')"${active ? ' aria-current="true"' : ''}
                         data-topic="${c.topic.toLowerCase()}"
                         data-date="${c.date.toLowerCase()}">
                     <span class="chip-date">${c.date}</span>
                     <span class="chip-topic">· ${c.topic}</span>
-                </button>
-            `).join('');
+                </button>`;
         }
-        
+
+        function groupButtonHtml(kind, key, label, spokenName, classes, insideYear = false) {
+            const isOpen = kind === 'year' ? openYear === key : openMonth === key;
+            const holdsActive = classes.some(c => c.id === currentClassId);
+            const n = classes.length;
+            return `
+                <button class="class-group${insideYear ? ' in-year' : ''}${isOpen ? ' open' : ''}${holdsActive && !isOpen ? ' has-active' : ''}"
+                        data-group="${kind}:${key}" onclick="toggleChipGroup('${kind}', '${key}')"
+                        aria-expanded="${isOpen}" aria-label="${spokenName}, ${n} class${n === 1 ? '' : 'es'}">
+                    <span>${label}</span>
+                    <span class="group-count">${n}</span>
+                    <span class="group-chevron" aria-hidden="true">${isOpen ? '▾' : '▸'}</span>
+                </button>`;
+        }
+
+        // Render class chips
+        function renderChips() {
+            const container = document.getElementById('classChips');
+            const { items, latestYear } = chipLayout();
+            const html = [];
+            const addMonth = (key, classes, insideYear) => {
+                const y = +key.slice(0, 4);
+                const m = +key.slice(5, 7);
+                // a month button outside its year button says which year it is, e.g. Dec '26
+                const label = MONTH_ABBR[m - 1] + (insideYear || y === latestYear ? '' : ` '${String(y).slice(2)}`);
+                html.push(groupButtonHtml('month', key, label, `${MONTH_FULL[m - 1]} ${y}`, classes, insideYear));
+                if (openMonth === key) classes.forEach(c => html.push(classChipHtml(c, true)));
+            };
+            for (const item of items) {
+                if (item.type === 'class') {
+                    html.push(classChipHtml(item.cls, false));
+                } else if (item.type === 'month') {
+                    addMonth(item.key, item.classes, false);
+                } else {
+                    const yearKey = String(item.year);
+                    html.push(groupButtonHtml('year', yearKey, yearKey, yearKey, item.months.flatMap(m => m.classes)));
+                    if (openYear === yearKey) item.months.forEach(m => addMonth(m.key, m.classes, true));
+                }
+            }
+            container.innerHTML = html.join('');
+        }
+
+        // Open or close a month or year button; only one month and one year are open at a time
+        function toggleChipGroup(kind, key) {
+            if (kind === 'year') {
+                openYear = openYear === key ? null : key;
+                openMonth = null;
+            } else {
+                openMonth = openMonth === key ? null : key;
+                if (openYear && !key.startsWith(openYear)) openYear = null;
+            }
+            renderChips();
+            revealChipGroup(kind, key);
+        }
+
+        // On a phone the selector scrolls sideways: bring an opened button and its classes into view
+        function revealChipGroup(kind, key) {
+            const selector = document.querySelector('.class-selector');
+            const btn = document.querySelector(`.class-group[data-group="${kind}:${key}"]`);
+            if (!btn || selector.scrollWidth <= selector.clientWidth) return;
+            const left = btn.getBoundingClientRect().left - selector.getBoundingClientRect().left + selector.scrollLeft;
+            if (btn.classList.contains('open')) {
+                selector.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+            } else if (left < selector.scrollLeft || left + btn.offsetWidth > selector.scrollLeft + selector.clientWidth) {
+                selector.scrollTo({ left: Math.max(0, left - selector.clientWidth / 2), behavior: 'smooth' });
+            }
+        }
+
+        // Keep the buttons around the chosen class open (and close the rest)
+        function openGroupsFor(id) {
+            openYear = null;
+            openMonth = null;
+            for (const item of chipLayout().items) {
+                if (item.type === 'month' && item.classes.some(c => c.id === id)) {
+                    openMonth = item.key;
+                } else if (item.type === 'year') {
+                    const month = item.months.find(m => m.classes.some(c => c.id === id));
+                    if (month) { openYear = String(item.year); openMonth = month.key; }
+                }
+            }
+        }
+
         // Select a class
         function selectClass(id) {
             currentClassId = id;
+            openGroupsFor(id);
             renderChips();
             renderContent();
             // Scroll to top of page
