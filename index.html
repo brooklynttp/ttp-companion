@@ -726,9 +726,7 @@
             }
             
             .class-chips {
-                justify-content: center;
-                flex-wrap: wrap;
-                min-width: 0; /* let the chips wrap instead of scrolling sideways */
+                justify-content: center; /* one line: centred when it fits, scrolls sideways when it doesn't */
             }
             
             .main {
@@ -1010,7 +1008,7 @@
             revealChipGroup(kind, key);
         }
 
-        // On a phone the selector scrolls sideways: bring an opened button and its classes into view
+        // When the selector scrolls sideways, bring an opened button and its classes into view
         function revealChipGroup(kind, key) {
             const selector = document.querySelector('.class-selector');
             const btn = document.querySelector(`.class-group[data-group="${kind}:${key}"]`);
@@ -1020,6 +1018,17 @@
                 selector.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
             } else if (left < selector.scrollLeft || left + btn.offsetWidth > selector.scrollLeft + selector.clientWidth) {
                 selector.scrollTo({ left: Math.max(0, left - selector.clientWidth / 2), behavior: 'smooth' });
+            }
+        }
+
+        // Closing a month can slide the chosen class out of view: bring it back
+        function revealActiveChip() {
+            const selector = document.querySelector('.class-selector');
+            const chip = document.querySelector('#classChips .class-chip.active');
+            if (!chip || selector.scrollWidth <= selector.clientWidth) return;
+            const left = chip.getBoundingClientRect().left - selector.getBoundingClientRect().left + selector.scrollLeft;
+            if (left < selector.scrollLeft || left + chip.offsetWidth > selector.scrollLeft + selector.clientWidth) {
+                selector.scrollTo({ left: Math.max(0, left - (selector.clientWidth - chip.offsetWidth) / 2), behavior: 'smooth' });
             }
         }
 
@@ -1042,6 +1051,7 @@
             currentClassId = id;
             openGroupsFor(id);
             renderChips();
+            revealActiveChip();
             renderContent();
             // Scroll to top of page
             window.scrollTo({ top: 0, behavior: 'smooth' });
