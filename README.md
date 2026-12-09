@@ -13,13 +13,16 @@ brooklynttp/
 │
 ├── index.html                          ← The app (single-page, all UI + logic)
 ├── search.html                         ← Search across the texts, commentary, practices and KK's words in the transcripts
+├── texts.html                          ← Shantideva verse by verse: tap a verse for MTB, KK's commentary on it and that week's practice
 ├── README.md                           ← This file
 │
 ├── .github/
 │   ├── workflows/class-emails.yml      ← Emails subscribers when a new class goes up
 │   ├── scripts/announce_class.py       ← Builds and sends that email through Buttondown
 │   ├── workflows/check-transcripts.yml ← Checks pushed transcripts; opens an issue if one doesn't match the guide
-│   └── scripts/check_transcripts.py    ← The check itself (run it by hand before publishing)
+│   ├── scripts/check_transcripts.py    ← The check itself (run it by hand before publishing)
+│   ├── workflows/build-text-links.yml  ← Rebuilds texts/text-links.json when classes, transcripts or texts change
+│   └── scripts/build_text_links.py     ← Works out what the Texts page shows for each verse
 │
 ├── classes/
 │   ├── manifest.json                   ← List of class IDs to load
@@ -54,6 +57,26 @@ One search box over Shantideva's verses, Meaningful to Behold, KK's commentary, 
 - **Names are hidden.** Class members' names can't be searched for and show as `[name]` in results. The names come from the transcripts' speaker labels, plus the `EXTRA_NAMES` list near the top of the script for people who are named but never labelled as a speaker. Add to that list if a name slips through.
 - **Results open the class page at the passage**, using links like `index.html?class=2026-12-06&open=transcript&t=1:04:00&find=...` (see `followSearchLink` in index.html).
 - It isn't linked from the app's header yet; open `search.html` directly.
+
+---
+
+## Texts (texts.html)
+
+Shantideva's Guide, chapter by chapter. Tapping a verse shows:
+
+1. **Meaningful to Behold** on that verse. The book marks verse numbers in square brackets (`[23] Now that we have found...`), and a verse's commentary runs from its marker to the next one, together with the headings that introduce it.
+2. **What KK taught after reading that passage in class**, with a link to the place in the transcript where he read it.
+3. **The practice for that week.**
+
+None of this is entered by hand. `.github/scripts/build_text_links.py` works it out from the class files, transcripts and texts and writes `texts/text-links.json`:
+
+- **Readings** are found by matching KK's words in the transcript against the book, which is why transcripts keep his readings as he spoke them.
+- **Each commentary point** in a class file is located in the transcript by its wording (its `quote` counts double) and tied to the reading that came before that place. Opening remarks at the start of a session go with the reading they introduce. A point can follow two readings.
+- A point taught in the teaching but not after a reading (for example when KK taught first and read afterwards) is listed under "Also taught in this class" for the pages that class covered. Points that answer practice reports are not tied to the text and only appear on the class page.
+
+`python3 .github/scripts/build_text_links.py --report` prints every reading and every point's match, class by class; check it after publishing a class. The workflow `build-text-links.yml` rebuilds the file on every push that touches a class file, transcript or text, so a new class appears on the Texts page without any extra step.
+
+Links into the page look like `texts.html?c=4&v=23`. It isn't linked from the app's header yet.
 
 ---
 

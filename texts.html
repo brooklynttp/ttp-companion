@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shantideva's Guide verse by verse, with the commentary and practices for each verse.">
+    <title>Texts · TTP Companion</title>
+    <link rel="icon" type="image/png" href="knot.png">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --red: #c94a4a;
+            --red-dark: #a33a3a;
+            --red-light: #e07070;
+            --cream: #faf5f0;
+            --cream-dark: #f0e8e0;
+            --gold: #d4a84b;
+            --ink: #333;
+            --soft: #6b6259;
+            --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* HEADER (same as the class page) */
+        .header {
+            background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%);
+            color: var(--cream);
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: normal;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .header-subtitle {
+            font-size: 0.75rem;
+            text-align: center;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+
+        .header-links {
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .header-tool-link {
+            display: inline-block;
+            margin: 0 0.15rem;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.65rem;
+            font-family: var(--sans);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #fff;
+            background: var(--gold);
+            border-radius: 999px;
+            text-decoration: none;
+        }
+
+        .header-tool-link:hover {
+            background: #c49a40;
+        }
+
+        /* CHAPTERS */
+        .chapter-bar {
+            background: var(--cream-dark);
+            border-bottom: 1px solid #ddd;
+            padding: 0.75rem 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .chapter-chips {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0 1rem;
+            min-width: max-content;
+        }
+
+        .chapter-chip {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 0.45rem 0.9rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--ink);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .chapter-chip b {
+            font-weight: bold;
+        }
+
+        .chapter-chip span {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-left: 0.3rem;
+        }
+
+        .chapter-chip:hover {
+            border-color: var(--red);
+        }
+
+        .chapter-chip[aria-pressed="true"] {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+        /* PAGE */
+        .main {
+            max-width: 46rem;
+            margin: 0 auto;
+            padding: 1rem 1rem 5rem;
+        }
+
+        .status {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            color: var(--soft);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .chapter-title {
+            font-size: 1.3rem;
+            font-weight: normal;
+            color: var(--red-dark);
+            line-height: 1.3;
+        }
+
+        .chapter-kicker {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--soft);
+        }
+
+        .intro {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            color: var(--soft);
+            margin: 0.5rem 0 0.75rem;
+        }
+
+        .intro .dot {
+            display: inline-block;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: var(--red);
+            vertical-align: middle;
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: var(--red-dark);
+            background: #fff;
+            border: 1px solid var(--red-light);
+            border-radius: 999px;
+            padding: 0.35rem 0.8rem;
+            cursor: pointer;
+        }
+
+        .tool:hover {
+            background: var(--cream-dark);
+        }
+
+        .tool[aria-pressed="true"] {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+        /* VERSES */
+        .verse {
+            display: grid;
+            grid-template-columns: 2.4rem 1fr 0.8rem;
+            gap: 0.25rem;
+            width: 100%;
+            text-align: left;
+            font: inherit;
+            color: inherit;
+            background: #fff;
+            border: 1px solid #e6ddd3;
+            border-left: 3px solid transparent;
+            border-radius: 8px;
+            padding: 0.7rem 0.6rem 0.7rem 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .verse:hover {
+            border-color: var(--red-light);
+            border-left-color: var(--red-light);
+        }
+
+        .verse:focus-visible, .chapter-chip:focus-visible, .tool:focus-visible, summary:focus-visible, a:focus-visible, .panel-close:focus-visible {
+            outline: 3px solid rgba(212, 168, 75, 0.7);
+            outline-offset: 2px;
+        }
+
+        .verse[aria-expanded="true"] {
+            border-color: var(--red);
+            border-left-color: var(--red);
+            background: #fffdfb;
+        }
+
+        .verse-num {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--red-dark);
+            padding-top: 0.15rem;
+        }
+
+        .verse-text {
+            white-space: pre-line;
+            font-size: 1rem;
+            line-height: 1.55;
+        }
+
+        .verse.is-intro .verse-text {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            color: var(--soft);
+        }
+
+        .verse-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: var(--red);
+            margin-top: 0.5rem;
+        }
+
+        .hide-unstudied .verse:not(.studied) {
+            display: none;
+        }
+
+        /* PANEL */
+        .panel {
+            background: #fff;
+            border: 1px solid var(--red);
+            border-radius: 8px;
+            margin: -0.2rem 0 1rem;
+            overflow: hidden;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #fff;
+            padding: 0.55rem 0.9rem;
+        }
+
+        .panel-head h2 {
+            font-size: 0.95rem;
+            font-weight: normal;
+            letter-spacing: 0.03em;
+        }
+
+        .panel-close {
+            font: inherit;
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            color: #fff;
+            background: rgba(255,255,255,0.18);
+            border: none;
+            border-radius: 999px;
+            padding: 0.2rem 0.7rem;
+            cursor: pointer;
+        }
+
+        .panel-verse {
+            display: none;
+            white-space: pre-line;
+            padding: 0.9rem 0.9rem 0;
+            font-size: 1.02rem;
+        }
+
+        .panel-body {
+            padding: 0.9rem;
+        }
+
+        .panel-note {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            color: var(--soft);
+            margin-bottom: 0.8rem;
+        }
+
+        .passage-fold + .passage-fold {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 1px solid var(--cream-dark);
+        }
+
+        .passage-fold[open] {
+            padding-bottom: 0.8rem;
+        }
+
+        .passage + .passage:not(.passage-fold) {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--cream-dark);
+        }
+
+        details.passage-fold > summary {
+            font-size: 1rem;
+            color: var(--red-dark);
+        }
+
+        .passage-count {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            color: var(--soft);
+            margin-left: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .label {
+            font-family: var(--sans);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--soft);
+            margin-bottom: 0.3rem;
+        }
+
+        .label small {
+            font-weight: normal;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            font-size: 0.72rem;
+        }
+
+        /* Meaningful to Behold */
+        .mtb {
+            border-left: 3px solid var(--gold);
+            padding-left: 0.8rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .mtb-title {
+            font-size: 1rem;
+            color: var(--red-dark);
+            line-height: 1.35;
+            margin-bottom: 0.45rem;
+        }
+
+        .mtb p {
+            margin-bottom: 0.7rem;
+            font-size: 0.97rem;
+        }
+
+        .mtb .mtb-head {
+            font-family: var(--sans);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--red-dark);
+            margin: 0.9rem 0 0.4rem;
+        }
+
+        .mtb .mtb-outline, .mtb .mtb-list {
+            font-size: 0.92rem;
+            padding-left: 1.6rem;
+            text-indent: -1.6rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .mtb .mtb-outline {
+            color: var(--soft);
+        }
+
+        .mtb .mtb-outline + p, .mtb .mtb-list + p {
+            margin-top: 0.7rem;
+        }
+
+        .vmark {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--soft);
+            background: var(--cream-dark);
+            border-radius: 4px;
+            padding: 0.05rem 0.3rem;
+            white-space: nowrap;
+        }
+
+        .vmark.this {
+            color: #fff;
+            background: var(--red);
+        }
+
+        .more-btn {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            color: var(--red-dark);
+            background: none;
+            border: none;
+            padding: 0.2rem 0;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .mtb .rest[hidden] {
+            display: none;
+        }
+
+        /* In class */
+        .class-card {
+            background: var(--cream);
+            border: 1px solid #e6ddd3;
+            border-radius: 8px;
+            padding: 0.7rem 0.8rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .class-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.2rem 0.6rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .class-date {
+            font-weight: bold;
+            color: var(--red-dark);
+        }
+
+        .class-topic {
+            font-size: 0.92rem;
+        }
+
+        .class-open {
+            margin-left: auto;
+            font-family: var(--sans);
+            font-size: 0.75rem;
+        }
+
+        a {
+            color: var(--red-dark);
+        }
+
+        .heard {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            color: var(--soft);
+            margin-bottom: 0.5rem;
+        }
+
+        .sub {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            color: var(--soft);
+            margin: 0.6rem 0 0.25rem;
+        }
+
+        details {
+            border-top: 1px solid #e6ddd3;
+        }
+
+        details:last-of-type {
+            border-bottom: 1px solid #e6ddd3;
+        }
+
+        details.passage-fold, details.passage-fold:last-of-type {
+            border: none;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 0.45rem 0 0.45rem 1.1rem;
+            position: relative;
+            list-style: none;
+            font-size: 0.97rem;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::before {
+            content: '+';
+            position: absolute;
+            left: 0;
+            font-family: var(--sans);
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        details[open] > summary::before {
+            content: '\2212';
+        }
+
+        .point-body {
+            padding: 0 0 0.7rem 1.1rem;
+            font-size: 0.95rem;
+        }
+
+        .point-body p {
+            margin-bottom: 0.6rem;
+        }
+
+        .point-body ul {
+            margin: 0 0 0.6rem 1.1rem;
+        }
+
+        .point-body li {
+            margin-bottom: 0.4rem;
+        }
+
+        .quote {
+            border-left: 3px solid var(--red);
+            background: #fff;
+            padding: 0.5rem 0.7rem;
+            font-style: italic;
+            margin-bottom: 0.6rem;
+        }
+
+        .quote cite {
+            font-style: normal;
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: var(--soft);
+        }
+
+        .point-link {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+        }
+
+        .practice summary {
+            color: var(--red-dark);
+        }
+
+        .aside-note {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            color: var(--soft);
+            margin-top: 0.8rem;
+        }
+
+        .empty {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            color: var(--soft);
+        }
+
+        /* Wide screens: verses on the left, the open verse's notes stay in view on the right */
+        @media (min-width: 62rem) {
+            .main {
+                max-width: 76rem;
+            }
+
+            .layout {
+                display: grid;
+                grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+                gap: 1.5rem;
+                align-items: start;
+            }
+
+            .side {
+                position: sticky;
+                top: 4.2rem;
+                max-height: calc(100vh - 5rem);
+                overflow-y: auto;
+                border-radius: 8px;
+            }
+
+            .side .panel {
+                margin: 0;
+            }
+
+            .side-empty {
+                border: 1px dashed #d8cdc0;
+                border-radius: 8px;
+                padding: 2rem 1.5rem;
+                text-align: center;
+                font-family: var(--sans);
+                font-size: 0.85rem;
+                color: var(--soft);
+            }
+
+            .panel-verse {
+                display: block;
+            }
+        }
+
+        @media (max-width: 61.99rem) {
+            .side {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Teacher Training Program</h1>
+        <div class="header-subtitle">Guide to the Bodhisattva's Way of Life · verse by verse</div>
+        <div class="header-links">
+            <a href="index.html" class="header-tool-link">← Classes</a>
+            <a href="search.html" class="header-tool-link">Search</a>
+        </div>
+    </header>
+
+    <nav class="chapter-bar" aria-label="Chapters">
+        <div class="chapter-chips" id="chapters"></div>
+    </nav>
+
+    <main class="main">
+        <div class="status" id="status" role="status">Loading the texts…</div>
+        <div id="page" hidden>
+            <div class="chapter-kicker" id="kicker"></div>
+            <h2 class="chapter-title" id="chapterTitle"></h2>
+            <p class="intro">Tap a verse to see what <em>Meaningful to Behold</em> says about it, what Kadam Kyle taught after reading that passage in class, and the practice for that week. <span class="dot" aria-hidden="true"></span> marks verses studied in class so far.</p>
+            <div class="tools" id="tools"></div>
+            <div class="layout">
+                <div id="verses"></div>
+                <aside class="side" id="side" aria-live="polite">
+                    <div class="side-empty">Choose a verse on the left.</div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ============================================
+        // WHAT THIS PAGE READS
+        // texts/shantideva.json   the verses
+        // texts/mtb-sections.json Meaningful to Behold, paragraph by paragraph
+        // texts/text-links.json   which paragraphs explain which verse, what was read in each class,
+        //                         and which commentary point followed which reading
+        //                         (made by .github/scripts/build_text_links.py)
+        // classes/<date>.json     fetched only when a verse that class studied is opened
+        // ============================================
+
+        const INTRO_KEY = '0';
+        const INTRO_TEXT = 'Before the first verse: Shantideva’s life, how the Guide is put together, and the meaning of its title.';
+
+        let guide, links, mtbTitle = {}, para = {};      // para[id] = { text, section }
+        let chapter = 1;
+        let selected = null;                               // key of the open verse
+        let onlyStudied = false;
+        const classFiles = {};                             // id -> promise of the class file
+        const wide = window.matchMedia('(min-width: 62rem)');
+
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        async function getJSON(path) {
+            const res = await fetch(path);
+            if (!res.ok) throw new Error(path + ' ' + res.status);
+            return res.json();
+        }
+
+        // ---------- the verses of a chapter ----------
+
+        // A few verses are printed together in the root text, e.g. "(41-4)"; they become one entry.
+        function entriesFor(ch) {
+            const out = [];
+            if (ch === 1) out.push({ key: INTRO_KEY, nums: [0], label: 'Intro', name: 'Introduction', text: INTRO_TEXT, intro: true });
+            for (const [k, raw] of Object.entries(guide.chapters[ch].verses)) {
+                const parts = raw.split(/\n\((\d+)-(\d+)\)\t/);
+                out.push({ key: k, nums: [+k], label: k, name: 'Verse ' + k, text: parts[0] });
+                for (let i = 1; i + 2 < parts.length + 1; i += 3) {
+                    const a = +parts[i];
+                    let b = parts[i + 1];
+                    b = b.length >= String(a).length ? +b : +(String(a).slice(0, String(a).length - b.length) + b);
+                    const nums = [];
+                    for (let n = a; n <= b; n++) nums.push(n);
+                    out.push({ key: a + '-' + b, nums, label: a + '–' + b, name: 'Verses ' + a + '–' + b, text: parts[i + 2] });
+                }
+            }
+            return out;
+        }
+
+        function spanOf(ch, n) {
+            let x = (links.verses[ch] || {})[n];
+            let guard = 0;
+            while (x && !Array.isArray(x) && guard++ < 5) x = links.verses[ch][x.with];
+            return Array.isArray(x) ? x : [];
+        }
+
+        function parasOf(ch, entry) {
+            const ids = new Set();
+            for (const n of entry.nums)
+                for (const [a, b] of spanOf(ch, n))
+                    for (let i = a; i <= b; i++) if (para[i]) ids.add(i);
+            return [...ids].sort((a, b) => a - b);
+        }
+
+        const touches = (ranges, idSet) => ranges.some(([a, b]) => { for (let i = a; i <= b; i++) if (idSet.has(i)) return true; return false; });
+
+        // Paragraphs that some class has read or studied
+        let taught = new Set();
+        function findTaught() {
+            for (const c of links.classes) {
+                for (const r of c.reads) for (const [a, b] of r.paras) for (let i = a; i <= b; i++) taught.add(i);
+                if (c.range) for (let i = c.range[0]; i <= c.range[1]; i++) taught.add(i);
+            }
+        }
+
+        // ---------- drawing the chapter ----------
+
+        function drawChapters() {
+            $('chapters').innerHTML = Object.entries(guide.chapters).map(([n, ch]) =>
+                `<button class="chapter-chip" data-ch="${n}" aria-pressed="${+n === chapter}"><b>${n}</b><span>${esc(ch.title)}</span></button>`).join('');
+        }
+
+        function drawChapter() {
+            const ch = guide.chapters[chapter];
+            $('kicker').textContent = 'Chapter ' + chapter;
+            $('chapterTitle').textContent = ch.title;
+            document.querySelectorAll('.chapter-chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ch === chapter));
+            const active = document.querySelector('.chapter-chip[aria-pressed="true"]');
+            if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+            const entries = entriesFor(chapter);
+            let any = false;
+            $('verses').innerHTML = entries.map(e => {
+                const studied = parasOf(chapter, e).some(i => taught.has(i)) || versePoints(chapter, e).length > 0;
+                any = any || studied;
+                return `<button class="verse${studied ? ' studied' : ''}${e.intro ? ' is-intro' : ''}" data-key="${e.key}" aria-expanded="false">
+                    <span class="verse-num">${e.label}</span>
+                    <span class="verse-text">${esc(e.text)}</span>
+                    ${studied ? '<span class="verse-dot" title="Studied in class"></span>' : '<span></span>'}
+                </button>`;
+            }).join('');
+            $('verses').classList.toggle('hide-unstudied', onlyStudied && any);
+
+            const tools = [];
+            if (any) tools.push(`<button class="tool" id="onlyBtn" aria-pressed="${onlyStudied}">Only verses studied in class</button>`);
+            const now = whereWeAre();
+            if (now) tools.push(`<button class="tool" id="nowBtn">Where the class is now: chapter ${now.chapter}, verse ${now.label}</button>`);
+            $('tools').innerHTML = tools.join('');
+            if (!any) {
+                $('tools').insertAdjacentHTML('beforeend', '<span class="empty">The class has not reached this chapter yet. Each verse still opens the commentary from <em>Meaningful to Behold</em>.</span>');
+            }
+            $('side').innerHTML = '<div class="side-empty">Choose a verse on the left.</div>';
+        }
+
+        // The last verse whose commentary was read in the most recent class
+        function whereWeAre() {
+            for (let i = links.classes.length - 1; i >= 0; i--) {
+                const reads = links.classes[i].reads;
+                if (!reads.length) continue;
+                const lastRange = reads[reads.length - 1].paras.slice(-1)[0];
+                const pid = lastRange[1];
+                for (const ch of Object.keys(links.verses)) {
+                    let found = null;
+                    for (const e of entriesFor(+ch)) {
+                        if (e.intro) continue;
+                        if (e.nums.some(n => spanOf(ch, n).some(([a, b]) => a <= pid && pid <= b))) found = e;
+                    }
+                    if (found) return { chapter: +ch, key: found.key, label: found.label };
+                }
+            }
+            return null;
+        }
+
+        // Commentary tied to a verse by name (said right after the verses were recited)
+        function versePoints(ch, entry) {
+            const out = [];
+            for (const c of links.classes)
+                for (const p of c.points)
+                    if (p.kind === 'verse' && p.verses[0] === +ch && p.verses[1].some(n => entry.nums.includes(n))) out.push({ c, p });
+            return out;
+        }
+
+        // ---------- the open verse ----------
+
+        function select(key, opts = {}) {
+            const entries = entriesFor(chapter);
+            const entry = entries.find(e => e.key === key);
+            document.querySelectorAll('.verse').forEach(v => v.setAttribute('aria-expanded', 'false'));
+            document.querySelectorAll('#verses .panel').forEach(p => p.remove());
+            if (!entry || (selected === key && !opts.keep)) {
+                selected = null;
+                $('side').innerHTML = '<div class="side-empty">Choose a verse on the left.</div>';
+                remember();
+                return;
+            }
+            selected = key;
+            const btn = document.querySelector(`.verse[data-key="${CSS.escape(key)}"]`);
+            btn.setAttribute('aria-expanded', 'true');
+            const panel = buildPanel(entry);
+            if (wide.matches) {
+                $('side').innerHTML = '';
+                $('side').appendChild(panel);
+                $('side').scrollTop = 0;
+                if (opts.scroll) btn.scrollIntoView({ block: 'center' });
+            } else {
+                btn.after(panel);
+                if (opts.scroll !== false) {
+                    const top = btn.getBoundingClientRect().top + window.scrollY - $('chapters').parentElement.offsetHeight - 8;
+                    window.scrollTo({ top, behavior: opts.jump ? 'auto' : 'smooth' });
+                }
+            }
+            remember();
+        }
+
+        function remember() {
+            const q = new URLSearchParams();
+            q.set('c', chapter);
+            if (selected !== null) q.set('v', selected);
+            history.replaceState(null, '', location.pathname + '?' + q);
+        }
+
+        // The book prints its headings in capitals; show them as ordinary sentences
+        const PROPER = ['Buddha', 'Buddhas', 'Bodhisattva', 'Bodhisattvas', 'Dharma', 'Shantideva', 'Sangha', 'Mahayana', 'Hinayana',
+            'Sutra', 'Tantra', 'Chittamatrin', 'Chittamatrins', 'Madhyamika', 'Samkhya', 'Samkhyas', 'Vaisheshika', 'Vaisheshikas',
+            'Ishvara', 'Three Jewels', 'Wheel of Dharma', 'Spiritual Guide', 'I'];
+        const PROPER_RX = new RegExp('\\b(' + PROPER.join('|') + ')\\b', 'gi');
+        const titleCase = s => s.toLowerCase().replace(/^[^a-z]*[a-z]/, c => c.toUpperCase())
+            .replace(PROPER_RX, w => PROPER.find(p => p.toLowerCase() === w.toLowerCase()));
+
+        function isHeading(t) {
+            const letters = t.replace(/[^A-Za-z]/g, '');
+            return letters.length > 3 && letters === letters.toUpperCase();
+        }
+
+        function mtbParagraph(p, entry) {
+            const t = p.text.trim();
+            const marks = s => esc(s).replace(/\[(l|\d+)([a-d]{0,4})(?:\s*[-–]\s*(\d+)([a-d]{0,4}))?\]/g, (m, a) => {
+                const first = a === 'l' ? 1 : +a;
+                const shown = m.replace('[l', '[1').slice(1, -1);
+                return `<span class="vmark${entry.nums.includes(first) ? ' this' : ''}">verse ${shown}</span>`;
+            });
+            if (isHeading(t)) return `<div class="mtb-head">${esc(titleCase(t))}</div>`;
+            let m = t.match(/^(\d+)\t(.*)$/s);
+            if (m) return `<div class="mtb-outline">${m[1]}.&nbsp; ${esc(m[2])}</div>`;
+            m = t.match(/^\((\d+)\)\s*(.*)$/s);
+            if (m) return `<div class="mtb-list">(${m[1]})&nbsp; ${marks(m[2])}</div>`;
+            if (t.split(/\s+/).length <= 12 && !/[.!?:;,"'’”)]$/.test(t)) return `<div class="mtb-head">${esc(t)}</div>`;
+            return `<p>${marks(t)}</p>`;
+        }
+
+        // Split the verse's paragraphs where the book starts a new section
+        function passagesOf(ids) {
+            const out = [];
+            for (const id of ids) {
+                const last = out[out.length - 1];
+                if (last && last.section === para[id].section && id === last.ids[last.ids.length - 1] + 1) last.ids.push(id);
+                else out.push({ section: para[id].section, ids: [id] });
+            }
+            return out;
+        }
+
+        function buildPanel(entry) {
+            const ids = parasOf(chapter, entry);
+            const passages = passagesOf(ids);
+            const shownPoints = new Set(), shownPractice = new Set();
+            const panel = document.createElement('section');
+            panel.className = 'panel';
+            panel.setAttribute('aria-label', entry.name);
+
+            const sharers = entriesFor(chapter).filter(e => !e.intro && e.key !== entry.key &&
+                e.nums.some(n => JSON.stringify(spanOf(chapter, n)) === JSON.stringify(spanOf(chapter, entry.nums[0]))));
+            let note = '';
+            if (sharers.length && !entry.intro) {
+                const all = [...sharers.map(e => e.nums).flat(), ...entry.nums].sort((a, b) => a - b);
+                note = `<p class="panel-note"><em>Meaningful to Behold</em> explains verses ${all[0]}–${all[all.length - 1]} together, so they share these notes.</p>`;
+            }
+
+            const blocks = passages.map(pg => passageHTML(pg, entry, shownPoints, shownPractice, passages.length > 2));
+            const named = versePoints(chapter, entry).filter(({ c, p }) => !shownPoints.has(c.id + ':' + p.i));
+            let namedHTML = '';
+            if (named.length) {
+                const byClass = new Map();
+                for (const { c, p } of named) byClass.set(c, [...(byClass.get(c) || []), p]);
+                namedHTML = `<div class="passage"><div class="label">After reciting the verses</div>` + [...byClass].map(([c, pts]) =>
+                    `<div class="class-card">${classHead(c)}${pts.map(p => pointHTML(c, p)).join('')}</div>`).join('') + '</div>';
+            }
+
+            let body;
+            if (!passages.length) {
+                body = '<p class="empty">No commentary is linked to this verse.</p>';
+            } else if (passages.length <= 2) {
+                body = blocks.map(b => `<div class="passage">${b.html}</div>`).join('');
+            } else {
+                // a verse the book spends many sections on: list the sections, open one at a time
+                body = `<p class="panel-note">${entry.intro ? "This part of the book" : "The commentary on this verse"} runs over ${passages.length} sections of <em>Meaningful to Behold</em>. Open any of them.</p>` +
+                    blocks.map(b => `<details class="passage passage-fold"><summary>${esc(b.title)}<span class="passage-count">${b.count}</span></summary>${b.html}</details>`).join('');
+            }
+
+            const recited = links.classes.filter(c => c.recited && c.recited[0] === chapter && entry.nums.some(n => n >= c.recited[1] && n <= c.recited[2]));
+            const recitedHTML = recited.length && !entry.intro
+                ? `<p class="aside-note">Recited at the start of class: ${recited.map(c => `<a href="index.html?class=${c.id}&open=shantideva&v=${entry.nums[0]}">${esc(c.date.replace(/, \d{4}$/, ''))}</a>`).join(', ')}.</p>` : '';
+
+            panel.innerHTML = `
+                <div class="panel-head"><h2>Chapter ${chapter} · ${esc(entry.name)}</h2><button class="panel-close" type="button">Close</button></div>
+                ${entry.intro ? '' : `<div class="panel-verse">${esc(entry.text)}</div>`}
+                <div class="panel-body">${note}${body}${namedHTML}${recitedHTML}</div>`;
+            return panel;
+        }
+
+        function passageHTML(pg, entry, shownPoints, shownPractice, folded) {
+            const idSet = new Set(pg.ids);
+            // the passage's own heading when it opens with one, otherwise the section it sits in
+            const firstText = para[pg.ids[0]].text.trim();
+            const ownHeading = isHeading(firstText);
+            const title = titleCase(ownHeading ? firstText : (mtbTitle[pg.section] || ''));
+            const paras = pg.ids.slice(ownHeading ? 1 : 0).map(id => mtbParagraph(para[id], entry));
+            // long passages show their opening and fold the rest
+            const chars = pg.ids.reduce((n, id) => n + para[id].text.length, 0);
+            let mtb;
+            const body = pg.ids.slice(ownHeading ? 1 : 0);
+            if (body.length > 1 && chars > 1500) {
+                let keep = 0, seen = 0;
+                while (keep < body.length - 1 && seen < 600) seen += para[body[keep++]].text.length;
+                mtb = paras.slice(0, keep).join('') +
+                    `<div class="rest" hidden>${paras.slice(keep).join('')}</div>` +
+                    `<button class="more-btn" type="button" data-more="${body.length - keep}">Read the rest of this passage (${body.length - keep} more paragraphs)</button>`;
+            } else {
+                mtb = paras.join('');
+            }
+
+            const cards = [];
+            for (const c of links.classes) {
+                const reads = c.reads.map((r, i) => ({ ...r, i })).filter(r => touches(r.paras, idSet));
+                const inRange = c.range && pg.ids.some(id => id >= c.range[0] && id <= c.range[1]);
+                if (!reads.length && !inRange) continue;
+                const fresh = p => !shownPoints.has(c.id + ':' + p.i);
+                const after = c.points.filter(p => p.kind === 'read' && reads.some(r => p.reads.includes(r.i)) && fresh(p));
+                const whole = inRange ? c.points.filter(p => p.kind === 'class' && fresh(p)) : [];
+                [...after, ...whole].forEach(p => shownPoints.add(c.id + ':' + p.i));
+                const practice = c.practice && !shownPractice.has(c.id);
+                if (practice) shownPractice.add(c.id);
+
+                const heard = reads.map(r => {
+                    const q = new URLSearchParams({ class: c.id, open: 'transcript' });
+                    if (r.time) q.set('t', r.time);
+                    if (r.find) q.set('find', r.find);
+                    const what = r.part === 'guidedMeditation' ? 'in the guided meditation' : 'session ' + r.session;
+                    return `<a href="index.html?${q}">${what}${r.time ? ', ' + esc(r.time) : ''}</a>`;
+                });
+                cards.push(`<div class="class-card">
+                    ${classHead(c)}
+                    ${heard.length ? `<div class="heard">Kadam Kyle read ${heard.length > 1 ? 'from this passage' : 'this'} in ${heard.join(' and ')}.</div>`
+                                   : '<div class="heard">These pages were part of this class.</div>'}
+                    ${after.length ? `<div class="sub">After the reading, he taught</div>${after.map(p => pointHTML(c, p)).join('')}` : ''}
+                    ${whole.length ? `<div class="sub">Also taught in this class</div>${whole.map(p => pointHTML(c, p)).join('')}` : ''}
+                    ${practice ? `<div class="sub">Practice for that week</div>
+                        <details class="practice" data-class="${c.id}" data-practice="1"><summary>${esc(c.practice)}</summary><div class="point-body"><p class="empty">Loading…</p></div></details>` : ''}
+                </div>`);
+            }
+            const count = cards.length ? `${cards.length} ${cards.length === 1 ? 'class' : 'classes'}` : 'not yet studied';
+            const html = `
+                <div class="label">Meaningful to Behold <small>· Geshe Kelsang Gyatso</small></div>
+                <div class="mtb">${folded ? '' : `<div class="mtb-title">${esc(title)}</div>`}${mtb}</div>
+                <div class="label">In class</div>
+                ${cards.length ? cards.join('') : '<p class="empty">The class has not studied this passage yet.</p>'}`;
+            return { title, count, html };
+        }
+
+        const classHead = c => `<div class="class-head">
+            <span class="class-date">${esc(c.date)}</span><span class="class-topic">${esc(c.topic)}</span>
+            <a class="class-open" href="index.html?class=${c.id}">Open this class</a></div>`;
+
+        const pointHTML = (c, p) => `<details data-class="${c.id}" data-point="${p.i}"><summary>${esc(p.title)}</summary><div class="point-body"><p class="empty">Loading…</p></div></details>`;
+
+        // ---------- class files, fetched when something of theirs is opened ----------
+
+        function classFile(id) {
+            if (!classFiles[id]) classFiles[id] = getJSON(`classes/${id}.json`);
+            return classFiles[id];
+        }
+
+        async function fillDetails(d) {
+            if (d.dataset.filled) return;
+            d.dataset.filled = '1';
+            const body = d.querySelector('.point-body');
+            const id = d.dataset.class;
+            try {
+                const cls = await classFile(id);
+                if (d.dataset.practice) {
+                    const pr = cls.practice || {};
+                    const list = items => items && items.length ? `<ul>${items.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
+                    body.innerHTML = list(pr.agreedSteps) +
+                        (pr.agreedSteps && pr.agreedSteps.length && pr.steps && pr.steps.length ? '<div class="sub">From the teaching</div>' : '') +
+                        list(pr.steps) +
+                        (pr.quote ? `<div class="quote">“${esc(pr.quote)}” <cite>— KK</cite></div>` : '') +
+                        `<a class="point-link" href="index.html?class=${id}&open=practice">See it on the class page</a>`;
+                } else {
+                    const i = +d.dataset.point;
+                    const pt = (cls.commentary || [])[i] || {};
+                    body.innerHTML = (pt.content || []).map(t => `<p>${esc(t)}</p>`).join('') +
+                        (pt.quote ? `<div class="quote">“${esc(pt.quote)}” <cite>— KK</cite></div>` : '') +
+                        `<a class="point-link" href="index.html?class=${id}&open=commentary&item=${i}">See it in the class notes</a>`;
+                }
+            } catch (e) {
+                d.dataset.filled = '';
+                body.innerHTML = '<p class="empty">Could not load this just now. Close and open it to try again.</p>';
+            }
+        }
+
+        // ---------- events ----------
+
+        document.addEventListener('toggle', e => {
+            const d = e.target;
+            if (d.tagName === 'DETAILS' && d.open && d.dataset.class) fillDetails(d);
+        }, true);
+
+        document.addEventListener('click', e => {
+            const chip = e.target.closest('.chapter-chip');
+            if (chip) {
+                chapter = +chip.dataset.ch;
+                selected = null;
+                drawChapter();
+                remember();
+                window.scrollTo({ top: 0 });
+                return;
+            }
+            const verse = e.target.closest('.verse');
+            if (verse) return select(verse.dataset.key);
+            if (e.target.closest('.panel-close')) {
+                const key = selected;
+                select(key);
+                const btn = document.querySelector(`.verse[data-key="${CSS.escape(key)}"]`);
+                if (btn) btn.focus({ preventScroll: wide.matches });
+                return;
+            }
+            const more = e.target.closest('.more-btn');
+            if (more) {
+                const rest = more.previousElementSibling;
+                rest.hidden = !rest.hidden;
+                more.textContent = rest.hidden ? `Read the rest of this passage (${more.dataset.more} more paragraphs)` : 'Show less';
+                return;
+            }
+            if (e.target.id === 'onlyBtn') {
+                onlyStudied = !onlyStudied;
+                e.target.setAttribute('aria-pressed', onlyStudied);
+                $('verses').classList.toggle('hide-unstudied', onlyStudied);
+                return;
+            }
+            if (e.target.id === 'nowBtn') {
+                const now = whereWeAre();
+                if (now.chapter !== chapter) { chapter = now.chapter; drawChapter(); }
+                selected = null;
+                select(now.key, { scroll: true });
+            }
+        });
+
+        // Moving between a phone-width and a wide window: put the open notes where they belong
+        wide.addEventListener('change', () => { if (selected !== null) select(selected, { keep: true, scroll: false }); });
+
+        // ---------- start ----------
+
+        async function start() {
+            try {
+                const [g, m, l] = await Promise.all([
+                    getJSON('texts/shantideva.json'), getJSON('texts/mtb-sections.json'), getJSON('texts/text-links.json')]);
+                guide = g; links = l;
+                for (const slug of m.sectionOrder) {
+                    mtbTitle[slug] = m.sections[slug].title;
+                    for (const p of m.sections[slug].paragraphs) if (!para[p.id]) para[p.id] = { text: p.text, section: slug };
+                }
+            } catch (e) {
+                $('status').textContent = 'The texts could not be loaded. Check your connection and reload the page.';
+                console.error(e);
+                return;
+            }
+            findTaught();
+            const q = new URLSearchParams(location.search);
+            const now = whereWeAre();
+            chapter = guide.chapters[q.get('c')] ? +q.get('c') : (now ? now.chapter : 1);
+            drawChapters();
+            $('status').hidden = true;
+            $('page').hidden = false;
+            drawChapter();
+            if (q.get('v') !== null && entriesFor(chapter).some(e => e.key === q.get('v'))) select(q.get('v'), { scroll: true, jump: true });
+        }
+
+        start();
+    </script>
+</body>
+</html>

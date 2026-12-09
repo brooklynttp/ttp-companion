@@ -1,0 +1,47 @@
+# Rebuilds texts/text-links.json, which the Texts page (texts.html) reads: which paragraphs of
+# Meaningful to Behold explain each verse, what Kadam Kyle read in each class, and which commentary
+# point followed which reading. It runs whenever a class file, a transcript or one of the texts is
+# pushed, and commits the file only if it changed.
+# The work is done by .github/scripts/build_text_links.py, which can also be run by hand.
+name: Build text links
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'classes/*.json'
+      - 'transcripts/*.json'
+      - 'texts/mtb-sections.json'
+      - 'texts/shantideva.json'
+      - '.github/scripts/build_text_links.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write  # to commit the rebuilt file
+
+concurrency:
+  group: build-text-links
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Rebuild the links
+        run: python3 .github/scripts/build_text_links.py
+
+      - name: Commit the file if it changed
+        run: |
+          if git diff --quiet -- texts/text-links.json; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add texts/text-links.json
+          git commit -m "Rebuild the links between verses, commentary and classes"
+          git pull --rebase origin main
+          git push origin HEAD:main
