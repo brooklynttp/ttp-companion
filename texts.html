@@ -764,6 +764,7 @@
         const INTRO_TEXT = 'Before the first verse: Shantideva’s life, how the Guide is put together, and the meaning of its title.';
 
         let guide, links, mtbTitle = {}, para = {};      // para[id] = { text, section }
+        const chapterEndIn = {};                           // section -> the paragraph in it that ends a chapter
         let chapter = 1;
         let selected = null;                               // key of the open verse
         let onlyStudied = false;
@@ -961,13 +962,28 @@
             return `<p>${marks(t)}</p>`;
         }
 
-        // Split the verse's paragraphs where the book starts a new section
+        // A line of the book's scaffolding rather than its prose: a heading, "This has three parts:", "1  The divisions of..."
+        function isScaffolding(t) {
+            t = t.trim();
+            if (isHeading(t) || /^\d+\t/.test(t)) return true;
+            if (t.length < 120 && t.endsWith(':')) return true;
+            return t.split(/\s+/).length <= 12 && !/[.!?:;,"'\u2019\u201d)]$/.test(t) && !/^\(?\d+\)?\s/.test(t);
+        }
+
+        // Split the verse's paragraphs where the book starts a new section. A stretch that is only an
+        // outline ("This has two parts: 1 ... 2 ...") is not shown on its own; it leads into what follows.
         function passagesOf(ids) {
             const out = [];
             for (const id of ids) {
                 const last = out[out.length - 1];
                 if (last && last.section === para[id].section && id === last.ids[last.ids.length - 1] + 1) last.ids.push(id);
                 else out.push({ section: para[id].section, ids: [id] });
+            }
+            for (let i = 0; i < out.length; i++) {
+                if (out.length < 2 || !out[i].ids.every(id => isScaffolding(para[id].text))) continue;
+                if (i + 1 < out.length) out[i + 1].ids = out[i].ids.concat(out[i + 1].ids);
+                else out[i - 1].ids = out[i - 1].ids.concat(out[i].ids);
+                out.splice(i--, 1);
             }
             return out;
         }
@@ -1021,8 +1037,14 @@
                 body = jumps + blocks.map(b => `<div class="passage">${b.html}</div>`).join('');
             } else {
                 // a verse the book spends many sections on: list the sections, open one at a time
-                body = `<p class="panel-note">${entry.intro ? 'This part of the book' : 'The commentary on this verse'} runs over ${passages.length} sections of <em>Meaningful to Behold</em>. Open any of them.</p>` +
-                    blocks.map(b => `<details class="passage passage-fold"><summary>${esc(b.title)}<span class="passage-count">${b.count}</span></summary>${b.html}</details>`).join('');
+                // The one that explains this very verse starts open.
+                let open = blocks.findIndex(b => b.marked);
+                if (open < 0) open = 0;
+                const lead = entry.intro ? `This part of the book runs over ${passages.length} sections of <em>Meaningful to Behold</em>.`
+                    : blocks[open].marked ? `<em>Meaningful to Behold</em> covers ${passages.length} sections around this verse. The one that explains the verse itself is open; the others ${open > 0 ? 'lead up to it' : 'carry on from it'}.`
+                    : `The commentary on this verse runs over ${passages.length} sections of <em>Meaningful to Behold</em>.`;
+                body = `<p class="panel-note">${lead}</p>` +
+                    blocks.map((b, i) => `<details class="passage passage-fold"${i === open ? ' open' : ''}><summary>${esc(b.title)}<span class="passage-count">${b.count}</span></summary>${b.html}</details>`).join('');
             }
 
             const recited = links.classes.filter(c => c.recited && c.recited[0] === chapter && entry.nums.some(n => n >= c.recited[1] && n <= c.recited[2]));
@@ -1043,7 +1065,10 @@
             // the passage's own heading when it opens with one, otherwise the section it sits in
             const firstText = para[pg.ids[0]].text.trim();
             const ownHeading = isHeading(firstText);
-            const title = titleCase(ownHeading ? firstText : (mtbTitle[pg.section] || ''));
+            // what follows the end of the last chapter, before this chapter's first section, opens the chapter
+            const opensChapter = chapterEndIn[pg.section] !== undefined && pg.ids[0] > chapterEndIn[pg.section];
+            const title = opensChapter && !ownHeading ? 'Introduction to this chapter'
+                : titleCase(ownHeading ? firstText : (mtbTitle[pg.section] || ''));
             const body = pg.ids.slice(ownHeading ? 1 : 0);
             const paras = body.map(id => mtbParagraph(para[id], entry));
             // long passages show their opening and fold the rest
@@ -1110,7 +1135,13 @@
             const html = kindBlock('book', `${folded ? '' : `<div class="mtb-title">${esc(title)}</div>`}<div class="mtb">${mtb}</div>`) +
                 (classes ? kindBlock('points', points) + kindBlock('practice', practice) + kindBlock('words', words)
                          : '<p class="empty not-yet">The class has not studied this passage yet.</p>');
-            return { title, count, counts, html };
+            const marked = pg.ids.some(id => [...para[id].text.matchAll(/\[(l|\d+)[a-d]{0,4}(?:\s*[-\u2013]\s*(\d+))?[a-d]{0,4}\]/g)].some(m => {
+                const a = m[1] === 'l' ? 1 : +m[1];
+                let b = m[2] ? +m[2] : a;
+                if (b < a) b = +(String(a).slice(0, String(a).length - m[2].length) + m[2]);
+                return entry.nums.some(n => n >= a && n <= b);
+            }));
+            return { title, count, counts, html, marked, classes };
         }
 
         // ---------- class files, fetched when something of theirs is opened ----------
@@ -1214,7 +1245,10 @@
                 guide = g; links = l;
                 for (const slug of m.sectionOrder) {
                     mtbTitle[slug] = m.sections[slug].title;
-                    for (const p of m.sections[slug].paragraphs) if (!para[p.id]) para[p.id] = { text: p.text, section: slug };
+                    for (const p of m.sections[slug].paragraphs) {
+                        if (!para[p.id]) para[p.id] = { text: p.text, section: slug };
+                        if (/^This concludes .{0,80}?, the \w+ chapter of the text/.test(p.text)) chapterEndIn[slug] = p.id;
+                    }
                 }
             } catch (e) {
                 $('status').textContent = 'The texts could not be loaded. Check your connection and reload the page.';

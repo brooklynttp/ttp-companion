@@ -111,6 +111,34 @@ def is_structural(text):
     return len(t) < 120 and t.endswith(':')
 
 
+def is_caption_like(text):
+    t = text.strip()
+    return (len(t.split()) <= 6 and not re.search(r'[.!?:;,]$', t) and not re.match(r'^\(?\d+\)?\s', t)
+            and not is_heading(t))
+
+
+def picture_captions(paras):
+    """Lines that are not part of the commentary: the names under the book's pictures, and the chapter
+    titles printed after them ("Atisha", then "Conscientiousness")."""
+    skip = set()
+    last_of_section = {}
+    for p in paras:
+        last_of_section[p['section']] = p['id']
+    by_id = {p['id']: p for p in paras}
+    for p in paras:
+        if re.match(r"This concludes .{0,80}?, the \w+ chapter of the text", p['text']):
+            nxt = p['id'] + 1
+            while nxt in by_id and is_caption_like(by_id[nxt]['text']):
+                skip.add(nxt)
+                nxt += 1
+        if is_caption_like(p['text']) and last_of_section[p['section']] == p['id']:
+            skip.add(p['id'])
+            before = p['id'] - 1
+            if before in by_id and is_caption_like(by_id[before]['text']) and by_id[before]['section'] == p['section']:
+                skip.add(before)
+    return skip
+
+
 VERSE_MARK = re.compile(r'\[([0-9l]+)([a-d]{0,4})(?:\s*[-–]\s*([0-9]+)([a-d]{0,4}))?\]')
 
 
@@ -143,6 +171,7 @@ def verses_to_paragraphs(paras, verse_counts):
     if len(ends) != 10:
         raise SystemExit('Could not find where all ten chapters of Meaningful to Behold end.')
 
+    captions = picture_captions(paras)
     result = {}
     start = paras[0]['id']
     for chapter in range(1, 11):
@@ -203,6 +232,8 @@ def verses_to_paragraphs(paras, verse_counts):
                 owner[pid] = [0] if chapter == 1 else (marked[first_marked] if first_marked else [1])
         by_verse = collections.defaultdict(list)
         for pid in ids:
+            if pid in captions:
+                continue
             for v in owner[pid]:
                 by_verse[v].append(pid)
         result[chapter] = dict(by_verse)
