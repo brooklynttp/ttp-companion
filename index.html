@@ -813,6 +813,143 @@
                 max-height: 500px;
             }
         }
+
+        /* FULL-SCREEN READING
+           An open section's header gets an expand button that makes the section fill the screen.
+           The same button, Esc, or the phone's back gesture puts it back. */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+            margin-left: 0.75rem;
+        }
+
+        .reader-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            margin: -0.5rem 0; /* a thumb-sized target without making the header taller */
+            padding: 0;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: inherit;
+            opacity: 0.75;
+            cursor: pointer;
+            transition: opacity 0.2s, background 0.2s;
+        }
+
+        .reader-btn:hover {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .reader-btn:focus-visible {
+            opacity: 1;
+            outline: 2px solid currentColor;
+            outline-offset: 1px;
+        }
+
+        .reader-btn svg {
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+
+        .reader-btn .icon-exit {
+            display: none;
+        }
+
+        /* Only offered once the section is open */
+        .section:has(> .section-content.collapsed) .reader-btn {
+            display: none;
+        }
+
+        body.reader-open {
+            overflow: hidden;
+        }
+
+        .section.reading {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            margin: 0;
+            border-radius: 0;
+            box-shadow: none;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            animation: reader-in 0.18s ease-out;
+        }
+
+        @keyframes reader-in {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .section.reading { animation: none; }
+        }
+
+        .section.reading .section-header {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            cursor: default;
+            pointer-events: none; /* tapping the title doesn't fold the section away */
+            /* line the title up with the text column on wide screens */
+            padding-left: max(1rem, calc((100% - 42rem) / 2 + 1.25rem));
+            padding-right: max(1rem, calc((100% - 42rem) / 2 + 1.25rem));
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .section.reading .reader-btn {
+            pointer-events: auto;
+            opacity: 1;
+        }
+
+        .section.reading .reader-btn .icon-enter,
+        .section.reading .toggle {
+            display: none;
+        }
+
+        .section.reading .reader-btn .icon-exit {
+            display: block;
+        }
+
+        .section.reading .section-content {
+            max-width: 42rem;
+            margin: 0 auto;
+            padding: 1.25rem 1.25rem 6rem;
+        }
+
+        /* The whole screen scrolls now, so the boxes inside stop scrolling on their own */
+        .section.reading .commentary-container,
+        .section.reading .transcript-container {
+            max-height: none;
+            overflow: visible;
+            padding-right: 0;
+        }
+
+        .section.reading .transcript-subsection-content:not(.collapsed) {
+            max-height: none !important; /* beats the height set when it was opened at the old width */
+            overflow: visible;
+        }
+
+        .section.reading .root-text-content {
+            max-height: none;
+            overflow: visible;
+            background: none;
+            border-left: none;
+            padding: 0;
+            font-size: 1.05rem;
+        }
+
+        .section.reading .commentary-point p {
+            font-size: 1.05rem;
+        }
     </style>
 </head>
 <body>
@@ -1677,6 +1814,109 @@
             if (note) note.textContent = 'Almost done: finish in the Buttondown tab that just opened, then confirm from the email it sends you.';
         }
 
+        // Full-screen reading. The expand button in an open section's header lifts the section out to
+        // fill the screen, opening at the paragraph you were on; the same button, Esc, or the phone's
+        // back gesture puts it back, with its box scrolled to where you stopped reading.
+        let readerSection = null;
+        const READER_BOXES = '.commentary-container, .root-text-content, .transcript-container, .transcript-subsection-content';
+        const READER_ANCHORS = 'h4, p, .kk-quote, .transcript-session-title, .transcript-subsection-title, .transcript-segment, .transcript-prayers';
+
+        function readerButtonHtml() {
+            return `
+                <button type="button" class="reader-btn" onclick="toggleReader(this, event)"
+                        aria-label="Read full screen" title="Read full screen">
+                    <svg class="icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                    </svg>
+                    <svg class="icon-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>
+                    </svg>
+                </button>`;
+        }
+
+        // The first paragraph (or heading, quote, transcript line) showing below `top`
+        function firstVisible(root, top) {
+            return [...root.querySelectorAll(READER_ANCHORS)]
+                .find(el => !el.closest('.collapsed') && el.getBoundingClientRect().bottom > top + 1);
+        }
+
+        function toggleReader(btn, event) {
+            event.stopPropagation(); // don't let the header fold the section
+            if (readerSection) {
+                history.back(); // the popstate handler closes it
+            } else {
+                openReader(btn.closest('.section'));
+            }
+        }
+
+        function openReader(section) {
+            const header = section.querySelector('.section-header');
+            const content = section.querySelector('.section-content');
+            if (content.classList.contains('collapsed')) header.click(); // open it (and load its text) first
+
+            // Where you are now: in the box you've scrolled, or partway down a section the page has scrolled past
+            const box = [...section.querySelectorAll(READER_BOXES)].reverse().find(b => b.scrollTop > 0) || content;
+            const navBottom = document.querySelector('.class-selector').getBoundingClientRect().bottom;
+            const boxTop = box.getBoundingClientRect().top;
+            const anchor = (box.scrollTop > 0 || boxTop < navBottom) ? firstVisible(box, Math.max(boxTop, navBottom)) : null;
+
+            // Hold the section's place on the page so nothing behind it shifts
+            const placeholder = document.createElement('div');
+            placeholder.className = 'reader-placeholder';
+            placeholder.style.height = section.offsetHeight + 'px';
+            placeholder.style.marginBottom = '1rem';
+            section.before(placeholder);
+            section.dataset.pageScroll = window.scrollY;
+
+            section.classList.add('reading');
+            document.body.classList.add('reader-open');
+            section.scrollTop = 0;
+            if (anchor) {
+                section.scrollTop = anchor.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 12;
+            }
+            readerSection = section;
+            history.pushState({ ttpReader: true }, '');
+
+            const btn = section.querySelector('.reader-btn');
+            btn.setAttribute('aria-label', 'Exit full screen');
+            btn.title = 'Exit full screen';
+            btn.focus({ preventScroll: true });
+        }
+
+        function closeReader() {
+            const section = readerSection;
+            if (!section) return;
+            readerSection = null;
+
+            const header = section.querySelector('.section-header');
+            const anchor = section.scrollTop > 0 ? firstVisible(section, header.getBoundingClientRect().bottom) : null;
+
+            section.scrollTop = 0;
+            section.classList.remove('reading');
+            document.body.classList.remove('reader-open');
+            const placeholder = section.previousElementSibling;
+            if (placeholder && placeholder.classList.contains('reader-placeholder')) placeholder.remove();
+            window.scrollTo(0, +section.dataset.pageScroll || 0);
+
+            // Scroll the section's own box to the paragraph you stopped on
+            if (anchor) {
+                const box = [...section.querySelectorAll(READER_BOXES)].reverse()
+                    .find(b => b.contains(anchor) && b.scrollHeight > b.clientHeight + 1);
+                if (box) box.scrollTop += anchor.getBoundingClientRect().top - box.getBoundingClientRect().top;
+            }
+
+            const btn = section.querySelector('.reader-btn');
+            btn.setAttribute('aria-label', 'Read full screen');
+            btn.title = 'Read full screen';
+            btn.focus({ preventScroll: true });
+        }
+
+        window.addEventListener('popstate', () => { if (readerSection) closeReader(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && readerSection) history.back(); });
+        if (history.state && history.state.ttpReader) history.replaceState(null, ''); // reloaded while reading
+
         // Render main content
         function renderContent() {
             const cls = classesData.find(c => c.id === currentClassId);
@@ -1711,7 +1951,7 @@
                 <section class="section">
                     <div class="section-header" onclick="toggleSection(this)">
                         <span>📖 Kadam Kyle's Commentary</span>
-                        <span class="toggle">+</span>
+                        <span class="header-actions">${readerButtonHtml()}<span class="toggle">+</span></span>
                     </div>
                     <div class="section-content collapsed">
                         ${renderCommentary(cls.commentary)}
@@ -1722,7 +1962,7 @@
                 <section class="section">
                     <div class="section-header" onclick="toggleMTBSection(this, '${cls.id}')">
                         <span>📘 Meaningful to Behold</span>
-                        <span class="toggle">+</span>
+                        <span class="header-actions">${readerButtonHtml()}<span class="toggle">+</span></span>
                     </div>
                     <div class="section-content collapsed" data-mtb-loaded="false">
                         <div class="root-text-label">${cls.mtb?.startParagraph ? (() => { const ch = getMTBChapter(cls.mtb.startParagraph); return ch ? `Chapter ${ch.number}: ${ch.name}` : 'Section Covered'; })() : 'Section Covered'}</div>
@@ -1737,7 +1977,7 @@
                 <section class="section">
                     <div class="section-header" onclick="toggleShantidevaSection(this, '${cls.id}')">
                         <span>📜 Guide to the Bodhisattva's Way of Life</span>
-                        <span class="toggle">+</span>
+                        <span class="header-actions">${readerButtonHtml()}<span class="toggle">+</span></span>
                     </div>
                     <div class="section-content collapsed" data-shantideva-loaded="false">
                         <div class="root-text-label">Verses Recited</div>
@@ -1763,7 +2003,7 @@
                 <section class="section transcript">
                     <div class="section-header" onclick="toggleTranscript(this, '${cls.id}')">
                         <span>📝 Class Transcript</span>
-                        <span class="toggle">+</span>
+                        <span class="header-actions">${readerButtonHtml()}<span class="toggle">+</span></span>
                     </div>
                     <div class="section-content collapsed" data-loaded="false">
                         <div class="transcript-loading">Click to load transcript...</div>
@@ -1774,7 +2014,7 @@
                 <section class="section preview">
                     <div class="section-header" onclick="togglePreviewSection(this, '${cls.id}')">
                         <span>👁 Next Week's Reading</span>
-                        <span class="toggle">+</span>
+                        <span class="header-actions">${readerButtonHtml()}<span class="toggle">+</span></span>
                     </div>
                     <div class="section-content collapsed" data-preview-loaded="false">
                         <div class="root-text-label">${cls.preview?.startParagraph ? (() => { const ch = getMTBChapter(cls.preview.startParagraph); return ch ? `Chapter ${ch.number}: ${ch.name}` : 'Preview from MTB'; })() : 'Preview from MTB'}</div>
