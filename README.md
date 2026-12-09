@@ -12,6 +12,7 @@ Students can review weekly practices, read KK's teaching commentary, access the 
 brooklynttp/
 │
 ├── index.html                          ← The app (single-page, all UI + logic)
+├── search.html                         ← Search across the texts, commentary, practices and KK's words in the transcripts
 ├── README.md                           ← This file
 │
 ├── .github/
@@ -40,6 +41,17 @@ brooklynttp/
     ├── ...
     └── TRANSCRIPTION_GUIDE.md          ← How to process raw audio transcripts
 ```
+
+---
+
+## Search (search.html)
+
+One search box over Shantideva's verses, Meaningful to Behold, KK's commentary, the weekly practices and KK's own words in the class transcripts. It reads the same files the app does, so a newly published class is searchable with nothing extra to build or upload.
+
+- **Students aren't searched.** Only segments whose speaker is `Kadam Kyle` are read from the transcripts.
+- **Names are hidden.** Class members' names can't be searched for and show as `[name]` in results. The names come from the transcripts' speaker labels, plus the `EXTRA_NAMES` list near the top of the script for people who are named but never labelled as a speaker. Add to that list if a name slips through.
+- **Results open the class page at the passage**, using links like `index.html?class=2026-12-06&open=transcript&t=1:04:00&find=...` (see `followSearchLink` in index.html).
+- It isn't linked from the app's header yet; open `search.html` directly.
 
 ---
 

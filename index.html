@@ -333,6 +333,26 @@
             border-left: 2px solid var(--red-light);
         }
         
+        /* Where a link from the search page lands */
+        .search-landing {
+            scroll-margin-top: 4.5rem;
+        }
+
+        p.search-landing,
+        .commentary-point.search-landing,
+        .search-landing-passage {
+            background: #fbe9b7;
+            box-shadow: 0 0 0 0.3rem #fbe9b7;
+            border-radius: 2px;
+        }
+
+        .search-landing-passage {
+            box-shadow: none;
+            scroll-margin-top: 4.5rem;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+
         /* COMMENTARY SECTION */
         .commentary-container {
             max-height: 600px;
@@ -1013,11 +1033,25 @@
                 
                 if (classesData.length > 0) {
                     currentClassId = classesData[classesData.length - 1].id; // Start with most recent
+                    // A link from the search page names the class (and the place in it) to open
+                    const linked = new URLSearchParams(location.search);
+                    const linkedClass = classesData.find(c => c.id === linked.get('class'));
+                    if (linkedClass) {
+                        currentClassId = linkedClass.id;
+                        expandedGroups.add(`year:${linkedClass.id.slice(0, 4)}`);
+                        expandedGroups.add(`month:${linkedClass.id.slice(0, 7)}`);
+                    }
                     renderChips();
                     renderContent();
-                    // Scroll the class selector to the right to show the latest class
                     const selector = document.querySelector('.class-selector');
-                    selector.scrollLeft = selector.scrollWidth;
+                    if (linkedClass) {
+                        const chip = document.querySelector('#classChips .class-chip.active');
+                        if (chip) chip.scrollIntoView({ block: 'nearest', inline: 'center' });
+                        followSearchLink(linked);
+                    } else {
+                        // Scroll the class selector to the right to show the latest class
+                        selector.scrollLeft = selector.scrollWidth;
+                    }
                 } else {
                     showError('No classes could be loaded.');
                 }
@@ -1026,6 +1060,91 @@
             }
         }
         
+        // Opens the place a search result points at (search.html builds these links):
+        //   ?class=2026-12-06&open=practice
+        //   ?class=2026-12-06&open=commentary&item=3          (the fourth teaching point)
+        //   ?class=2026-12-06&open=mtb&p=641                  (Meaningful to Behold paragraph)
+        //   ?class=2026-12-06&open=shantideva&v=28            (verse)
+        //   ?class=2026-12-06&open=transcript&t=1:04:00&find=the passage's first words
+        async function followSearchLink(params) {
+            const open = params.get('open');
+            const main = document.getElementById('mainContent');
+            const id = currentClassId;
+            let target = null;
+            try {
+                if (open === 'practice') {
+                    const section = main.querySelector('.section.practice');
+                    toggleSection(section.querySelector('.section-header'));
+                    target = section;
+                } else if (open === 'commentary') {
+                    const section = main.querySelectorAll('.section')[1];
+                    toggleSection(section.querySelector('.section-header'));
+                    target = section.querySelectorAll('.commentary-point')[+params.get('item')] || section;
+                } else if (open === 'mtb') {
+                    const section = document.getElementById(`mtb-content-${id}`).closest('.section');
+                    await toggleMTBSection(section.querySelector('.section-header'), id);
+                    target = section.querySelector(`[data-p="${+params.get('p')}"]`) || section;
+                } else if (open === 'shantideva') {
+                    const section = document.getElementById(`shantideva-content-${id}`).closest('.section');
+                    await toggleShantidevaSection(section.querySelector('.section-header'), id);
+                    target = section.querySelector(`[data-v="${+params.get('v')}"]`) || section;
+                } else if (open === 'transcript') {
+                    const section = main.querySelector('.section.transcript');
+                    const content = section.querySelector('.section-content');
+                    content.classList.remove('collapsed');
+                    section.querySelector('.section-header .toggle').textContent = '−';
+                    await loadTranscript(id, content);
+                    content.dataset.loaded = 'true';
+                    target = findTranscriptPassage(content, params.get('t'), params.get('find')) || section;
+                    const part = target.closest('.transcript-subsection-content');
+                    if (part && part.classList.contains('collapsed')) {
+                        toggleTranscriptSubsection(part.previousElementSibling);
+                        await new Promise(done => setTimeout(done, 350));   // let it finish sliding open before scrolling
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not open the linked place:', e);
+            }
+            // Drop the link's details from the address, so reloading or sharing gives the plain app
+            history.replaceState(history.state, '', location.pathname);
+            if (!target || id !== currentClassId) return;
+            target.classList.add('search-landing');
+            requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+        }
+
+        // The passage a search result came from: the teacher's segment at that time, and within it
+        // the paragraph that starts with the given words (which gets marked).
+        function findTranscriptPassage(content, time, find) {
+            const all = [...content.querySelectorAll('.transcript-segment.kk')];
+            const atTime = time ? all.filter(s => s.dataset.time === time) : [];
+            const segments = atTime.length ? atTime : all;
+            if (find) {
+                for (const seg of segments) {
+                    const walker = document.createTreeWalker(seg, NodeFilter.SHOW_TEXT);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        const at = node.nodeValue.indexOf(find);
+                        if (at === -1) continue;
+                        const range = document.createRange();
+                        range.setStart(node, at);
+                        // mark about a paragraph's worth, ending at the end of a sentence
+                        const text = node.nodeValue;
+                        let end = text.length;
+                        if (end - at > 700) {
+                            const stop = text.indexOf('. ', at + 500);
+                            end = stop > -1 && stop < at + 1000 ? stop + 1 : text.lastIndexOf(' ', at + 700);
+                        }
+                        range.setEnd(node, end);
+                        const mark = document.createElement('span');
+                        mark.className = 'search-landing-passage';
+                        range.surroundContents(mark);
+                        return mark;
+                    }
+                }
+            }
+            return atTime[0] || null;
+        }
+
         // Load MTB text sections on demand
         async function loadMTBText() {
             if (textsCache.mtb) return textsCache.mtb;
@@ -1307,7 +1426,7 @@
                                 html += `<h4 class="mtb-inline-header">${p.sectionTitle}${continued}</h4>`;
                                 currentSection = p.sectionSlug;
                             }
-                            html += `<p>${p.text}</p>`;
+                            html += `<p data-p="${p.id}">${p.text}</p>`;
                         }
                         
                         // Hide the black title element
@@ -1397,7 +1516,7 @@
                                 for (let v = start; v <= end; v++) {
                                     const verse = chapter.verses[v.toString()];
                                     if (verse) {
-                                        html += `<p><strong>(${v})</strong> ${verse.replace(/\n/g, '<br>')}</p>`;
+                                        html += `<p data-v="${v}"><strong>(${v})</strong> ${verse.replace(/\n/g, '<br>')}</p>`;
                                     }
                                 }
                                 container.innerHTML = html || '<p class="no-content">Verses not found</p>';
@@ -1482,7 +1601,7 @@
                                 html += `<h4 class="mtb-inline-header">${p.sectionTitle}${continued}</h4>`;
                                 currentSection = p.sectionSlug;
                             }
-                            html += `<p>${p.text}</p>`;
+                            html += `<p data-p="${p.id}">${p.text}</p>`;
                         }
                         
                         // Hide the black title element
@@ -1587,7 +1706,7 @@
             return segments.map(seg => {
                 const isKK = seg.speaker === 'Kadam Kyle';
                 return `
-                    <div class="transcript-segment ${isKK ? 'kk' : ''}">
+                    <div class="transcript-segment ${isKK ? 'kk' : ''}" data-time="${seg.time || ''}">
                         <div class="transcript-meta">
                             <span class="transcript-speaker">${seg.speaker}</span>
                             <span class="transcript-time">[${seg.time}]</span>

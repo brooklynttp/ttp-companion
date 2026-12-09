@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search the root texts and Kadam Kyle's teachings.">
+    <title>Search · TTP Companion</title>
+    <link rel="icon" type="image/png" href="knot.png">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --red: #c94a4a;
+            --red-dark: #a33a3a;
+            --red-light: #e07070;
+            --cream: #faf5f0;
+            --cream-dark: #f0e8e0;
+            --gold: #d4a84b;
+            --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: var(--cream);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%);
+            color: var(--cream);
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: normal;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .header-subtitle {
+            font-size: 0.75rem;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        .header-links {
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .header-tool-link {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.65rem;
+            font-family: var(--sans);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #fff;
+            background: var(--gold);
+            border-radius: 999px;
+            text-decoration: none;
+        }
+
+        .header-tool-link:hover {
+            background: #c49a40;
+        }
+
+        .main {
+            max-width: 46rem;
+            margin: 0 auto;
+            padding: 1rem 1rem 4rem;
+        }
+
+        /* SEARCH BOX */
+        .search-box {
+            position: relative;
+            margin-top: 0.25rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 1.05rem;
+            color: #333;
+            background: #fff;
+            border: 2px solid var(--red);
+            border-radius: 10px;
+            padding: 0.7rem 2.6rem 0.7rem 0.9rem;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .search-box input:focus {
+            outline: 3px solid rgba(212, 168, 75, 0.55);
+            outline-offset: 1px;
+        }
+
+        .search-box input::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 0.4rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2rem;
+            height: 2rem;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: #888;
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            background: var(--cream-dark);
+            color: #333;
+        }
+
+        .status {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            color: #777;
+            min-height: 1.3rem;
+            margin: 0.5rem 0.15rem 0.25rem;
+        }
+
+        /* SOURCE FILTERS */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.35rem 0 1rem;
+        }
+
+        .filter {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid #d8cfc5;
+            background: #fff;
+            color: #555;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .filter:hover:not(:disabled) {
+            border-color: var(--red);
+            color: var(--red-dark);
+        }
+
+        .filter.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+        .filter:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .filter .count {
+            opacity: 0.75;
+            margin-left: 0.25rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* RESULT GROUPS */
+        .group {
+            margin-bottom: 1.5rem;
+        }
+
+        .group-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            border-bottom: 2px solid var(--red);
+            padding-bottom: 0.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .group-head h2 {
+            font-size: 1rem;
+            font-weight: normal;
+            color: var(--red-dark);
+            letter-spacing: 0.02em;
+        }
+
+        .group-head .group-count {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            color: #888;
+            white-space: nowrap;
+        }
+
+        .hit {
+            background: #fff;
+            border: 1px solid #e6ddd3;
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .hit-meta {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            letter-spacing: 0.03em;
+            color: #8a7a6a;
+            margin-bottom: 0.15rem;
+        }
+
+        .hit-title {
+            font-size: 0.98rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.3rem;
+            line-height: 1.35;
+        }
+
+        .hit-text {
+            font-size: 0.95rem;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .hit-text mark, .hit-title mark {
+            background: #fbe9b7;
+            color: inherit;
+            padding: 0 0.1em;
+            border-radius: 2px;
+        }
+
+        .hidden-name {
+            font-family: var(--sans);
+            font-size: 0.8em;
+            color: #9a8f84;
+        }
+
+        .hit-foot {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem 0.9rem;
+            margin-top: 0.55rem;
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: #777;
+        }
+
+        .hit-foot a, .linkish {
+            color: var(--red-dark);
+            text-decoration: none;
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .hit-foot a:hover, .linkish:hover {
+            text-decoration: underline;
+        }
+
+        .more-btn {
+            display: block;
+            width: 100%;
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            color: var(--red-dark);
+            background: var(--cream-dark);
+            border: 1px solid #ddd2c6;
+            border-radius: 8px;
+            padding: 0.55rem;
+            cursor: pointer;
+        }
+
+        .more-btn:hover {
+            background: #eadfd4;
+        }
+
+        /* BEFORE A SEARCH */
+        .intro {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .intro p {
+            margin-bottom: 0.8rem;
+        }
+
+        .intro ul {
+            margin: 0 0 0.9rem 1.2rem;
+        }
+
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.4rem 0 1.1rem;
+        }
+
+        .example {
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--red-dark);
+            background: #fff;
+            border: 1px solid #e0d5ca;
+            border-radius: 999px;
+            padding: 0.3rem 0.8rem;
+            cursor: pointer;
+        }
+
+        .example:hover {
+            border-color: var(--red);
+        }
+
+        .fine-print {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            color: #8a8078;
+            border-top: 1px solid #e6ddd3;
+            padding-top: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .none {
+            text-align: center;
+            color: #777;
+            padding: 2rem 1rem;
+        }
+
+        .loading-bar {
+            height: 4px;
+            background: var(--cream-dark);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0.25rem 0 0.75rem;
+        }
+
+        .loading-bar > div {
+            height: 100%;
+            width: 0;
+            background: var(--gold);
+            transition: width 0.2s;
+        }
+
+        @media (min-width: 640px) {
+            .header h1 { font-size: 1.5rem; }
+            .main { padding-top: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Teacher Training Program</h1>
+        <div class="header-subtitle">Search the texts and teachings</div>
+        <div class="header-links">
+            <a href="index.html" class="header-tool-link">← Classes</a>
+        </div>
+    </header>
+
+    <main class="main">
+        <form class="search-box" role="search" onsubmit="return false">
+            <input type="search" id="q" placeholder="Search the texts and Kadam Kyle's teachings"
+                   aria-label="Search the texts and Kadam Kyle's teachings"
+                   autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="button" class="clear-btn" id="clearBtn" aria-label="Clear the search" hidden>×</button>
+        </form>
+        <div class="loading-bar" id="loadingBar"><div></div></div>
+        <div class="status" id="status" role="status" aria-live="polite">Loading the library…</div>
+        <div class="filters" id="filters" hidden></div>
+        <div id="results"></div>
+    </main>
+
+    <script>
+        // ------------------------------------------------------------------------------------
+        // Search across the two root texts, Kadam Kyle's commentary summaries, the weekly
+        // practices and Kadam Kyle's own words in the class transcripts.
+        //
+        // Everything is read straight from the same files the app uses (classes/, transcripts/,
+        // texts/), so a newly published class is searchable with no extra step.
+        //
+        // Students: nothing a student said is searched. Where Kadam Kyle (or a commentary
+        // summary) says a class member's name, the name can't be searched for and is shown
+        // as [name] in the results. Names come from the speaker labels in the transcripts,
+        // plus EXTRA_NAMES below for people who are named but never labelled as a speaker.
+        // ------------------------------------------------------------------------------------
+
+        const TEACHER = 'Kadam Kyle';
+        const NOT_PEOPLE = ['Student', 'Unknown reader', 'Reader', TEACHER];
+        const EXTRA_NAMES = [
+            'Ann', 'Mary', 'Maryann', 'Maura', 'Mora', 'Brady', 'Kay', 'Emily', 'Brian', 'Angie',
+            'Juliana', 'Giuliana', 'Guerrero',
+            // ways the transcription software has spelled class members' names
+            'Smit', 'Simit', 'Sumi', 'Adriano', 'Amini', 'Akini'
+        ];
+        const HIDDEN = '\uE000';          // stands in for a hidden name inside the searchable text
+        const HIDDEN_SHOWN = '[name]';
+
+        // Transcript parts that are searched (Kadam Kyle's words only), with the names the app gives them.
+        // Only parts the class page shows are listed, so every result can be opened in its transcript.
+        const TRANSCRIPT_PARTS = {
+            session1: [
+                ['guidedMeditation', 'Guided Meditation'],
+                ['postReading', 'Class Overview'],
+                ['practiceReports', 'Practice Reports'],
+                ['mainTeaching', 'Session 1 Teaching']
+            ],
+            session2: [
+                ['guidedMeditation', 'Session 2 Guided Meditation'],
+                ['teaching', 'Session 2 Teaching & Discussion'],
+                ['conclusion', 'Conclusion & Dedication']
+            ]
+        };
+
+        const SOURCES = [
+            { key: 'shantideva', label: "Shantideva's verses", short: 'Shantideva' },
+            { key: 'mtb', label: 'Meaningful to Behold', short: 'Meaningful to Behold' },
+            { key: 'commentary', label: "Kadam Kyle's commentary", short: 'Commentary' },
+            { key: 'practice', label: 'Weekly practices', short: 'Practices' },
+            { key: 'transcript', label: 'Kadam Kyle in the class transcripts', short: 'Transcripts' }
+        ];
+
+        const EXAMPLES = ['patience', 'self-cherishing', 'precious human life', '"inner enemy"', 'bodhichitta benefits'];
+
+        const STOPWORDS = new Set(('a an and are as at be but by for from has have he her his i if in into is it its ' +
+            'me my of on or our she so that the their them then there these they this to us was we were what when ' +
+            'which who will with you your').split(' '));
+
+        const PAGE = 30;        // results shown at a time when one source is selected
+        const PREVIEW = 3;      // results per source under "All"
+        const SNIPPET = 300;    // characters of a long passage shown before "Show the whole passage"
+
+        let records = [];       // everything searchable
+        let classes = [];       // class files, oldest first
+        let ready = false;
+        let state = { q: '', src: 'all', shown: PAGE };
+        let lastSearch = null;
+
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const plain = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '');   // the transcripts carry a few <strong> tags
+
+        // Lowercase, unaccented, straight-quoted copy of a string, character for character
+        // (so a position in the copy is the same position in the original).
+        const FOLD_MAP = { '\u2019': "'", '\u2018': "'", '\u201C': '"', '\u201D': '"', '\u2013': '-', '\u2014': '-', '\u00A0': ' ' };
+        function fold(s) {
+            let out = '';
+            for (let i = 0; i < s.length; i++) {
+                let c = s[i];
+                if (c < '\u0080') { out += c.toLowerCase(); continue; }
+                if (FOLD_MAP[c]) { out += FOLD_MAP[c]; continue; }
+                const base = c.normalize('NFD')[0].toLowerCase();
+                out += base.length === 1 ? base : c;
+            }
+            return out;
+        }
+
+        function titleCase(s) {
+            if (s !== s.toUpperCase()) return s;
+            const small = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+            return s.toLowerCase().split(' ').map((w, i) =>
+                (i > 0 && small.has(w)) ? w : w.replace(/^[^a-z]*[a-z]/, m => m.toUpperCase())).join(' ');
+        }
+
+        // ---------------------------------------------------------------- loading
+
+        async function getJson(url, opts) {
+            const r = await fetch(url, opts);
+            if (!r.ok) throw new Error(`${url}: ${r.status}`);
+            return r.json();
+        }
+
+        async function loadLibrary() {
+            const bar = $('loadingBar').firstElementChild;
+            const manifest = await getJson('classes/manifest.json', { cache: 'no-cache' });
+            const ids = manifest.classes || [];
+            let done = 0, total = ids.length + 2;
+            const tick = v => { done++; bar.style.width = Math.round(100 * done / total) + '%'; return v; };
+            const quiet = p => p.then(tick, () => tick(null));   // a missing file just isn't searched
+
+            // The manifest also lists classes that haven't happened yet; those have no file and are skipped.
+            const texts = Promise.all([quiet(getJson('texts/mtb-sections.json')), quiet(getJson('texts/shantideva.json'))]);
+            const classFiles = await Promise.all(ids.map(id => quiet(getJson(`classes/${id}.json`, { cache: 'no-cache' }))));
+            classes = classFiles.filter(Boolean).sort((a, b) => a.id.localeCompare(b.id));
+            total += classes.length;
+            const transcripts = await Promise.all(classes.map(c => quiet(getJson(`transcripts/transcript-${c.id}.json`))));
+            const [mtb, shantideva] = await texts;
+            const transcriptById = {};
+            classes.forEach((c, i) => { if (transcripts[i]) transcriptById[c.id] = transcripts[i]; });
+
+            const hideNames = nameHider(Object.values(transcriptById));
+            records = [];
+            addShantideva(shantideva);
+            addMtb(mtb);
+            for (const c of classes) addClass(c, hideNames);
+            for (const c of classes) if (transcriptById[c.id]) addTranscript(c, transcriptById[c.id], hideNames);
+            for (const r of records) {
+                r.norm = fold(r.text);
+                r.normTitle = r.title ? fold(r.title) : '';
+            }
+            const missing = [!mtb && 'Meaningful to Behold', !shantideva && "Shantideva's verses"].filter(Boolean);
+            return missing;
+        }
+
+        // Builds the function that swaps class members' names for the HIDDEN mark.
+        function nameHider(transcripts) {
+            const names = new Set(EXTRA_NAMES);
+            const add = label => {
+                if (!label || NOT_PEOPLE.includes(label)) return;
+                const clean = label.replace(/\(.*?\)/g, ' ').replace(/\s+/g, ' ').trim();
+                if (!clean) return;
+                names.add(clean);
+                const first = clean.split(' ')[0];
+                if (first.length >= 3) names.add(first);
+            };
+            for (const t of transcripts) {
+                for (const s of ['session1', 'session2']) {
+                    for (const part of Object.values(t[s] || {})) {
+                        if (Array.isArray(part)) part.forEach(seg => seg && add(seg.speaker));
+                        else if (part && typeof part === 'object') { add(part.reader); add(part.readBy); }
+                    }
+                }
+            }
+            const alt = [...names].sort((a, b) => b.length - a.length)
+                .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')).join('|');
+            // a name, plus the initial that sometimes follows it ("Anne K", "Anne P.").
+            // Capitals are ignored because some transcripts are all in lower case.
+            const rx = new RegExp(`\\b(?:${alt})\\b(?:\\s[KP]\\b\\.?)?`, 'gi');
+            return s => s.replace(rx, HIDDEN);
+        }
+
+        function classLabel(c) {
+            return `${c.date}, ${c.year || ''}`.replace(/, $/, '');
+        }
+
+        function classUrl(c, params) {
+            const p = new URLSearchParams({ class: c.id, ...params });
+            return 'index.html?' + p.toString();
+        }
+
+        function addShantideva(data) {
+            if (!data || !data.chapters) return;
+            for (const [ch, chapter] of Object.entries(data.chapters)) {
+                for (const [v, verse] of Object.entries(chapter.verses || {})) {
+                    const taught = classes.filter(c => c.shantideva && +c.shantideva.chapter === +ch &&
+                        +v >= (c.shantideva.startVerse || 1) && +v <= (c.shantideva.endVerse || 999));
+                    records.push({
+                        src: 'shantideva',
+                        meta: `Chapter ${ch} · ${chapter.title || ''}`.replace(/ · $/, ''),
+                        title: `Verse ${v}`,
+                        text: plain(verse),
+                        whole: true,
+                        links: taught.map(c => ({ label: c.date, title: c.topic, url: classUrl(c, { open: 'shantideva', v }) })),
+                        linksLabel: 'Recited in class:',
+                        noLinks: 'Not yet reached in class'
+                    });
+                }
+            }
+        }
+
+        function addMtb(data) {
+            if (!data || !data.sections) return;
+            const order = data.sectionOrder || Object.keys(data.sections);
+            const seen = new Set();
+            for (const slug of order) {
+                const section = data.sections[slug];
+                if (!section || seen.has(slug)) continue;
+                seen.add(slug);
+                for (const p of section.paragraphs || []) {
+                    const taught = classes.filter(c => c.mtb && c.mtb.startParagraph &&
+                        p.id >= c.mtb.startParagraph && p.id <= (c.mtb.endParagraph || c.mtb.startParagraph));
+                    records.push({
+                        src: 'mtb',
+                        meta: 'Meaningful to Behold',
+                        title: titleCase(section.title || ''),
+                        text: plain(p.text),
+                        links: taught.map(c => ({ label: c.date, title: c.topic, url: classUrl(c, { open: 'mtb', p: p.id }) })),
+                        linksLabel: 'Studied in class:',
+                        noLinks: 'Not yet reached in class'
+                    });
+                }
+            }
+        }
+
+        function addClass(c, hideNames) {
+            (c.commentary || []).forEach((point, i) => {
+                const parts = [...(point.content || [])];
+                if (point.quote) parts.push(`“${point.quote}” — KK`);
+                records.push({
+                    src: 'commentary',
+                    meta: `${classLabel(c)} · ${c.topic}`,
+                    title: hideNames(plain(point.title)),
+                    text: hideNames(parts.map(plain).join('\n\n')),
+                    links: [{ label: 'Open in this class', url: classUrl(c, { open: 'commentary', item: i }) }]
+                });
+            });
+            const pr = c.practice;
+            if (pr && (pr.title || (pr.steps || []).length || (pr.agreedSteps || []).length)) {
+                const parts = [];
+                if ((pr.agreedSteps || []).length) parts.push('Agreed in class:\n' + pr.agreedSteps.map(s => '• ' + plain(s)).join('\n'));
+                if ((pr.steps || []).length) parts.push(pr.steps.map(s => '• ' + plain(s)).join('\n'));
+                if (pr.quote) parts.push(`“${plain(pr.quote)}” — KK`);
+                records.push({
+                    src: 'practice',
+                    meta: `${classLabel(c)} · ${c.topic}`,
+                    title: hideNames(plain(pr.title || 'Practice')),
+                    text: hideNames(parts.join('\n\n')),
+                    links: [{ label: 'Open in this class', url: classUrl(c, { open: 'practice' }) }]
+                });
+            }
+        }
+
+        // Splits a long stretch of talking into passages of about 180 words, keeping paragraphs whole where it can.
+        function passages(text) {
+            const TARGET = 180, MAX = 320;
+            const units = [];
+            for (const line of text.split('\n')) {
+                const t = line.trim();
+                if (!t) continue;
+                if (t.split(/\s+/).length <= MAX) { units.push(t); continue; }
+                let cur = '';
+                for (const sentence of t.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [t]) {
+                    if (cur && (cur + sentence).split(/\s+/).length > TARGET) { units.push(cur.trim()); cur = ''; }
+                    cur += sentence;
+                }
+                if (cur.trim()) units.push(cur.trim());
+            }
+            const out = [];
+            let cur = [], words = 0;
+            for (const u of units) {
+                const n = u.split(/\s+/).length;
+                if (cur.length && words + n > TARGET * 1.4) { out.push(cur.join('\n\n')); cur = []; words = 0; }
+                cur.push(u); words += n;
+            }
+            if (cur.length) out.push(cur.join('\n\n'));
+            return out;
+        }
+
+        function addTranscript(c, t, hideNames) {
+            for (const [session, parts] of Object.entries(TRANSCRIPT_PARTS)) {
+                const s = t[session] || {};
+                for (const [key, label] of parts) {
+                    let segs = s[key];
+                    // older transcripts keep the practice reports under session1.teaching, as the app allows for
+                    if (session === 'session1' && key === 'practiceReports' && !segs) segs = s.teaching;
+                    if (!Array.isArray(segs)) continue;
+                    for (const seg of segs) {
+                        if (!seg || seg.speaker !== TEACHER || !seg.text) continue;
+                        for (const passage of passages(plain(seg.text))) {
+                            const hidden = hideNames(passage);
+                            // the first run of words with no name and no line break in it, for the class page to find
+                            const find = hidden.slice(0, 160).split(/[\n\uE000]/)
+                                .sort((a, b) => b.length - a.length)[0].trim().slice(0, 60);
+                            const params = { open: 'transcript' };
+                            if (find.length >= 12) params.find = find;
+                            if (seg.time) params.t = seg.time;
+                            const links = [{ label: 'Open in the transcript', url: classUrl(c, params) }];
+                            if (c.recording) {
+                                links.push({
+                                    label: seg.time ? `▶ Recording (around ${seg.time})` : '▶ Recording',
+                                    url: c.recording, external: true
+                                });
+                            }
+                            records.push({
+                                src: 'transcript',
+                                meta: `${classLabel(c)} · ${c.topic}`,
+                                title: label + (seg.time ? ` · ${seg.time}` : ''),
+                                plainTitle: true,
+                                text: hidden,
+                                links
+                            });
+                        }
+                    }
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- searching
+
+        function parseQuery(q) {
+            const terms = [];
+            const folded = fold(q);
+            const rx = /"([^"]+)"|(\S+)/g;
+            let m;
+            const words = [];
+            while ((m = rx.exec(folded))) {
+                if (m[1] !== undefined) {
+                    const ws = m[1].split(/[^a-z0-9']+/).filter(Boolean);
+                    if (ws.length) terms.push({ phrase: true, words: ws });
+                } else {
+                    const w = m[2].replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
+                    if (w) words.push(w);
+                }
+            }
+            const meaningful = words.filter(w => !STOPWORDS.has(w));
+            for (const w of (meaningful.length || terms.length ? meaningful : words)) terms.push({ words: [w] });
+
+            const escRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            for (const t of terms) {
+                let src;
+                if (t.phrase) {
+                    src = t.words.map(escRx).join("[^a-z0-9]+");
+                } else {
+                    let w = t.words[0];
+                    // so that "enemies" also finds "enemy", and "delusions" finds "delusion"
+                    if (w.length > 4 && w.endsWith('ies')) w = w.slice(0, -3);
+                    else if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) w = w.slice(0, -1);
+                    src = escRx(w).replace(/-/g, '[- ]?');
+                }
+                src = src.replace(/bodhich?it/g, 'bodhich?it');   // the texts spell it bodhichitta, some transcripts bodhicitta
+                t.rx = new RegExp(`(?:^|[^a-z0-9])(${src})`, 'g');
+            }
+            // the whole query as one run of words, for a bonus when a passage has it exactly
+            const allWords = terms.flatMap(t => t.words);
+            const together = allWords.length > 1
+                ? new RegExp('(?:^|[^a-z0-9])' + allWords.map(escRx).join('[^a-z0-9]+'))
+                : null;
+            return { terms, together };
+        }
+
+        function spans(rx, text, limit) {
+            const out = [];
+            rx.lastIndex = 0;
+            let m;
+            while ((m = rx.exec(text)) && out.length < limit) {
+                const start = m.index + m[0].length - m[1].length;
+                out.push([start, start + m[1].length]);
+                if (m[0].length === 0) rx.lastIndex++;
+            }
+            return out;
+        }
+
+        function search(q) {
+            const { terms, together } = parseQuery(q);
+            if (!terms.length) return { terms, hits: [], partial: false };
+            const scored = [];
+            for (const r of records) {
+                let matched = 0, score = 0;
+                const marks = [], titleMarks = [];
+                for (const t of terms) {
+                    const inText = spans(t.rx, r.norm, 40);
+                    const inTitle = r.normTitle && !r.plainTitle ? spans(t.rx, r.normTitle, 5) : [];
+                    if (inText.length || inTitle.length) {
+                        matched++;
+                        score += 1 + Math.log(1 + Math.min(inText.length, 8)) + (inTitle.length ? 1.5 : 0);
+                        marks.push(...inText);
+                        titleMarks.push(...inTitle);
+                    }
+                }
+                if (!matched) continue;
+                if (together && together.test(r.norm)) score += 2.5;
+                score /= 1 + 0.3 * Math.log(1 + r.norm.length / 700);
+                scored.push({ r, matched, score, marks, titleMarks });
+            }
+            let hits = scored.filter(h => h.matched === terms.length);
+            let partial = false;
+            if (!hits.length && terms.length > 1) {
+                const best = Math.max(0, ...scored.map(h => h.matched));
+                hits = scored.filter(h => h.matched === best);
+                partial = hits.length > 0;
+            }
+            hits.sort((a, b) => b.score - a.score);
+            return { terms, hits, partial };
+        }
+
+        // ---------------------------------------------------------------- showing results
+
+        function merge(marks) {
+            const sorted = marks.slice().sort((a, b) => a[0] - b[0]);
+            const out = [];
+            for (const m of sorted) {
+                if (out.length && m[0] <= out[out.length - 1][1]) out[out.length - 1][1] = Math.max(out[out.length - 1][1], m[1]);
+                else out.push(m.slice());
+            }
+            return out;
+        }
+
+        function showHidden(html) {
+            return html.split(HIDDEN).join(`<span class="hidden-name">${HIDDEN_SHOWN}</span>`);
+        }
+
+        // text[from..to) as HTML, with the matched words marked
+        function marked(text, marks, from = 0, to = text.length) {
+            let html = '', pos = from;
+            for (const [a, b] of marks) {
+                if (b <= from || a >= to) continue;
+                const s = Math.max(a, from), e = Math.min(b, to);
+                html += esc(text.slice(pos, s)) + '<mark>' + esc(text.slice(s, e)) + '</mark>';
+                pos = e;
+            }
+            return showHidden(html + esc(text.slice(pos, to)));
+        }
+
+        // The stretch of a long passage with the most matches in it
+        function snippetRange(text, marks) {
+            if (text.length <= SNIPPET * 1.35) return [0, text.length];
+            let best = 0, bestCount = -1;
+            for (const [a] of marks) {
+                const start = Math.max(0, a - 60);
+                const count = marks.filter(([x]) => x >= start && x < start + SNIPPET).length;
+                if (count > bestCount) { bestCount = count; best = start; }
+            }
+            let from = best, to = Math.min(text.length, best + SNIPPET);
+            if (from > 0) {
+                // start at the beginning of a line or sentence if one is close, otherwise at a word
+                const lead = text.slice(Math.max(0, from - 90), from + 30);
+                const offset = Math.max(0, from - 90);
+                const line = lead.lastIndexOf('\n'), sentence = lead.search(/[.!?]["”’)]* (?!.*[.!?]["”’)]* )/);
+                if (line > -1) from = offset + line + 1;
+                else if (sentence > -1) from = offset + lead.indexOf(' ', sentence) + 1;
+                else { const sp = text.indexOf(' ', from); if (sp > -1 && sp < from + 30) from = sp + 1; }
+                to = Math.min(text.length, Math.max(to, from + SNIPPET - 40));
+                if (text.slice(0, from).trim() === '') from = 0;
+            }
+            if (to < text.length) { const sp = text.lastIndexOf(' ', to); if (sp > from + SNIPPET / 2) to = sp; }
+            return [from, to];
+        }
+
+        function hitHtml(h, i) {
+            const r = h.r;
+            const marks = merge(h.marks);
+            const [from, to] = r.whole ? [0, r.text.length] : snippetRange(r.text, marks);
+            const cut = from > 0 || to < r.text.length;
+            const body = (from > 0 ? '… ' : '') + marked(r.text, marks, from, to) + (to < r.text.length ? ' …' : '');
+            const title = r.title ? `<div class="hit-title">${marked(r.title, merge(h.titleMarks))}</div>` : '';
+            let foot = '';
+            if (cut) foot += `<button type="button" class="linkish" data-expand="${i}" aria-expanded="false">Show the whole passage</button>`;
+            if (r.links && r.links.length) {
+                const links = r.links.map(l =>
+                    `<a href="${esc(l.url)}"${l.external ? ' target="_blank" rel="noopener"' : ''}${l.title ? ` title="${esc(l.title)}"` : ''}>${esc(l.label)}</a>`);
+                foot += r.linksLabel ? `<span>${esc(r.linksLabel)} ${links.join(' · ')}</span>` : links.join('');
+            } else if (r.noLinks) {
+                foot += `<span>${esc(r.noLinks)}</span>`;
+            }
+            return `
+                <article class="hit">
+                    <div class="hit-meta">${showHidden(esc(r.meta))}</div>
+                    ${title}
+                    <div class="hit-text" id="hit-text-${i}">${body}</div>
+                    ${foot ? `<div class="hit-foot">${foot}</div>` : ''}
+                </article>`;
+        }
+
+        function render() {
+            const box = $('results'), filters = $('filters'), status = $('status');
+            $('clearBtn').hidden = !state.q;
+            if (!ready) return;
+            if (!state.q.trim()) {
+                lastSearch = null;
+                filters.hidden = true;
+                status.textContent = '';
+                box.innerHTML = introHtml();
+                return;
+            }
+            const result = search(state.q);
+            lastSearch = result;
+            const bySrc = {};
+            for (const s of SOURCES) bySrc[s.key] = [];
+            result.hits.forEach((h, i) => { h.i = i; bySrc[h.r.src].push(h); });
+            if (state.src !== 'all' && !bySrc[state.src].length) state.src = 'all';
+
+            filters.hidden = false;
+            filters.innerHTML =
+                `<button type="button" class="filter${state.src === 'all' ? ' active' : ''}" data-src="all" aria-pressed="${state.src === 'all'}">All<span class="count">${result.hits.length}</span></button>` +
+                SOURCES.map(s => {
+                    const n = bySrc[s.key].length;
+                    return `<button type="button" class="filter${state.src === s.key ? ' active' : ''}" data-src="${s.key}" aria-pressed="${state.src === s.key}"${n ? '' : ' disabled'}>${s.short}<span class="count">${n}</span></button>`;
+                }).join('');
+
+            if (!result.hits.length) {
+                status.textContent = 'No passages found.';
+                box.innerHTML = `<div class="none">Nothing found for “${esc(state.q)}”.<br>Try fewer words, or a different spelling.</div>`;
+                return;
+            }
+            const n = result.hits.length;
+            status.textContent = result.partial
+                ? `No passage has all of those words. Showing ${n} passage${n === 1 ? '' : 's'} with some of them.`
+                : `${n} passage${n === 1 ? '' : 's'}`;
+
+            let html = '';
+            if (state.src === 'all') {
+                for (const s of SOURCES) {
+                    const hits = bySrc[s.key];
+                    if (!hits.length) continue;
+                    html += `<section class="group">
+                        <div class="group-head"><h2>${s.label}</h2><span class="group-count">${hits.length}</span></div>
+                        ${hits.slice(0, PREVIEW).map(h => hitHtml(h, h.i)).join('')}
+                        ${hits.length > PREVIEW ? `<button type="button" class="more-btn" data-src="${s.key}">See all ${hits.length} in ${s.short}</button>` : ''}
+                    </section>`;
+                }
+            } else {
+                const s = SOURCES.find(x => x.key === state.src);
+                const hits = bySrc[s.key];
+                html += `<section class="group">
+                    <div class="group-head"><h2>${s.label}</h2><span class="group-count">${hits.length}</span></div>
+                    ${hits.slice(0, state.shown).map(h => hitHtml(h, h.i)).join('')}
+                    ${hits.length > state.shown ? `<button type="button" class="more-btn" data-more="1">Show ${Math.min(PAGE, hits.length - state.shown)} more</button>` : ''}
+                </section>`;
+            }
+            box.innerHTML = html;
+        }
+
+        function introHtml() {
+            const first = classes[0], last = classes[classes.length - 1];
+            const span = first && last ? `${classes.length} classes, ${first.date} ${first.year} to ${last.date} ${last.year}` : '';
+            return `
+                <div class="intro">
+                    <p>One search across everything on this site:</p>
+                    <ul>
+                        <li>Shantideva's <em>Guide to the Bodhisattva's Way of Life</em></li>
+                        <li><em>Meaningful to Behold</em></li>
+                        <li>Kadam Kyle's commentary and the weekly practices</li>
+                        <li>Kadam Kyle's teaching in the class transcripts${span ? ` (${span})` : ''}</li>
+                    </ul>
+                    <p>Try one of these, or put a phrase in "quotation marks" to find those exact words:</p>
+                    <div class="examples">
+                        ${EXAMPLES.map(e => `<button type="button" class="example" data-example="${esc(e)}">${esc(e)}</button>`).join('')}
+                    </div>
+                    <p class="fine-print">Only Kadam Kyle's words are searched in the transcripts. What students shared in class isn't searched, and class members' names are shown as ${HIDDEN_SHOWN}.</p>
+                </div>`;
+        }
+
+        // ---------------------------------------------------------------- wiring
+
+        function syncUrl() {
+            const p = new URLSearchParams();
+            if (state.q.trim()) p.set('q', state.q);
+            if (state.src !== 'all') p.set('in', state.src);
+            const qs = p.toString();
+            history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+        }
+
+        let timer = null;
+        $('q').addEventListener('input', e => {
+            state.q = e.target.value;
+            state.shown = PAGE;
+            clearTimeout(timer);
+            timer = setTimeout(() => { syncUrl(); render(); }, 160);
+        });
+
+        $('clearBtn').addEventListener('click', () => {
+            $('q').value = '';
+            state = { q: '', src: 'all', shown: PAGE };
+            syncUrl(); render();
+            $('q').focus();
+        });
+
+        $('filters').addEventListener('click', e => {
+            const btn = e.target.closest('[data-src]');
+            if (!btn || btn.disabled) return;
+            state.src = btn.dataset.src;
+            state.shown = PAGE;
+            syncUrl(); render();
+        });
+
+        $('results').addEventListener('click', e => {
+            const example = e.target.closest('[data-example]');
+            if (example) {
+                $('q').value = state.q = example.dataset.example;
+                syncUrl(); render();
+                return;
+            }
+            const all = e.target.closest('.more-btn[data-src]');
+            if (all) {
+                state.src = all.dataset.src;
+                state.shown = PAGE;
+                syncUrl(); render();
+                $('filters').scrollIntoView({ block: 'start' });
+                return;
+            }
+            if (e.target.closest('[data-more]')) {
+                state.shown += PAGE;
+                render();
+                return;
+            }
+            const expand = e.target.closest('[data-expand]');
+            if (expand && lastSearch) {
+                const h = lastSearch.hits[+expand.dataset.expand];
+                const el = $('hit-text-' + expand.dataset.expand);
+                const open = expand.getAttribute('aria-expanded') === 'true';
+                const marks = merge(h.marks);
+                if (open) {
+                    const [from, to] = snippetRange(h.r.text, marks);
+                    el.innerHTML = (from > 0 ? '… ' : '') + marked(h.r.text, marks, from, to) + (to < h.r.text.length ? ' …' : '');
+                } else {
+                    el.innerHTML = marked(h.r.text, marks);
+                }
+                expand.setAttribute('aria-expanded', String(!open));
+                expand.textContent = open ? 'Show the whole passage' : 'Show less';
+            }
+        });
+
+        (async function start() {
+            const params = new URLSearchParams(location.search);
+            state.q = params.get('q') || '';
+            state.src = SOURCES.some(s => s.key === params.get('in')) ? params.get('in') : 'all';
+            $('q').value = state.q;
+            $('clearBtn').hidden = !state.q;
+            try {
+                const missing = await loadLibrary();
+                ready = true;
+                $('loadingBar').hidden = true;
+                render();
+                if (missing.length) $('status').textContent = `Couldn't load ${missing.join(' or ')}, so ${missing.length > 1 ? "they aren't" : "it isn't"} in these results. ` + $('status').textContent;
+                if (!state.q && window.matchMedia('(min-width: 640px)').matches) $('q').focus();
+            } catch (err) {
+                $('loadingBar').hidden = true;
+                $('status').textContent = `The library couldn't be loaded (${err.message}). Reload the page to try again.`;
+            }
+        })();
+    </script>
+</body>
+</html>
