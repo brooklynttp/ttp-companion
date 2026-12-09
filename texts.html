@@ -354,30 +354,116 @@
             white-space: nowrap;
         }
 
-        .label {
+        /* THE FOUR KINDS: book, teaching points, practice, transcript */
+        .jumps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .jump {
             font-family: var(--sans);
-            font-size: 0.68rem;
+            font-size: 0.74rem;
+            color: var(--ink);
+            background: var(--tint);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 0.25rem 0.65rem;
+            cursor: pointer;
+        }
+
+        .jump b {
             font-weight: 600;
-            letter-spacing: 0.09em;
+            color: var(--tone);
+        }
+
+        .kind, .jump {
+            --tone: var(--gold);
+            --tint: #fbf4e3;
+            --line: #ecdcae;
+        }
+
+        .kind-points, .jump-points {
+            --tone: var(--red-dark);
+            --tint: #fbeeed;
+            --line: #efcfcc;
+        }
+
+        .kind-practice, .jump-practice {
+            --tone: #3f7a58;
+            --tint: #edf5ef;
+            --line: #c9dfd0;
+        }
+
+        .kind-words, .jump-words {
+            --tone: #4c6a8c;
+            --tint: #eef2f7;
+            --line: #cdd8e5;
+        }
+
+        .kind {
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--tone);
+            border-radius: 6px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+        }
+
+        .kind-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.1rem 0.45rem;
+            background: var(--tint);
+            padding: 0.4rem 0.7rem;
+            font-family: var(--sans);
+        }
+
+        .kind-name {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
             text-transform: uppercase;
+            color: var(--tone);
+        }
+
+        .kind-book .kind-name {
+            color: #8a6a1c;
+        }
+
+        .kind-about {
+            font-size: 0.74rem;
             color: var(--soft);
+        }
+
+        .kind-body {
+            padding: 0.7rem 0.8rem 0.6rem;
+        }
+
+        .group + .group {
+            margin-top: 0.9rem;
+        }
+
+        .from {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0 0.5rem;
+            font-family: var(--sans);
+            font-size: 0.8rem;
             margin-bottom: 0.3rem;
         }
 
-        .label small {
-            font-weight: normal;
-            letter-spacing: 0.02em;
-            text-transform: none;
-            font-size: 0.72rem;
+        .from a {
+            font-weight: 600;
+        }
+
+        .from span {
+            color: var(--soft);
         }
 
         /* Meaningful to Behold */
-        .mtb {
-            border-left: 3px solid var(--gold);
-            padding-left: 0.8rem;
-            margin-bottom: 1.1rem;
-        }
-
         .mtb-title {
             font-size: 1rem;
             color: var(--red-dark);
@@ -390,11 +476,14 @@
             font-size: 0.97rem;
         }
 
+        .mtb p:last-child {
+            margin-bottom: 0.2rem;
+        }
+
         .mtb .mtb-head {
             font-family: var(--sans);
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            letter-spacing: 0.05em;
             color: var(--red-dark);
             margin: 0.9rem 0 0.4rem;
         }
@@ -437,6 +526,7 @@
             background: none;
             border: none;
             padding: 0.2rem 0;
+            text-align: left;
             cursor: pointer;
             text-decoration: underline;
             text-underline-offset: 2px;
@@ -446,47 +536,8 @@
             display: none;
         }
 
-        /* In class */
-        .class-card {
-            background: var(--cream);
-            border: 1px solid #e6ddd3;
-            border-radius: 8px;
-            padding: 0.7rem 0.8rem;
-            margin-bottom: 0.7rem;
-        }
-
-        .class-head {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 0.2rem 0.6rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .class-date {
-            font-weight: bold;
-            color: var(--red-dark);
-        }
-
-        .class-topic {
-            font-size: 0.92rem;
-        }
-
-        .class-open {
-            margin-left: auto;
-            font-family: var(--sans);
-            font-size: 0.75rem;
-        }
-
         a {
             color: var(--red-dark);
-        }
-
-        .heard {
-            font-family: var(--sans);
-            font-size: 0.8rem;
-            color: var(--soft);
-            margin-bottom: 0.5rem;
         }
 
         .sub {
@@ -496,12 +547,13 @@
             margin: 0.6rem 0 0.25rem;
         }
 
+        /* Teaching points and practices open in place */
         details {
-            border-top: 1px solid #e6ddd3;
+            border-top: 1px solid var(--line, #e6ddd3);
         }
 
         details:last-of-type {
-            border-bottom: 1px solid #e6ddd3;
+            border-bottom: 1px solid var(--line, #e6ddd3);
         }
 
         details.passage-fold, details.passage-fold:last-of-type {
@@ -525,7 +577,7 @@
             position: absolute;
             left: 0;
             font-family: var(--sans);
-            color: var(--red);
+            color: var(--tone, var(--red));
             font-weight: 600;
         }
 
@@ -552,7 +604,7 @@
 
         .quote {
             border-left: 3px solid var(--red);
-            background: #fff;
+            background: var(--cream);
             padding: 0.5rem 0.7rem;
             font-style: italic;
             margin-bottom: 0.6rem;
@@ -570,8 +622,31 @@
             font-size: 0.78rem;
         }
 
-        .practice summary {
-            color: var(--red-dark);
+        /* From the transcript */
+        .said {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #3d4650;
+            margin: 0.2rem 0 0.3rem;
+        }
+
+        .said::before {
+            content: '\201C';
+        }
+
+        .said::after {
+            content: '\201D';
+        }
+
+        .said-foot {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: var(--soft);
+            margin-bottom: 0.8rem;
+        }
+
+        .said-foot:last-child {
+            margin-bottom: 0.1rem;
         }
 
         .aside-note {
@@ -585,6 +660,10 @@
             font-family: var(--sans);
             font-size: 0.82rem;
             color: var(--soft);
+        }
+
+        .not-yet {
+            margin: 0.2rem 0 0.4rem;
         }
 
         /* Wide screens: verses on the left, the open verse's notes stay in view on the right */
@@ -659,7 +738,7 @@
         <div id="page" hidden>
             <div class="chapter-kicker" id="kicker"></div>
             <h2 class="chapter-title" id="chapterTitle"></h2>
-            <p class="intro">Tap a verse to see what <em>Meaningful to Behold</em> says about it, what Kadam Kyle taught after reading that passage in class, and the practice for that week. <span class="dot" aria-hidden="true"></span> marks verses studied in class so far.</p>
+            <p class="intro">Tap a verse to see four things: what <em>Meaningful to Behold</em> says about it, the teaching points from the class notes, the practice for that week, and Kadam Kyle’s own words from the transcript. <span class="dot" aria-hidden="true"></span> marks verses studied in class so far.</p>
             <div class="tools" id="tools"></div>
             <div class="layout">
                 <div id="verses"></div>
@@ -893,10 +972,26 @@
             return out;
         }
 
+        // The four kinds of thing a verse can open, always in this order and always labelled the same way
+        const KINDS = {
+            book:     { icon: '📘', name: 'Meaningful to Behold', about: 'Geshe Kelsang Gyatso’s commentary on this verse' },
+            points:   { icon: '📖', name: 'Teaching points', about: 'Kadam Kyle’s commentary, as summarized in the class notes' },
+            practice: { icon: '☸', name: 'Practice', about: 'what the class took on that week' },
+            words:    { icon: '📝', name: 'From the transcript', about: 'Kadam Kyle’s own words, right after he read this passage' },
+        };
+
+        const kindBlock = (kind, inner) => inner ? `<section class="kind kind-${kind}">
+            <header class="kind-head"><span class="kind-icon" aria-hidden="true">${KINDS[kind].icon}</span><span class="kind-name">${KINDS[kind].name}</span><span class="kind-about">${KINDS[kind].about}</span></header>
+            <div class="kind-body">${inner}</div></section>` : '';
+
+        const fromClass = c => `<div class="from"><a href="index.html?class=${c.id}">${esc(c.date)}</a><span>${esc(c.topic)}</span></div>`;
+
+        const pointHTML = (c, p) => `<details data-class="${c.id}" data-point="${p.i}"><summary>${esc(p.title)}</summary><div class="point-body"><p class="empty">Loading…</p></div></details>`;
+
         function buildPanel(entry) {
             const ids = parasOf(chapter, entry);
             const passages = passagesOf(ids);
-            const shownPoints = new Set(), shownPractice = new Set();
+            const shown = { points: new Set(), practice: new Set() };
             const panel = document.createElement('section');
             panel.className = 'panel';
             panel.setAttribute('aria-label', entry.name);
@@ -909,24 +1004,24 @@
                 note = `<p class="panel-note"><em>Meaningful to Behold</em> explains verses ${all[0]}–${all[all.length - 1]} together, so they share these notes.</p>`;
             }
 
-            const blocks = passages.map(pg => passageHTML(pg, entry, shownPoints, shownPractice, passages.length > 2));
-            const named = versePoints(chapter, entry).filter(({ c, p }) => !shownPoints.has(c.id + ':' + p.i));
-            let namedHTML = '';
-            if (named.length) {
-                const byClass = new Map();
-                for (const { c, p } of named) byClass.set(c, [...(byClass.get(c) || []), p]);
-                namedHTML = `<div class="passage"><div class="label">After reciting the verses</div>` + [...byClass].map(([c, pts]) =>
-                    `<div class="class-card">${classHead(c)}${pts.map(p => pointHTML(c, p)).join('')}</div>`).join('') + '</div>';
-            }
+            const folded = passages.length > 2;
+            const named = versePoints(chapter, entry);        // points tied to this verse by name
+            const blocks = passages.map((pg, i) => passageHTML(pg, entry, shown, folded, i === 0 ? named : []));
 
             let body;
             if (!passages.length) {
                 body = '<p class="empty">No commentary is linked to this verse.</p>';
-            } else if (passages.length <= 2) {
-                body = blocks.map(b => `<div class="passage">${b.html}</div>`).join('');
+            } else if (!folded) {
+                // which of the four kinds this verse has, as a row of jumps
+                const have = Object.keys(KINDS).filter(k => blocks.some(b => b.counts[k]));
+                const jumps = have.length > 1 ? `<nav class="jumps" aria-label="What this verse has">${have.map(k => {
+                    const n = blocks.reduce((t, b) => t + b.counts[k], 0);
+                    return `<button type="button" class="jump jump-${k}" data-jump="${k}">${KINDS[k].icon} ${KINDS[k].name}${k !== 'book' && n > 1 ? ` <b>${n}</b>` : ''}</button>`;
+                }).join('')}</nav>` : '';
+                body = jumps + blocks.map(b => `<div class="passage">${b.html}</div>`).join('');
             } else {
                 // a verse the book spends many sections on: list the sections, open one at a time
-                body = `<p class="panel-note">${entry.intro ? "This part of the book" : "The commentary on this verse"} runs over ${passages.length} sections of <em>Meaningful to Behold</em>. Open any of them.</p>` +
+                body = `<p class="panel-note">${entry.intro ? 'This part of the book' : 'The commentary on this verse'} runs over ${passages.length} sections of <em>Meaningful to Behold</em>. Open any of them.</p>` +
                     blocks.map(b => `<details class="passage passage-fold"><summary>${esc(b.title)}<span class="passage-count">${b.count}</span></summary>${b.html}</details>`).join('');
             }
 
@@ -937,74 +1032,86 @@
             panel.innerHTML = `
                 <div class="panel-head"><h2>Chapter ${chapter} · ${esc(entry.name)}</h2><button class="panel-close" type="button">Close</button></div>
                 ${entry.intro ? '' : `<div class="panel-verse">${esc(entry.text)}</div>`}
-                <div class="panel-body">${note}${body}${namedHTML}${recitedHTML}</div>`;
+                <div class="panel-body">${note}${body}${recitedHTML}</div>`;
             return panel;
         }
 
-        function passageHTML(pg, entry, shownPoints, shownPractice, folded) {
+        const moreLabel = n => n === 1 ? '1 more paragraph' : n + ' more paragraphs';
+
+        function passageHTML(pg, entry, shown, folded, named) {
             const idSet = new Set(pg.ids);
             // the passage's own heading when it opens with one, otherwise the section it sits in
             const firstText = para[pg.ids[0]].text.trim();
             const ownHeading = isHeading(firstText);
             const title = titleCase(ownHeading ? firstText : (mtbTitle[pg.section] || ''));
-            const paras = pg.ids.slice(ownHeading ? 1 : 0).map(id => mtbParagraph(para[id], entry));
+            const body = pg.ids.slice(ownHeading ? 1 : 0);
+            const paras = body.map(id => mtbParagraph(para[id], entry));
             // long passages show their opening and fold the rest
             const chars = pg.ids.reduce((n, id) => n + para[id].text.length, 0);
             let mtb;
-            const body = pg.ids.slice(ownHeading ? 1 : 0);
             if (body.length > 1 && chars > 1500) {
                 let keep = 0, seen = 0;
                 while (keep < body.length - 1 && seen < 600) seen += para[body[keep++]].text.length;
                 mtb = paras.slice(0, keep).join('') +
                     `<div class="rest" hidden>${paras.slice(keep).join('')}</div>` +
-                    `<button class="more-btn" type="button" data-more="${body.length - keep}">Read the rest of this passage (${body.length - keep} more paragraphs)</button>`;
+                    `<button class="more-btn" type="button" data-more="${moreLabel(body.length - keep)}">Read the rest of this passage (${moreLabel(body.length - keep)})</button>`;
             } else {
                 mtb = paras.join('');
             }
 
-            const cards = [];
+            let points = '', practice = '', words = '', classes = 0;
+            const counts = { book: 1, points: 0, practice: 0, words: 0 };
             for (const c of links.classes) {
-                const reads = c.reads.map((r, i) => ({ ...r, i })).filter(r => touches(r.paras, idSet));
+                const reads = c.reads.filter(r => touches(r.paras, idSet));
+                const readIndexes = new Set(reads.map(r => c.reads.indexOf(r)));
                 const inRange = c.range && pg.ids.some(id => id >= c.range[0] && id <= c.range[1]);
-                if (!reads.length && !inRange) continue;
-                const fresh = p => !shownPoints.has(c.id + ':' + p.i);
-                const after = c.points.filter(p => p.kind === 'read' && reads.some(r => p.reads.includes(r.i)) && fresh(p));
+                const fresh = p => !shown.points.has(c.id + ':' + p.i);
+                const recitation = named.filter(x => x.c === c && fresh(x.p)).map(x => x.p);
+                if (!reads.length && !inRange && !recitation.length) continue;
+                classes++;
+                const after = c.points.filter(p => p.kind === 'read' && p.reads.some(r => readIndexes.has(r)) && fresh(p));
                 const whole = inRange ? c.points.filter(p => p.kind === 'class' && fresh(p)) : [];
-                [...after, ...whole].forEach(p => shownPoints.add(c.id + ':' + p.i));
-                const practice = c.practice && !shownPractice.has(c.id);
-                if (practice) shownPractice.add(c.id);
+                [...after, ...whole, ...recitation].forEach(p => shown.points.add(c.id + ':' + p.i));
 
-                const heard = reads.map(r => {
-                    const q = new URLSearchParams({ class: c.id, open: 'transcript' });
-                    if (r.time) q.set('t', r.time);
-                    if (r.find) q.set('find', r.find);
-                    const what = r.part === 'guidedMeditation' ? 'in the guided meditation' : 'session ' + r.session;
-                    return `<a href="index.html?${q}">${what}${r.time ? ', ' + esc(r.time) : ''}</a>`;
-                });
-                cards.push(`<div class="class-card">
-                    ${classHead(c)}
-                    ${heard.length ? `<div class="heard">Kadam Kyle read ${heard.length > 1 ? 'from this passage' : 'this'} in ${heard.join(' and ')}.</div>`
-                                   : '<div class="heard">These pages were part of this class.</div>'}
-                    ${after.length ? `<div class="sub">After the reading, he taught</div>${after.map(p => pointHTML(c, p)).join('')}` : ''}
-                    ${whole.length ? `<div class="sub">Also taught in this class</div>${whole.map(p => pointHTML(c, p)).join('')}` : ''}
-                    ${practice ? `<div class="sub">Practice for that week</div>
-                        <details class="practice" data-class="${c.id}" data-practice="1"><summary>${esc(c.practice)}</summary><div class="point-body"><p class="empty">Loading…</p></div></details>` : ''}
-                </div>`);
+                if (after.length || whole.length || recitation.length) {
+                    counts.points += after.length + whole.length + recitation.length;
+                    points += `<div class="group">${fromClass(c)}
+                        ${after.map(p => pointHTML(c, p)).join('')}
+                        ${recitation.length ? `<div class="sub">Said after the verses were recited</div>${recitation.map(p => pointHTML(c, p)).join('')}` : ''}
+                        ${whole.length ? `<div class="sub">Also taught that day, though not straight after this reading</div>${whole.map(p => pointHTML(c, p)).join('')}` : ''}
+                    </div>`;
+                }
+                if (c.practice && (reads.length || inRange) && !shown.practice.has(c.id)) {
+                    shown.practice.add(c.id);
+                    counts.practice++;
+                    practice += `<div class="group">${fromClass(c)}
+                        <details data-class="${c.id}" data-practice="1"><summary>${esc(c.practice)}</summary><div class="point-body"><p class="empty">Loading…</p></div></details></div>`;
+                }
+                if (reads.length) {
+                    words += `<div class="group">${fromClass(c)}${reads.map(r => {
+                        const where = (r.part === 'guidedMeditation' ? 'guided meditation' : 'session ' + r.session);
+                        const link = (time, find, label) => {
+                            const q = new URLSearchParams({ class: c.id, open: 'transcript' });
+                            if (time) q.set('t', time);
+                            if (find) q.set('find', find);
+                            return `<a class="point-link" href="index.html?${q}">${label}</a>`;
+                        };
+                        if (r.said) {
+                            counts.words++;
+                            return `<blockquote class="said">${esc(r.said.text)}${/[.!?…”"]$/.test(r.said.text) ? '' : ' …'}</blockquote>
+                                <div class="said-foot">${where}${r.said.time ? ', ' + esc(r.said.time) : ''} · ${link(r.said.time, r.said.find, 'Keep reading in the transcript')}</div>`;
+                        }
+                        counts.words++;
+                        return `<div class="said-foot">He read ${reads.length > 1 ? 'from this passage' : 'this passage'} in ${where === 'guided meditation' ? 'the guided meditation' : where}${r.time ? ', ' + esc(r.time) : ''} · ${link(r.time, r.find, 'Open the transcript there')}</div>`;
+                    }).join('')}</div>`;
+                }
             }
-            const count = cards.length ? `${cards.length} ${cards.length === 1 ? 'class' : 'classes'}` : 'not yet studied';
-            const html = `
-                <div class="label">Meaningful to Behold <small>· Geshe Kelsang Gyatso</small></div>
-                <div class="mtb">${folded ? '' : `<div class="mtb-title">${esc(title)}</div>`}${mtb}</div>
-                <div class="label">In class</div>
-                ${cards.length ? cards.join('') : '<p class="empty">The class has not studied this passage yet.</p>'}`;
-            return { title, count, html };
+            const count = classes ? `${classes} ${classes === 1 ? 'class' : 'classes'}` : 'not yet studied';
+            const html = kindBlock('book', `${folded ? '' : `<div class="mtb-title">${esc(title)}</div>`}<div class="mtb">${mtb}</div>`) +
+                (classes ? kindBlock('points', points) + kindBlock('practice', practice) + kindBlock('words', words)
+                         : '<p class="empty not-yet">The class has not studied this passage yet.</p>');
+            return { title, count, counts, html };
         }
-
-        const classHead = c => `<div class="class-head">
-            <span class="class-date">${esc(c.date)}</span><span class="class-topic">${esc(c.topic)}</span>
-            <a class="class-open" href="index.html?class=${c.id}">Open this class</a></div>`;
-
-        const pointHTML = (c, p) => `<details data-class="${c.id}" data-point="${p.i}"><summary>${esc(p.title)}</summary><div class="point-body"><p class="empty">Loading…</p></div></details>`;
 
         // ---------- class files, fetched when something of theirs is opened ----------
 
@@ -1067,11 +1174,18 @@
                 if (btn) btn.focus({ preventScroll: wide.matches });
                 return;
             }
+            const jump = e.target.closest('.jump');
+            if (jump) {
+                const target = jump.closest('.panel').querySelector('.kind-' + jump.dataset.jump);
+                if (wide.matches) $('side').scrollTo({ top: $('side').scrollTop + target.getBoundingClientRect().top - $('side').getBoundingClientRect().top - 8, behavior: 'smooth' });
+                else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - $('chapters').parentElement.offsetHeight - 8, behavior: 'smooth' });
+                return;
+            }
             const more = e.target.closest('.more-btn');
             if (more) {
                 const rest = more.previousElementSibling;
                 rest.hidden = !rest.hidden;
-                more.textContent = rest.hidden ? `Read the rest of this passage (${more.dataset.more} more paragraphs)` : 'Show less';
+                more.textContent = rest.hidden ? `Read the rest of this passage (${more.dataset.more})` : 'Show less';
                 return;
             }
             if (e.target.id === 'onlyBtn') {

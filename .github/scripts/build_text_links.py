@@ -54,6 +54,14 @@ SPELLING = {
     'defence': 'defense', 'realise': 'realize', 'recognise': 'recognize', 'ourself': 'ourselves',
     'amongst': 'among', 'whilst': 'while', 'wilful': 'willful', 'grey': 'gray',
 }
+SNIPPET_WORDS = 75   # about how much of what he said after a reading is shown on the Texts page
+# Class members named in his words but never labelled as a speaker (the same list as in search.html).
+# Sentences that name a class member are left out of the snippets.
+EXTRA_NAMES = ['Ann', 'Mary', 'Maryann', 'Maura', 'Mora', 'Brady', 'Kay', 'Emily', 'Brian', 'Angie',
+               'Juliana', 'Giuliana', 'Guerrero', 'Smit', 'Simit', 'Sumi', 'Adriano', 'Amini', 'Akini']
+HOUSEKEEPING = re.compile(r'\b(mic|microphone|people online|on zoom|volume|can you hear|yell|page \d+)\b', re.I)
+NOT_PEOPLE = {'Student', 'Unknown reader', 'Reader', 'Class member', TEACHER}
+
 COMMON = set('''the a an and or but of to in on at for with as is are was were be been it its this that these
 those we you i he she they them our your my me us so if then than not no do does did have has had can will
 would should could just like really kind sort very also there here what which who how when where why about
@@ -312,7 +320,93 @@ def strongest_block_votes(weight, run_at):
     return dict(votes)
 
 
-def align_class(book, cls, tr):
+def split_sentences(text, base):
+    """Sentences of a stretch of text, each with the place it starts (base is where the stretch starts)."""
+    out = []
+    for m in re.finditer(r'[^\n]+', text):
+        line, at = m.group(0), m.start()
+        start = 0
+        for end in [x.end() for x in re.finditer(r'[.!?]["\u201d\u2019\')]*(?=\s|$)', line)] + [len(line)]:
+            piece = line[start:end]
+            if len(piece.split()) > 60:              # a stretch with no punctuation: take it 25 words at a time
+                spots = [w.start() for w in re.finditer(r'\S+', piece)]
+                for i in range(0, len(spots), 25):
+                    chunk = piece[spots[i]:spots[i + 25] if i + 25 < len(spots) else len(piece)]
+                    out.append((chunk.strip(), base + at + start + spots[i]))
+            elif piece.strip():
+                lead = len(piece) - len(piece.lstrip())
+                out.append((piece.strip(), base + at + start + lead))
+            start = end
+    return out
+
+
+def words_after_reading(book, run, limit, entries, stream, names):
+    """The first things he said once he stopped reading: {'text', 'time', 'find'} or None."""
+    if run['end'] >= len(stream):
+        return None
+    last_entry = stream[run['end'] - 1][1]
+    section = (entries[last_entry]['session'], entries[last_entry]['key'])
+    read_grams = set()
+    for pid in range(min(run['paras']) - 2, max(run['paras']) + 7):   # he may read on a little past what was matched
+        w = book.words.get(pid, [])
+        read_grams.update(tuple(w[i:i + 3]) for i in range(len(w) - 2))
+    limit_entry, limit_at = (stream[limit][1], stream[limit][2]) if limit < len(stream) else (len(entries), 0)
+
+    sentences = []                                   # (sentence, entry index, where it starts)
+    for ei in range(last_entry, min(limit_entry, len(entries) - 1) + 1):
+        e = entries[ei]
+        if (e['session'], e['key']) != section:
+            break
+        if e['speaker'] != TEACHER:
+            continue
+        start = 0
+        if ei == last_entry:
+            if stream[run['end']][1] != ei:
+                continue                             # the reading ran to the end of this entry
+            start = stream[run['end']][2]
+            # the reading is found by groups of four words, so step back to where that sentence began
+            back = max(e['text'].rfind('. ', 0, start), e['text'].rfind('? ', 0, start), e['text'].rfind('\n', 0, start))
+            if start - back <= 200:
+                start = back + 1
+        end = limit_at if ei == limit_entry else len(e['text'])
+        for sentence, at in split_sentences(e['text'][start:end], start):
+            sentences.append((sentence, ei, at))
+        if sum(len(x[0].split()) for x in sentences) > 4 * SNIPPET_WORDS:
+            break
+
+    def is_reading(sentence):
+        w = words(sentence)
+        grams = [tuple(w[i:i + 3]) for i in range(len(w) - 2)]
+        return bool(grams) and sum(g in read_grams for g in grams) >= 0.5 * len(grams)
+
+    kept, count = [], 0
+    for sentence, ei, at in sentences:
+        n = len(sentence.split())
+        if names.search(sentence) or HOUSEKEEPING.search(sentence):
+            if kept:
+                break                                # stop before a class member is named, or the room is discussed
+            continue
+        if not kept and (n < 4 or is_reading(sentence)):
+            continue                                 # the tail of the reading, or just "Okay."
+        if kept and kept[-1][1] != ei and count >= 30:
+            break
+        kept.append((sentence, ei, at))
+        count += n
+        if count >= SNIPPET_WORDS:
+            break
+    if count < 25:
+        return None
+    text = ' '.join(k[0] for k in kept)
+    if count > SNIPPET_WORDS + 45:                   # an unpunctuated stretch: cut it at a word
+        text = ' '.join(text.split()[:SNIPPET_WORDS + 15]) + ' \u2026'
+    first, ei, at = kept[0]
+    find = entries[ei]['text'][at:at + 70].split('\n')[0]
+    if len(find) == 70 and ' ' in find:
+        find = find[:find.rfind(' ')]
+    return {'text': text, 'time': entries[ei]['time'], 'find': find}
+
+
+def align_class(book, cls, tr, names):
     """What was read in one class, and which reading each commentary point followed."""
     entries = transcript_entries(tr) if tr else []
     stream = []                                   # (word, entry index, place in that entry's text)
@@ -494,8 +588,13 @@ def align_class(book, cls, tr):
         if run['meditation'] and i not in used and not (lo is not None and all(lo <= p <= hi for p in run['pids'])):
             continue                          # a meditation that revisited an earlier week's passage
         renumber[i] = len(reads)
-        reads.append({'paras': ranges(run['paras']), 'session': run['session'], 'part': run['key'],
-                      'time': run['time'], 'find': run['find']})
+        read = {'paras': ranges(run['paras']), 'session': run['session'], 'part': run['key'],
+                'time': run['time'], 'find': run['find']}
+        limit = runs[i + 1]['start'] if i + 1 < len(runs) else len(stream)
+        said = None if run['meditation'] else words_after_reading(book, run, limit, entries, stream, names)
+        if said:
+            read['said'] = said
+        reads.append(read)
     for p in points:
         if p['kind'] == 'read':
             p['reads'] = [renumber[r] for r in p['reads']]
@@ -524,12 +623,25 @@ def build(report=False):
                 out[str(v)] = {'with': last}      # the book explains it together with an earlier verse
         verses[str(chapter)] = out
 
-    classes = []
+    loaded = []
+    people = set(EXTRA_NAMES)
     for path in sorted(glob.glob(os.path.join(ROOT, 'classes', '2*.json'))):
         cls = json.load(open(path, encoding='utf-8-sig'))
         tpath = os.path.join(ROOT, 'transcripts', 'transcript-%s.json' % cls['id'])
         tr = json.load(open(tpath, encoding='utf-8-sig')) if os.path.exists(tpath) else None
-        aligned = align_class(book, cls, tr)
+        loaded.append((cls, tr))
+        for e in (transcript_entries(tr) if tr else []):
+            if e['speaker'] and e['speaker'] not in NOT_PEOPLE:
+                people.add(e['speaker'])
+                people.add(e['speaker'].split()[0])
+        reader = ((tr or {}).get('session1') or {}).get('shantidevaReading')
+        if isinstance(reader, dict) and reader.get('reader') and reader['reader'] not in NOT_PEOPLE:
+            people.add(reader['reader'].split()[0])
+    names = re.compile(r'\b(?:%s)\b' % '|'.join(sorted((re.escape(n) for n in people if len(n) > 1), key=len, reverse=True)))
+
+    classes = []
+    for cls, tr in loaded:
+        aligned = align_class(book, cls, tr, names)
         sh = cls.get('shantideva') or {}
         entry = {
             'id': cls['id'],
@@ -547,6 +659,8 @@ def build(report=False):
             for i, r in enumerate(entry['reads']):
                 print('   read %d  paragraphs %s  session %d %s %s  "%s"' % (
                     i, r['paras'], r['session'], r['part'], r['time'], r['find'][:40]))
+                if r.get('said'):
+                    print('           then said (%s): %s' % (r['said']['time'], r['said']['text']))
             for p in entry['points']:
                 where = {'read': 'after read %s (%.0f%%)' % (p.get('reads'), 100 * p.get('sure', 0)),
                          'class': 'whole class', 'verse': 'verses %s' % (p.get('verses'),),

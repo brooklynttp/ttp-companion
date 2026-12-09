@@ -62,11 +62,12 @@ One search box over Shantideva's verses, Meaningful to Behold, KK's commentary, 
 
 ## Texts (texts.html)
 
-Shantideva's Guide, chapter by chapter. Tapping a verse shows:
+Shantideva's Guide, chapter by chapter. Tapping a verse shows up to four kinds of thing, always in the same order and each in its own labelled, coloured block:
 
-1. **Meaningful to Behold** on that verse. The book marks verse numbers in square brackets (`[23] Now that we have found...`), and a verse's commentary runs from its marker to the next one, together with the headings that introduce it.
-2. **What KK taught after reading that passage in class**, with a link to the place in the transcript where he read it.
-3. **The practice for that week.**
+1. **📘 Meaningful to Behold** on that verse. The book marks verse numbers in square brackets (`[23] Now that we have found...`), and a verse's commentary runs from its marker to the next one, together with the headings that introduce it.
+2. **📖 Teaching points**: the commentary points from the class file that KK taught after reading that passage.
+3. **☸ Practice**: the practice for that week.
+4. **📝 From the transcript**: the first things KK said after he finished reading the passage, in his own words, with a link that opens the transcript there. Sentences that name a class member are left out (the names come from the transcripts' speaker labels plus `EXTRA_NAMES` in the script).
 
 None of this is entered by hand. `.github/scripts/build_text_links.py` works it out from the class files, transcripts and texts and writes `texts/text-links.json`:
 
