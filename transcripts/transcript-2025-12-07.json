@@ -2,12 +2,13 @@
   "classId": "2025-12-07",
   "date": "December 7, 2025",
   "session1": {
+    "classIntro": [],
     "chantedPrayers": {
       "time": "N/A",
       "note": "Recording started after prayers and meditation"
     },
     "guidedMeditation": [],
-    "classIntro": [],
+    "postMeditation": null,
     "shantidevaReading": [],
     "postReading": [],
     "practiceReports": [
@@ -243,7 +244,8 @@
       }
     ],
     "mainTeaching": [],
-    "conclusion": []
+    "announcements": null,
+    "dedication": null
   },
   "session2": {
     "chantedPrayers": {
@@ -444,6 +446,8 @@
         "text": "I get it. Of course, I'm still talking. I understand.\n\nYes. Yes. Yes."
       }
     ],
+    "pairedDiscussion": null,
+    "practiceDiscussion": null,
     "conclusion": [
       {
         "speaker": "Anne",

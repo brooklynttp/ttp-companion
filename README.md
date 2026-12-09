@@ -17,7 +17,9 @@ brooklynttp/
 │
 ├── .github/
 │   ├── workflows/class-emails.yml      ← Emails subscribers when a new class goes up
-│   └── scripts/announce_class.py       ← Builds and sends that email through Buttondown
+│   ├── scripts/announce_class.py       ← Builds and sends that email through Buttondown
+│   ├── workflows/check-transcripts.yml ← Checks pushed transcripts; opens an issue if one doesn't match the guide
+│   └── scripts/check_transcripts.py    ← The check itself (run it by hand before publishing)
 │
 ├── classes/
 │   ├── manifest.json                   ← List of class IDs to load

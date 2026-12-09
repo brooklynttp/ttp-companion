@@ -1704,12 +1704,18 @@
         // Render transcript session
         function renderTranscriptSession(segments) {
             return segments.map(seg => {
+                if (!seg) return '';
+                if (!seg.text) {
+                    // a placeholder with no words (e.g. "not recorded"): show what it says instead of failing
+                    const says = [seg.status, seg.note].filter(Boolean).join(' — ');
+                    return says ? `<div class="transcript-prayers-note">${says}</div>` : '';
+                }
                 const isKK = seg.speaker === 'Kadam Kyle';
                 return `
                     <div class="transcript-segment ${isKK ? 'kk' : ''}" data-time="${seg.time || ''}">
                         <div class="transcript-meta">
-                            <span class="transcript-speaker">${seg.speaker}</span>
-                            <span class="transcript-time">[${seg.time}]</span>
+                            <span class="transcript-speaker">${seg.speaker || ''}</span>
+                            ${seg.time ? `<span class="transcript-time">[${seg.time}]</span>` : ''}
                         </div>
                         <div class="transcript-text">${seg.text.replace(/\n/g, '<br>')}</div>
                     </div>
@@ -1717,15 +1723,16 @@
             }).join('');
         }
         
-        // Render prayers placeholder
-        function renderPrayersNote(prayers) {
+        // Render prayers (the chanted text when there is one, otherwise a one-line note)
+        function renderPrayersNote(prayers, label = 'Chanted Prayers') {
             if (!prayers) return '';
+            const heading = label + (prayers.time ? ` [${prayers.time}]` : '');
             if (prayers.text) {
                 return `
                     <div class="transcript-prayers-wrapper" onclick="toggleTranscriptSubsection(this)">
                         <div class="transcript-prayers">
                             <div class="transcript-prayers-header">
-                                <div class="transcript-prayers-label">Chanted Prayers [${prayers.time}]</div>
+                                <div class="transcript-prayers-label">${heading}</div>
                                 <span class="toggle">+</span>
                             </div>
                             <div class="transcript-subsection-content collapsed">
@@ -1737,7 +1744,7 @@
             }
             return `
                 <div class="transcript-prayers">
-                    <div class="transcript-prayers-label">Chanted Prayers [${prayers.time}]</div>
+                    <div class="transcript-prayers-label">${heading}</div>
                     <div class="transcript-prayers-note">${prayers.note || '[Prayers]'}</div>
                 </div>
             `;
@@ -1752,6 +1759,15 @@
             const label = `Shantideva Reading — ${reader}${chapter ? ' · ' + chapter + verses : ''}`;
             const timeLabel = reading.time ? ` [${reading.time}]` : '';
             const textContent = reading.text ? reading.text.replace(/\n/g, '<br>') : '';
+            if (!textContent) {
+                // the reading wasn't transcribed: just say who read what (the verses are in the section above)
+                return `
+                    <div class="transcript-prayers">
+                        <div class="transcript-prayers-label">${label}${timeLabel}</div>
+                        <div class="transcript-prayers-note">${reading.status === 'not recorded' ? 'Not recorded.' : 'The verses are in the Guide to the Bodhisattva’s Way of Life section above.'}</div>
+                    </div>
+                `;
+            }
             return `
                 <div class="transcript-subsection">
                     <div class="transcript-subsection-title" onclick="toggleTranscriptSubsection(this)">
@@ -1818,64 +1834,56 @@
                 
                 const transcript = await response.json();
                 
+                // Sections are shown in the order transcripts/TRANSCRIPTION_GUIDE.md lists them.
+                // If a section is added there, add it here too (and to search.html if it should be searched).
+                const s1 = transcript.session1 || {};
+                const s2 = transcript.session2 || {};
+                const sessionNote = (session, name) => {
+                    if (!session.status && !session.note) return '';
+                    const lead = session.status === 'not recorded' ? `${name} was not recorded.` : (session.status || '');
+                    const note = session.note && session.note !== lead ? session.note.replace(lead, '').trim() : '';
+                    return `<div class="transcript-prayers"><div class="transcript-prayers-note">${[lead, note].filter(Boolean).join(' ')}</div></div>`;
+                };
+                const reading = r => (r && !Array.isArray(r))
+                    ? renderShantidevaReading(r)                               // reader, chapter, verses, text
+                    : renderCollapsibleSubsection('Shantideva Reading', r);    // older: a list of segments
+
                 let html = '<div class="transcript-container">';
-                
+
                 // Session 1
                 html += '<div class="transcript-session">';
                 html += '<div class="transcript-session-title">Session 1</div>';
-                
-                // Class intro FIRST (if exists - pre-prayer intro)
-                html += renderCollapsibleSubsection('Class Introduction', transcript.session1.classIntro);
-                
-                // Chanted prayers (collapsible)
-                html += renderPrayersNote(transcript.session1.chantedPrayers);
-                
-                // Guided meditation (collapsible)
-                html += renderCollapsibleSubsection('Guided Meditation', transcript.session1.guidedMeditation);
-                
-                // Post-meditation transition (if exists - attendance, format explanation)
-                html += renderCollapsibleSubsection('Post-Meditation', transcript.session1.postMeditation);
-                
-                // Shantideva reading (collapsible) - comes before practice reports
-                // Handle both formats: array of segments (old) and structured object (new)
-                if (transcript.session1.shantidevaReading && !Array.isArray(transcript.session1.shantidevaReading)) {
-                    html += renderShantidevaReading(transcript.session1.shantidevaReading);
-                } else {
-                    html += renderCollapsibleSubsection('Shantideva Reading', transcript.session1.shantidevaReading);
-                }
-                
-                // Post-reading / Class overview (collapsible) - roll call, recap, intro to sharing
-                html += renderCollapsibleSubsection('Class Overview', transcript.session1.postReading);
-                
-                // Practice reports (collapsible) - check both old and new naming
-                const practiceReportsData = transcript.session1.practiceReports || transcript.session1.teaching;
-                html += renderCollapsibleSubsection('Practice Reports', practiceReportsData);
-                
-                // Main Teaching (collapsible)
-                html += renderCollapsibleSubsection('Session 1 Teaching', transcript.session1.mainTeaching);
-                
+                html += sessionNote(s1, 'Session 1');
+                html += renderCollapsibleSubsection('Class Introduction', s1.classIntro);
+                html += renderPrayersNote(s1.chantedPrayers);
+                html += renderCollapsibleSubsection('Guided Meditation', s1.guidedMeditation);
+                html += renderCollapsibleSubsection('Post-Meditation', s1.postMeditation);
+                html += reading(s1.shantidevaReading);
+                html += renderCollapsibleSubsection('Class Overview', s1.postReading);
+                html += renderCollapsibleSubsection('Practice Reports', s1.practiceReports);
+                html += renderCollapsibleSubsection('Session 1 Teaching', s1.mainTeaching);
+                html += renderCollapsibleSubsection('Announcements', s1.announcements);
+                html += renderCollapsibleSubsection('Dedication', s1.dedication);
                 html += '</div>';
-                
+
                 // Session 2
                 html += '<div class="transcript-session">';
                 html += '<div class="transcript-session-title">Session 2</div>';
-                
-                // Chanted prayers
-                html += renderPrayersNote(transcript.session2.chantedPrayers);
-                
-                // Guided meditation (if present)
-                html += renderCollapsibleSubsection('Guided Meditation', transcript.session2.guidedMeditation);
-                
-                // Teaching (collapsible)
-                html += renderCollapsibleSubsection('Teaching & Discussion', transcript.session2.teaching);
-                
-                // Conclusion (collapsible)
-                html += renderCollapsibleSubsection('Conclusion & Dedication', transcript.session2.conclusion);
-                
+                html += sessionNote(s2, 'Session 2');
+                html += renderPrayersNote(s2.chantedPrayers);
+                html += renderCollapsibleSubsection('Guided Meditation', s2.guidedMeditation);
+                html += renderCollapsibleSubsection('Teaching & Discussion', s2.teaching);
+                if (s2.pairedDiscussion) {
+                    // Students talk in pairs here; that part is never transcribed
+                    html += renderPrayersNote({ time: s2.pairedDiscussion.time, note: 'Discussion in pairs (not part of the transcript)' }, 'Paired Discussion');
+                }
+                html += renderCollapsibleSubsection('Practice Discussion', s2.practiceDiscussion);
+                html += renderCollapsibleSubsection('Conclusion & Dedication', s2.conclusion);
+                html += renderPrayersNote(s2.closingPrayer, 'Closing Prayer');
                 html += '</div>';
-                
+
                 html += '</div>';
-                
+
                 container.innerHTML = html;
             } catch (error) {
                 container.innerHTML = '<div class="transcript-unavailable">Transcript not yet available for this class.</div>';

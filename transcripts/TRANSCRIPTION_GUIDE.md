@@ -499,30 +499,64 @@ The transcript should retain **95%+ of the class content** (excluding break chat
 }
 ```
 
+`classId` is the class date, the same as in the file name (`2026-12-06`, not `dec06`).
+
 ### Session 1 Keys (in order)
+
+**Every key below is in every transcript, in this order.** When the class had no such part, or it wasn't captured, the value is `null`. Don't leave a key out and don't invent new ones: the app shows a section only if it knows the key.
 
 | Key | Type | Description |
 |-----|------|-------------|
 | `classIntro` | array or null | KK's remarks *before* chanted prayers (if any). Not every class has this. |
-| `chantedPrayers` | `{text, time}` | Opening prayers — always carried forward from prior week's published text. |
-| `guidedMeditation` | array | KK's meditation instructions. Ends at "arise from our practice." |
-| `postMeditation` | array | KK's post-meditation transition — "welcome back," topic framing, daily-life observations. |
-| `shantidevaReading` | array | Shantideva verse reading (note: lowercase `d` — not `shantiDevaReading`). |
+| `chantedPrayers` | `{text, time}` or null | Opening prayers — always carried forward from prior week's published text. |
+| `guidedMeditation` | array or null | KK's meditation instructions. Ends at "arise from our practice." |
+| `postMeditation` | array or null | KK's post-meditation transition — "welcome back," topic framing, daily-life observations. |
+| `shantidevaReading` | `{time, reader, chapter, startVerse, endVerse, text}` or null | The Shantideva verse reading. Lowercase `d` (not `shantiDevaReading`), and `reader` (not `readBy`). Transcripts before June 2026 hold an array of entries here instead; the app shows both. |
 | `postReading` | array or null | KK's brief transition after the reading before asking for practice reports. |
-| `practiceReports` | array | **Student practice reports and KK's responses.** This is what the app renders as "PRACTICE REPORTS." Do NOT use `dataShares` — that key is for the class file, not the transcript. |
-| `mainTeaching` | array | KK's prepared MTB-based teaching. Do NOT use `teaching` for Session 1 — that key is for Session 2. |
+| `practiceReports` | array or null | **Student practice reports and KK's responses.** Do NOT use `dataShares` — that key is for the class file, not the transcript. |
+| `mainTeaching` | array or null | KK's prepared MTB-based teaching. Do NOT use `teaching` for Session 1 — that key is for Session 2. |
 | `announcements` | array or null | Upcoming events, course info, etc. |
-| `dedication` | array | Session 1 closing dedication. |
+| `dedication` | array or null | Session 1 closing dedication. An array with one entry, never a bare string. |
 
 ### Session 2 Keys (in order)
 
 | Key | Type | Description |
 |-----|------|-------------|
-| `chantedPrayers` | `{text, time}` | Abbreviated opening prayers. |
-| `teaching` | array | Session 2 teaching, including any student data shares/questions that arise during teaching. Session 2 uses `teaching`, not `mainTeaching`. |
-| `pairedDiscussion` | `{status, time, note}` | Always `"status": "removed"`. Include the pair assignments in the `note`. |
-| `practiceDiscussion` | array | End-of-class discussion about what to practice. |
-| `conclusion` | array | Final remarks and closing dedication. |
+| `chantedPrayers` | `{text, time}` or null | Abbreviated opening prayers. |
+| `guidedMeditation` | array | **Only when Session 2 had its own guided meditation.** Otherwise leave this key out. |
+| `teaching` | array or null | Session 2 teaching, including any student data shares/questions that arise during teaching. Session 2 uses `teaching`, not `mainTeaching`. |
+| `pairedDiscussion` | `{status, time, note}` or null | Always `"status": "removed"`. Include the pair assignments in the `note`. The app shows only a "Paired Discussion" line with the time; the note is for the record. |
+| `practiceDiscussion` | array or null | End-of-class discussion about what to practice. |
+| `conclusion` | array or null | Final remarks and closing dedication. |
+| `closingPrayer` | `{text, time}` | **Only when a closing prayer was chanted** (e.g. the Prayer of the Virtuous Tradition). Otherwise leave this key out. |
+
+### Where Things Without Their Own Key Go
+
+Session 2 has no `announcements`, `dedication` or `questionAndAnswer` key. Put that material, in time order, into the section it happened in:
+
+- Announcements at the start of Session 2 → the first entries of `teaching`.
+- Announcements, a last question, or the dedication after the practice discussion → `conclusion`.
+- A small-group discussion is a `pairedDiscussion`. An "agreed practice" exchange is the `practiceDiscussion`.
+
+A short `note` on the first such entry ("Announcements", "Dedication") keeps track of what it is.
+
+### When Something Wasn't Recorded or Transcribed
+
+- **A whole session wasn't recorded:** give the session a `status` and a `note` ahead of its sections, and make every section `null`:
+
+  ```json
+  "session1": {
+    "status": "not recorded",
+    "note": "Session 1 was not recorded. This class's commentary was written up from notes taken in class.",
+    "classIntro": null,
+    "chantedPrayers": null
+  }
+  ```
+
+  (and so on through `dedication`). The app shows the `note` to readers, so write it for them; who read and who reported belongs in the top-level `notes`.
+- **One part is missing:** use `null` for that key and say why in the top-level `notes`.
+- **Never leave a pointer in place of the words** (for example an entry whose text is "STATUS: content is in the Whale transcript, lines 351-486"). Readers see it as the teaching. Transcribe the part, or use `null`.
+- Every entry in an array has real `text`. No stub entries like `{"status": "not recorded"}`.
 
 ### Entry Format
 
@@ -537,12 +571,49 @@ Each entry in the arrays is an object:
 }
 ```
 
+`speaker` and `text` are required. Leave `time` out only when it can't be worked out.
+
+### What the App Shows
+
+| Key | Shown as |
+|-----|----------|
+| `session1.classIntro` | Class Introduction |
+| `session1.chantedPrayers`, `session2.chantedPrayers` | Chanted Prayers |
+| `session1.guidedMeditation`, `session2.guidedMeditation` | Guided Meditation |
+| `session1.postMeditation` | Post-Meditation |
+| `session1.shantidevaReading` | Shantideva Reading |
+| `session1.postReading` | Class Overview |
+| `session1.practiceReports` | Practice Reports |
+| `session1.mainTeaching` | Session 1 Teaching |
+| `session1.announcements` | Announcements |
+| `session1.dedication` | Dedication |
+| `session2.teaching` | Teaching & Discussion |
+| `session2.pairedDiscussion` | Paired Discussion (a one-line marker) |
+| `session2.practiceDiscussion` | Practice Discussion |
+| `session2.conclusion` | Conclusion & Dedication |
+| `session2.closingPrayer` | Closing Prayer |
+
+The search page searches KK's words in `guidedMeditation`, `postReading`, `practiceReports`, `mainTeaching`, `teaching`, `practiceDiscussion` and `conclusion`.
+
+### Check Before Publishing
+
+From the repo root:
+
+```bash
+python3 .github/scripts/check_transcripts.py
+```
+
+It lists anything that doesn't match this structure: a wrong or missing key, sections out of order, a plain object where an array belongs, an entry with no text. The same check runs on GitHub whenever a transcript is pushed and opens an issue if it fails.
+
+If the structure ever changes, change it in four places together: this guide, `.github/scripts/check_transcripts.py`, `loadTranscript()` in `index.html`, and `TRANSCRIPT_PARTS` in `search.html`.
+
 ### Critical Key Name Rules
 
-- **`practiceReports`** — not `dataShares`. The app renders this key as "PRACTICE REPORTS." Using `dataShares` will leave this section blank.
+- **`practiceReports`** — not `dataShares`. A section saved as `dataShares` is not shown.
 - **`mainTeaching`** — not `teaching` (for Session 1). Session 2 uses `teaching`.
 - **`shantidevaReading`** — lowercase `d`. Not `shantiDevaReading`.
 - **`postMeditation`** and **`postReading`** — separate sections, not merged into `guidedMeditation` or `shantidevaReading`.
+- **Arrays or `null`** for every section made of entries — never a plain object or a string.
 
 ### Key Name Distinction: Transcript vs. Class File
 
@@ -667,4 +738,4 @@ grep -n "page [0-9]\|page Roman\|turn to page" TTP_MMDDYY.txt
 
 ---
 
-*Last updated: June 23, 2026*
+*Last updated: December 9, 2026*

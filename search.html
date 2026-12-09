@@ -416,7 +416,8 @@
         const HIDDEN_SHOWN = '[name]';
 
         // Transcript parts that are searched (Kadam Kyle's words only), with the names the app gives them.
-        // Only parts the class page shows are listed, so every result can be opened in its transcript.
+        // The keys are the ones in transcripts/TRANSCRIPTION_GUIDE.md. The greetings, roll call, announcements
+        // and Session 1 dedication are left out on purpose: they are housekeeping, not teaching.
         const TRANSCRIPT_PARTS = {
             session1: [
                 ['guidedMeditation', 'Guided Meditation'],
@@ -427,6 +428,7 @@
             session2: [
                 ['guidedMeditation', 'Session 2 Guided Meditation'],
                 ['teaching', 'Session 2 Teaching & Discussion'],
+                ['practiceDiscussion', 'Practice Discussion'],
                 ['conclusion', 'Conclusion & Dedication']
             ]
         };
@@ -659,9 +661,7 @@
             for (const [session, parts] of Object.entries(TRANSCRIPT_PARTS)) {
                 const s = t[session] || {};
                 for (const [key, label] of parts) {
-                    let segs = s[key];
-                    // older transcripts keep the practice reports under session1.teaching, as the app allows for
-                    if (session === 'session1' && key === 'practiceReports' && !segs) segs = s.teaching;
+                    const segs = s[key];
                     if (!Array.isArray(segs)) continue;
                     for (const seg of segs) {
                         if (!seg || seg.speaker !== TEACHER || !seg.text) continue;

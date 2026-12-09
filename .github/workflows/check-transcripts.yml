@@ -1,0 +1,49 @@
+# Checks every transcript against the structure in transcripts/TRANSCRIPTION_GUIDE.md whenever
+# one is pushed. A section saved under a name the app doesn't know is silently left off the class
+# page, so this opens an issue (the repo owner gets notified) instead of letting that go unnoticed.
+# The work is done by .github/scripts/check_transcripts.py, which can also be run by hand.
+name: Check transcripts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'transcripts/*.json'
+      - '.github/scripts/check_transcripts.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write  # to open an issue when a transcript doesn't match
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check transcript structure
+        id: check
+        run: |
+          set -o pipefail
+          python3 .github/scripts/check_transcripts.py | tee check-output.txt
+
+      - name: Open an issue if a transcript doesn't match
+        if: failure() && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "A transcript in the last push doesn't match the structure the app expects, so part of it may be missing from its class page."
+            echo
+            echo '```'
+            head -c 6000 check-output.txt
+            echo '```'
+            echo
+            echo "The names and order of the sections are in transcripts/TRANSCRIPTION_GUIDE.md. Run: $RUN_URL"
+          } > issue-body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "A transcript doesn't match the expected structure" \
+            --body-file issue-body.md

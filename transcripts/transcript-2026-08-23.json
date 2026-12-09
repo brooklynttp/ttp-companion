@@ -16,36 +16,18 @@
   },
   "notes": "Session 1 was not recorded. Session 1 content (guided meditation, Shantideva Ch. 3 vv. 1–19 read by Alexis, practice reports from Fran/Alexis/Jose, and KK's teaching on rejoicing) is captured in the class file from notes provided by Anne K. Session 2 transcribed from Whale with Dolphin for cross-reference. Whale Speaker 1 = Dolphin Speaker 1 (KK). Whale Speaker 8 = Dolphin Speaker 10 (Grady). Whale Speaker 9 = Dolphin Speaker 7 (Fran). Whale Speaker 12 = Dolphin Speaker 9 (David). Whale Speaker 5 = Dolphin Speaker 4 (Alexis). Whale Speaker 22 = Dolphin Speaker 18 (Jose). Whale Speaker 17 = Dolphin Speaker 12 (Anne K). Whale Speaker 7 = Dolphin Speaker 6 (Ryan). Whale Speaker 10 = Dolphin Speaker 8 (Mimi).",
   "session1": {
-    "chantedPrayers": {
-      "status": "not recorded"
-    },
-    "guidedMeditation": [
-      {
-        "status": "not recorded"
-      }
-    ],
-    "shantiDevaReading": {
-      "status": "not recorded",
-      "note": "Shantideva Ch. 3, vv. 1–19, read by Alexis (per Anne K's notes)"
-    },
-    "dataShares": [
-      {
-        "status": "not recorded",
-        "note": "Practice reports from Fran, Alexis, and Jose (content captured in class file from Anne K's notes)"
-      }
-    ],
-    "teaching": [
-      {
-        "status": "not recorded",
-        "note": "Teaching on rejoicing (key points captured in class file commentary from Anne K's notes)"
-      }
-    ],
+    "status": "not recorded",
+    "note": "Session 1 was not recorded. This class's commentary was written up from notes taken in class.",
+    "classIntro": null,
+    "chantedPrayers": null,
+    "guidedMeditation": null,
+    "postMeditation": null,
+    "shantidevaReading": null,
+    "postReading": null,
+    "practiceReports": null,
+    "mainTeaching": null,
     "announcements": null,
-    "dedication": [
-      {
-        "status": "not recorded"
-      }
-    ]
+    "dedication": null
   },
   "session2": {
     "chantedPrayers": {
