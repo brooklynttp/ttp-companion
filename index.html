@@ -820,7 +820,7 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.65rem;
             flex-shrink: 0;
             margin-left: 0.75rem;
         }
@@ -882,6 +882,10 @@
             overscroll-behavior: contain;
             -webkit-overflow-scrolling: touch;
             animation: reader-in 0.18s ease-out;
+        }
+
+        .section.practice.reading {
+            border: none; /* the card's red frame isn't needed around the whole screen */
         }
 
         @keyframes reader-in {
@@ -1814,9 +1818,10 @@
             if (note) note.textContent = 'Almost done: finish in the Buttondown tab that just opened, then confirm from the email it sends you.';
         }
 
-        // Full-screen reading. The expand button in an open section's header lifts the section out to
-        // fill the screen, opening at the paragraph you were on; the same button, Esc, or the phone's
-        // back gesture puts it back, with its box scrolled to where you stopped reading.
+        // Full-screen reading. The expand button in an open section's header (every section but the
+        // recording) lifts the section out to fill the screen, opening at the paragraph you were on;
+        // the same button, Esc, or the phone's back gesture puts it back, with its box scrolled to
+        // where you stopped reading.
         let readerSection = null;
         const READER_BOXES = '.commentary-container, .root-text-content, .transcript-container, .transcript-subsection-content';
         const READER_ANCHORS = 'h4, p, .kk-quote, .transcript-session-title, .transcript-subsection-title, .transcript-segment, .transcript-prayers';
@@ -1937,7 +1942,7 @@
                 <section class="section practice">
                     <div class="section-header" onclick="toggleSection(this)">
                         <span>☸ This Week's Practice</span>
-                        <span class="toggle">+</span>
+                        <span class="header-actions">${readerButtonHtml()}<span class="toggle">+</span></span>
                     </div>
                     <div class="section-content collapsed">
                         ${cls.practice?.title ? `<div class="practice-title">${cls.practice.title}</div>` : ''}
